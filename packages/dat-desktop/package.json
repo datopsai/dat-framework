@@ -12,7 +12,7 @@
   "dependencies": {
     "@ngrok/ngrok": "^1.7.0",
     "express": "^5.1.0",
-    "open": "^10.1.0",
+    "open": "^11.0.0",
     "ws": "^8.18.0"
   },
   "engines": {
