@@ -34,7 +34,7 @@
     "@types/cookie-parser": "1.4.7",
     "@types/cors": "2.8.17",
     "@types/node": "22.15.2",
-    "typescript": "5.8.3",
+    "typescript": "5.9.3",
     "tsx": "4.19.2",
     "prisma": "7.3.0"
   }
