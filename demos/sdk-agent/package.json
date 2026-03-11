@@ -1,0 +1,18 @@
+{
+  "name": "dat-demo-sdk-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DAT Platform - Real-World SDK Agent Demo",
+  "scripts": {
+    "demo": "npx tsx demo-real-agent.ts",
+    "demo:verbose": "DAT_DEBUG=true npx tsx demo-real-agent.ts"
+  },
+  "dependencies": {
+    "@noble/ed25519": "^2.0.0",
+    "@noble/hashes": "^1.3.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0",
+    "typescript": "^5.3.0"
+  }
+}

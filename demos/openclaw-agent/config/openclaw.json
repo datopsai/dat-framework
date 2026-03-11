@@ -1,0 +1,38 @@
+{
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "openclaw-dat-demo-token"
+    },
+    "controlUi": {
+      "enabled": true,
+      "allowInsecureAuth": true
+    },
+    "trustedProxies": ["172.17.0.0/16", "192.168.65.0/24"]
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-haiku-4-5-20251001"
+      }
+    }
+  },
+  "plugins": {
+    "enabled": true,
+    "entries": {
+      "openclaw-dat-trust": {
+        "enabled": true,
+        "config": {
+          "datApiUrl": "https://www.datops.ai",
+          "agentName": "openclaw-dat-demo",
+          "agentDescription": "OpenClaw AI agent demo with DAT trust scoring",
+          "network": "testnet",
+          "orgDid": "did:dat:testnet:org_example_00000000",
+          "autoReport": true,
+          "scoreRefreshInterval": 60000
+        }
+      }
+    }
+  }
+}

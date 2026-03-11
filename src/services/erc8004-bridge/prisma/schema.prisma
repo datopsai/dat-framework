@@ -1,0 +1,101 @@
+// ============================================================================
+// DAT ERC-8004 Bridge Service - Prisma Schema
+// Maps DAT trust scores to Ethereum ERC-8004 reputation registry
+// ============================================================================
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================================
+// Bridge Mappings — Maps DAT DIDs to ERC-8004 NFT token IDs
+// ============================================================================
+
+model BridgeMapping {
+  id                String    @id @default(uuid())
+
+  // DAT identity
+  agentDid          String    @unique @map("agent_did")
+
+  // ERC-8004 identity
+  nftTokenId        String?   @map("nft_token_id")     // null until registered on-chain
+  ethAddress        String?   @map("eth_address")       // Owner ETH address
+  registryAddress   String    @map("registry_address")  // ERC-8004 contract address
+  chainId           Int       @map("chain_id")          // 1=mainnet, 11155111=sepolia
+
+  // Sync state
+  lastSyncedScore   Float?    @map("last_synced_score")
+  lastSyncedAt      DateTime? @map("last_synced_at")
+  syncStatus        String    @default("pending") @map("sync_status") // pending | synced | failed | paused
+  syncErrorCount    Int       @default(0) @map("sync_error_count")
+  lastError         String?   @map("last_error")
+
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  transactions      BridgeTransaction[]
+
+  @@index([syncStatus])
+  @@index([lastSyncedAt])
+  @@map("bridge_mappings")
+}
+
+// ============================================================================
+// Bridge Transactions — Audit trail of Ethereum transactions
+// ============================================================================
+
+model BridgeTransaction {
+  id                String    @id @default(uuid())
+
+  // Mapping reference
+  mappingId         String    @map("mapping_id")
+  mapping           BridgeMapping @relation(fields: [mappingId], references: [id])
+
+  // Transaction details
+  txHash            String?   @unique @map("tx_hash")
+  txType            String    @map("tx_type")       // register | update_score | batch_update
+  status            String    @default("pending")    // pending | submitted | confirmed | failed
+
+  // Score data at time of sync
+  trustScore        Float?    @map("trust_score")
+  pillarScores      Json?     @map("pillar_scores")  // { reliability, performance, compliance, security }
+
+  // Gas tracking
+  gasPrice          String?   @map("gas_price")      // wei string
+  gasUsed           String?   @map("gas_used")
+  gasCostWei        String?   @map("gas_cost_wei")
+
+  // Batch info (for batch_update type)
+  batchId           String?   @map("batch_id")
+  batchIndex        Int?      @map("batch_index")
+
+  // Confirmation
+  blockNumber       Int?      @map("block_number")
+  confirmedAt       DateTime? @map("confirmed_at")
+  errorMessage      String?   @map("error_message")
+
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  @@index([status])
+  @@index([batchId])
+  @@index([mappingId])
+  @@map("bridge_transactions")
+}
+
+// ============================================================================
+// Bridge Config — Key-value configuration store
+// ============================================================================
+
+model BridgeConfig {
+  key               String    @id
+  value             Json
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  @@map("bridge_config")
+}

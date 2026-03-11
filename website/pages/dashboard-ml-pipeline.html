@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>ML Pipeline - DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <script src="../js/auth-guard.js?v=4"></script>
+    <link rel="stylesheet" href="../css/style.css?v=2">
+    <link rel="stylesheet" href="../css/dashboard.css?v=21">
+    <link rel="stylesheet" href="../css/dashboard-components.css?v=9">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ML Pipeline Dashboard Styles */
+
+        /* stat-bar is styled by dashboard.css */
+
+        .ml-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+            margin-bottom: var(--space-xl);
+        }
+
+        .ml-panel {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .ml-panel:hover {
+            border-color: rgba(99, 102, 241, 0.25);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.06);
+        }
+
+        .ml-panel-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(139, 92, 246, 0.04) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .ml-panel-body {
+            padding: var(--space-xl);
+        }
+
+        .ml-panel-title {
+            flex: 1;
+            min-width: 0;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--color-text);
+            line-height: 1.2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .ml-panel-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .ml-panel-icon.ensemble-icon {
+            background: linear-gradient(135deg, rgba(251, 146, 60, 0.18) 0%, rgba(244, 63, 94, 0.12) 100%);
+            color: #fb923c;
+        }
+        .ml-panel-icon.feature-icon {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.15) 100%);
+            color: #a5b4fc;
+        }
+        .ml-panel-icon.alerts-icon {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.18) 0%, rgba(244, 63, 94, 0.12) 100%);
+            color: #f87171;
+        }
+
+        .ml-panel-badge {
+            font-size: 0.625rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+            align-self: center;
+        }
+
+        .ml-panel-badge.version {
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        /* Model Ensemble Section */
+        .model-row {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .model-row:last-child {
+            border-bottom: none;
+        }
+
+        .model-name {
+            width: 140px;
+            flex-shrink: 0;
+        }
+
+        .model-name-text {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .model-name-type {
+            font-size: 0.6875rem;
+            color: var(--color-text-tertiary);
+        }
+
+        .model-weight-bar {
+            flex: 1;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .model-weight-fill {
+            height: 100%;
+            border-radius: 12px;
+            transition: width 0.8s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+        }
+
+        .model-weight-fill.if { background: linear-gradient(90deg, #6366f1, #818cf8); }
+        .model-weight-fill.ae { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+        .model-weight-fill.lstm { background: linear-gradient(90deg, #06b6d4, #22d3ee); }
+
+        .model-weight-pct {
+            font-size: 0.6875rem;
+            font-weight: 700;
+            color: #fff;
+            font-family: var(--font-mono);
+        }
+
+        .model-status {
+            width: 80px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .model-status-badge {
+            font-size: 0.6875rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 8px;
+        }
+
+        .model-status-badge.trained {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+        }
+
+        .model-status-badge.untrained {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+        }
+
+        /* Feature Vector Section */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xs);
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: 6px var(--space-sm);
+            border-radius: var(--radius-sm);
+            font-size: 0.8125rem;
+            color: var(--color-text-secondary);
+        }
+
+        .feature-item:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .feature-index {
+            font-size: 0.625rem;
+            font-family: var(--font-mono);
+            color: var(--color-text-tertiary);
+            width: 20px;
+            text-align: right;
+        }
+
+        .feature-name {
+            flex: 1;
+        }
+
+        .feature-tag {
+            font-size: 0.5625rem;
+            padding: 1px 5px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .feature-tag.core {
+            background: rgba(99, 102, 241, 0.12);
+            color: #818cf8;
+        }
+
+        .feature-tag.watchdog {
+            background: rgba(6, 182, 212, 0.12);
+            color: #22d3ee;
+        }
+
+        /* Alerts Table */
+        .ml-alerts-section {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            margin-bottom: var(--space-xl);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .ml-alerts-section:hover {
+            border-color: rgba(99, 102, 241, 0.25);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.06);
+        }
+
+        .ml-alerts-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .ml-alerts-table th {
+            text-align: left;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            color: var(--color-text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: var(--space-sm) var(--space-md);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .ml-alerts-table td {
+            font-size: 0.8125rem;
+            padding: var(--space-md);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            color: var(--color-text-secondary);
+            vertical-align: middle;
+        }
+
+        .ml-alerts-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .ml-alerts-table .agent-did {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--color-primary-light);
+        }
+
+        .risk-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .risk-badge.critical { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+        .risk-badge.high { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+        .risk-badge.medium { background: rgba(139, 92, 246, 0.15); color: #a78bfa; }
+        .risk-badge.low { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+
+        .risk-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .risk-dot.critical { background: #ef4444; }
+        .risk-dot.high { background: #f59e0b; }
+        .risk-dot.medium { background: #8b5cf6; }
+        .risk-dot.low { background: #10b981; }
+
+        .score-bar {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .score-bar-track {
+            flex: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 3px;
+            overflow: hidden;
+            max-width: 80px;
+        }
+
+        .score-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .score-bar-fill.critical { background: #ef4444; }
+        .score-bar-fill.high { background: #f59e0b; }
+        .score-bar-fill.medium { background: #8b5cf6; }
+        .score-bar-fill.low { background: #10b981; }
+
+        .score-value {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            min-width: 36px;
+        }
+
+        .model-scores {
+            display: flex;
+            gap: var(--space-xs);
+        }
+
+        .model-score-chip {
+            font-size: 0.625rem;
+            font-family: var(--font-mono);
+            padding: 1px 6px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--color-text-tertiary);
+        }
+
+        .anomaly-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .anomaly-type-chip {
+            font-size: 0.625rem;
+            padding: 1px 6px;
+            border-radius: 6px;
+            background: rgba(245, 158, 11, 0.1);
+            color: #fbbf24;
+            white-space: nowrap;
+        }
+
+        /* Training Controls */
+        .ml-controls {
+            display: flex;
+            gap: var(--space-md);
+            align-items: center;
+        }
+
+        .ml-controls .btn {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .ml-controls .btn svg.spin {
+            animation: spin 1s linear infinite;
+        }
+
+        .auto-train-toggle {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            margin-left: auto;
+        }
+
+        .auto-train-label {
+            font-size: 0.75rem;
+            color: var(--color-text-tertiary);
+        }
+
+        /* Risk Distribution */
+        .risk-distribution {
+            display: flex;
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+
+        .risk-dist-item {
+            flex: 1;
+            text-align: center;
+            padding: var(--space-md);
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .risk-dist-count {
+            font-size: 1.25rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+        }
+
+        .risk-dist-count.critical { color: #f87171; }
+        .risk-dist-count.high { color: #fbbf24; }
+        .risk-dist-count.medium { color: #a78bfa; }
+        .risk-dist-count.low { color: #34d399; }
+
+        .risk-dist-label {
+            font-size: 0.6875rem;
+            color: var(--color-text-tertiary);
+            margin-top: 2px;
+        }
+
+        /* Empty state */
+        .ml-empty-state {
+            text-align: center;
+            padding: var(--space-xl) var(--space-lg);
+            color: var(--color-text-tertiary);
+        }
+
+        .ml-empty-state p {
+            margin: 0;
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .ml-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            .model-name { width: 100px; }
+            .risk-distribution {
+                flex-wrap: wrap;
+            }
+            .risk-dist-item { flex: 1 1 45%; }
+        }
+
+        /* Light theme — stat-bar handled by dashboard.css */
+        :root.light-theme .ml-alerts-section {
+            background: #fff;
+            border-color: #e2e8f0;
+        }
+        :root.light-theme .ml-alerts-section:hover {
+            border-color: rgba(99, 102, 241, 0.35);
+        }
+        :root.light-theme .model-weight-bar {
+            background: rgba(0, 0, 0, 0.04);
+        }
+        :root.light-theme .feature-item:hover {
+            background: rgba(0, 0, 0, 0.03);
+        }
+        :root.light-theme .ml-alerts-table td {
+            border-bottom-color: rgba(0, 0, 0, 0.04);
+        }
+        :root.light-theme .ml-alerts-table tr:hover td {
+            background: rgba(0, 0, 0, 0.02);
+        }
+        :root.light-theme .risk-dist-item {
+            background: rgba(0, 0, 0, 0.02);
+            border-color: rgba(0, 0, 0, 0.06);
+        }
+        :root.light-theme .model-score-chip {
+            background: rgba(0, 0, 0, 0.04);
+        }
+        :root.light-theme .anomaly-type-chip {
+            background: rgba(245, 158, 11, 0.08);
+        }
+        :root.light-theme .ml-panel {
+            background: #fff;
+            border-color: #e2e8f0;
+        }
+        :root.light-theme .ml-panel:hover {
+            border-color: rgba(99, 102, 241, 0.35);
+        }
+        :root.light-theme .ml-panel-header {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(139, 92, 246, 0.04) 100%);
+            border-bottom: 1px solid #e2e8f0;
+        }
+        :root.light-theme .ml-panel-icon.ensemble-icon {
+            background: linear-gradient(135deg, rgba(251, 146, 60, 0.12) 0%, rgba(244, 63, 94, 0.08) 100%);
+            color: #ea580c;
+        }
+        :root.light-theme .ml-panel-icon.feature-icon {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(139, 92, 246, 0.08) 100%);
+            color: #6366f1;
+        }
+        :root.light-theme .ml-panel-icon.alerts-icon {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.12) 0%, rgba(244, 63, 94, 0.08) 100%);
+            color: #dc2626;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout" data-platform-page>
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <a href="/" class="logo">
+                    <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield"><span class="logo-text">DAT Framework</span>
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Overview
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        Dashboard
+                    </a>
+                    <a href="dashboard-analytics" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                        Analytics
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Agents
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-agents" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        My Agents
+                        <span class="nav-badge" id="agents-badge">0</span>
+                    </a>
+                    <a href="dashboard-register" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="16"/>
+                            <line x1="8" y1="12" x2="16" y2="12"/>
+                        </svg>
+                        Register Agent
+                    </a>
+                    <a href="dashboard-investigations" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        Investigations
+                    </a>
+                    <a href="dashboard-approvals" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                        </svg>
+                        Approvals
+                    </a>
+                    <a href="dashboard-agent" class="nav-item" data-platform-admin>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="4" y="4" width="16" height="16" rx="2"/>
+                            <path d="M9 9h6v6H9z"/>
+                            <line x1="9" y1="1" x2="9" y2="4"/>
+                            <line x1="15" y1="1" x2="15" y2="4"/>
+                            <line x1="9" y1="20" x2="9" y2="23"/>
+                            <line x1="15" y1="20" x2="15" y2="23"/>
+                            <line x1="20" y1="9" x2="23" y2="9"/>
+                            <line x1="20" y1="15" x2="23" y2="15"/>
+                            <line x1="1" y1="9" x2="4" y2="9"/>
+                            <line x1="1" y1="15" x2="4" y2="15"/>
+                        </svg>
+                        Agent Framework
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Developer
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-keys" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                        </svg>
+                        API Keys
+                    </a>
+                    <a href="dashboard-webhooks" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/>
+                        </svg>
+                        Webhooks
+                    </a>
+                    <a href="dashboard-audit" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <path d="M14 2v6h6"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <line x1="10" y1="9" x2="8" y2="9"/>
+                        </svg>
+                        Audit Logs
+                    </a>
+                    <a href="dashboard-compliance" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                            <rect x="9" y="3" width="6" height="4" rx="1"/>
+                            <path d="M9 14l2 2 4-4"/>
+                        </svg>
+                        Compliance
+                    </a>
+                    <a href="dashboard-security" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        Security Events
+                    </a>
+                    <a href="dashboard-bridge" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 4h12M6 4v16M18 4v16M6 12h12"/>
+                        </svg>
+                        ERC-8004 Bridge
+                    </a>
+                    <a href="dashboard-ml-pipeline" class="nav-item active" data-platform-admin>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 20h.01"/>
+                            <path d="M7 20v-4"/>
+                            <path d="M12 20v-8"/>
+                            <path d="M17 20V8"/>
+                            <path d="M22 4v16"/>
+                        </svg>
+                        ML Pipeline
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Account
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-profile" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        Profile
+                    </a>
+                    <a href="dashboard-team" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        Team
+                    </a>
+                    <a href="dashboard-roles" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                        Roles &amp; Permissions
+                    </a>
+                    <a href="dashboard-settings" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+                        </svg>
+                        Settings
+                    </a>
+                    <a href="dashboard-settings#integrations" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                            <line x1="6" y1="6" x2="6.01" y2="6"/>
+                            <line x1="6" y1="18" x2="6.01" y2="18"/>
+                        </svg>
+                        Integrations
+                    </a>
+                    <a href="dashboard-settings#governance" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        Governance
+                    </a>
+                    </div>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-menu">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">User</div>
+                        <div class="user-role" id="userRole">Member</div>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn" title="Sign Out">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                    <h1>ML Pipeline</h1>
+                </div>
+                <div class="header-right">
+                    <div class="network-badge">
+                        <span class="network-dot"></span>
+                        Testnet
+                    </div>
+                    <div class="global-search">
+                        <svg class="global-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text" class="global-search-input" id="globalSearchInput" placeholder="Search..." autocomplete="off" />
+                        <span class="global-search-shortcut" id="searchShortcutHint"></span>
+                        <div class="global-search-results" id="globalSearchResults"></div>
+                    </div>
+                    <button class="header-btn" id="themeToggleBtn" title="Toggle theme">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <!-- Page Header with Breadcrumb -->
+                <div class="page-header">
+                    <nav class="breadcrumb">
+                        <a href="/pages/dashboard" class="breadcrumb-link">Dashboard</a>
+                        <span class="breadcrumb-sep">&rsaquo;</span>
+                        <span class="breadcrumb-current">ML Pipeline</span>
+                    </nav>
+                    <div>
+                        <h1>ML Anomaly Detection Pipeline</h1>
+                        <p>3-model ensemble anomaly detection with 14-feature extraction</p>
+                    </div>
+                </div>
+
+                <!-- Compact Stat Bar -->
+                <div class="stat-bar">
+                    <div class="stat-bar-item blue" id="statModelStatus">
+                        <div class="stat-bar-dot"></div>
+                        <div class="stat-bar-content">
+                            <span class="stat-value" id="mlpModelStatus">--</span>
+                            <span class="stat-label">Model Status <span class="stat-help" data-help="Whether the 3-model ensemble (IF, AE, LSTM) has been trained on event data">?</span></span>
+                        </div>
+                        <div class="stat-trend neutral" id="mlpModelTrend">--</div>
+                    </div>
+
+                    <div class="stat-bar-item green">
+                        <div class="stat-bar-dot"></div>
+                        <div class="stat-bar-content">
+                            <span class="stat-value" id="mlpFeatureVersion">--</span>
+                            <span class="stat-label">Feature Vector <span class="stat-help" data-help="Feature extraction version and number of dimensions per 1-minute event window">?</span></span>
+                        </div>
+                        <div class="stat-trend neutral">v2</div>
+                    </div>
+
+                    <div class="stat-bar-item purple">
+                        <div class="stat-bar-dot"></div>
+                        <div class="stat-bar-content">
+                            <span class="stat-value" id="mlpEventsBuffered">0</span>
+                            <span class="stat-label">Events Buffered <span class="stat-help" data-help="Number of events in the Redis buffer awaiting training (auto-trains at ≥100 events)">?</span></span>
+                        </div>
+                        <div class="stat-trend neutral" id="mlpEventsTrend">--</div>
+                    </div>
+
+                    <div class="stat-bar-item orange">
+                        <div class="stat-bar-dot"></div>
+                        <div class="stat-bar-content">
+                            <span class="stat-value" id="mlpLastTrained">--</span>
+                            <span class="stat-label">Last Trained <span class="stat-help" data-help="Time since models were last trained on buffered event data">?</span></span>
+                        </div>
+                        <div class="stat-trend neutral" id="mlpLastTrainedTrend">--</div>
+                    </div>
+
+                    <div class="stat-bar-item red">
+                        <div class="stat-bar-dot"></div>
+                        <div class="stat-bar-content">
+                            <span class="stat-value" id="mlpActiveAlerts">0</span>
+                            <span class="stat-label">Active Alerts <span class="stat-help" data-help="Number of anomaly detections across all agents">?</span></span>
+                        </div>
+                        <div class="stat-trend neutral" id="mlpAlertsTrend">--</div>
+                    </div>
+
+                    <div class="stat-bar-item violet">
+                        <div class="stat-bar-dot"></div>
+                        <div class="stat-bar-content">
+                            <span class="stat-value" id="mlpAutoTrain">--</span>
+                            <span class="stat-label">Auto-Train <span class="stat-help" data-help="Automatic model retraining when buffer reaches ≥100 events">?</span></span>
+                        </div>
+                        <div class="stat-trend neutral" id="mlpAutoTrainTrend">--</div>
+                    </div>
+                </div>
+
+                <!-- Model Ensemble + Feature Vector -->
+                <div class="ml-grid">
+                    <!-- Model Ensemble -->
+                    <div class="ml-panel">
+                        <div class="ml-panel-header">
+                            <div class="ml-panel-icon ensemble-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+                                </svg>
+                            </div>
+                            <span class="ml-panel-title">3-Model Ensemble</span>
+                            <span class="ml-panel-badge version" id="mlpEnsembleStatus">Checking...</span>
+                        </div>
+                        <div class="ml-panel-body" id="modelEnsembleContent">
+                            <div class="model-row">
+                                <div class="model-name">
+                                    <div class="model-name-text">Isolation Forest</div>
+                                    <div class="model-name-type">Point anomalies</div>
+                                </div>
+                                <div class="model-weight-bar">
+                                    <div class="model-weight-fill if" style="width: 40%;">
+                                        <span class="model-weight-pct">40%</span>
+                                    </div>
+                                </div>
+                                <div class="model-status">
+                                    <span class="model-status-badge" id="ifStatus">--</span>
+                                </div>
+                            </div>
+                            <div class="model-row">
+                                <div class="model-name">
+                                    <div class="model-name-text">Autoencoder</div>
+                                    <div class="model-name-type">Pattern anomalies</div>
+                                </div>
+                                <div class="model-weight-bar">
+                                    <div class="model-weight-fill ae" style="width: 35%;">
+                                        <span class="model-weight-pct">35%</span>
+                                    </div>
+                                </div>
+                                <div class="model-status">
+                                    <span class="model-status-badge" id="aeStatus">--</span>
+                                </div>
+                            </div>
+                            <div class="model-row">
+                                <div class="model-name">
+                                    <div class="model-name-text">LSTM</div>
+                                    <div class="model-name-type">Sequence anomalies</div>
+                                </div>
+                                <div class="model-weight-bar">
+                                    <div class="model-weight-fill lstm" style="width: 25%;">
+                                        <span class="model-weight-pct">25%</span>
+                                    </div>
+                                </div>
+                                <div class="model-status">
+                                    <span class="model-status-badge" id="lstmStatus">--</span>
+                                </div>
+                            </div>
+
+                            <!-- Training Controls -->
+                            <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid rgba(255,255,255,0.04);">
+                                <div class="ml-controls">
+                                    <button class="btn btn-secondary btn-sm" id="runDetectionBtn" onclick="runDetection()">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                                            <path d="M23 4v6h-6M1 20v-6h6"/>
+                                            <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+                                        </svg>
+                                        Run Detection
+                                    </button>
+                                    <button class="btn btn-secondary btn-sm" id="trainModelsBtn" onclick="trainModels()">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                                            <polygon points="5 3 19 12 5 21 5 3"/>
+                                        </svg>
+                                        Train Models
+                                    </button>
+                                    <div class="auto-train-toggle">
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="autoTrainCheckbox" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                        <span class="auto-train-label">Auto-Train</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature Vector -->
+                    <div class="ml-panel">
+                        <div class="ml-panel-header">
+                            <div class="ml-panel-icon ensemble-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
+                                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                    <path d="M3 9h18M9 21V9"/>
+                                </svg>
+                            </div>
+                            <span class="ml-panel-title">Feature Vector</span>
+                            <span class="ml-panel-badge version" id="mlpVersionBadge">v2 / 14 dims</span>
+                        </div>
+                        <div class="ml-panel-body">
+                            <div class="feature-grid">
+                            <div class="feature-item"><span class="feature-index">1</span><span class="feature-name">actionsPerMinute</span><span class="feature-tag core">core</span></div>
+                            <div class="feature-item"><span class="feature-index">2</span><span class="feature-name">avgResponseTime</span><span class="feature-tag core">core</span></div>
+                            <div class="feature-item"><span class="feature-index">3</span><span class="feature-name">errorRate</span><span class="feature-tag core">core</span></div>
+                            <div class="feature-item"><span class="feature-index">4</span><span class="feature-name">blockRate</span><span class="feature-tag core">core</span></div>
+                            <div class="feature-item"><span class="feature-index">5</span><span class="feature-name">uniqueActions</span><span class="feature-tag core">core</span></div>
+                            <div class="feature-item"><span class="feature-index">6</span><span class="feature-name">uniqueTargets</span><span class="feature-tag core">core</span></div>
+                            <div class="feature-item"><span class="feature-index">7</span><span class="feature-name">totalAmount</span><span class="feature-tag core">core</span></div>
+                            <div class="feature-item"><span class="feature-index">8</span><span class="feature-name">maxAmount</span><span class="feature-tag core">core</span></div>
+                            <div class="feature-item"><span class="feature-index">9</span><span class="feature-name">hourOfDay</span><span class="feature-tag core">core</span></div>
+                            <div class="feature-item"><span class="feature-index">10</span><span class="feature-name">dayOfWeek</span><span class="feature-tag core">core</span></div>
+                            <div class="feature-item"><span class="feature-index">11</span><span class="feature-name">geoSpread</span><span class="feature-tag core">core</span></div>
+                            <div class="feature-item"><span class="feature-index">12</span><span class="feature-name">timeSinceLastEvent</span><span class="feature-tag watchdog">watchdog</span></div>
+                            <div class="feature-item"><span class="feature-index">13</span><span class="feature-name">eventFrequencyPerHour</span><span class="feature-tag watchdog">watchdog</span></div>
+                            <div class="feature-item"><span class="feature-index">14</span><span class="feature-name">latencyDeviation</span><span class="feature-tag watchdog">watchdog</span></div>
+                        </div>
+
+                        <!-- Risk Distribution -->
+                        <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid rgba(255,255,255,0.04);">
+                            <div style="font-size: 0.75rem; font-weight: 600; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: var(--space-sm);">Risk Distribution</div>
+                            <div class="risk-distribution">
+                                <div class="risk-dist-item">
+                                    <div class="risk-dist-count low" id="riskLow">0</div>
+                                    <div class="risk-dist-label">Low</div>
+                                </div>
+                                <div class="risk-dist-item">
+                                    <div class="risk-dist-count medium" id="riskMedium">0</div>
+                                    <div class="risk-dist-label">Medium</div>
+                                </div>
+                                <div class="risk-dist-item">
+                                    <div class="risk-dist-count high" id="riskHigh">0</div>
+                                    <div class="risk-dist-label">High</div>
+                                </div>
+                                <div class="risk-dist-item">
+                                    <div class="risk-dist-count critical" id="riskCritical">0</div>
+                                    <div class="risk-dist-label">Critical</div>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Anomaly Detections Table -->
+                <div class="ml-alerts-section">
+                    <div class="ml-panel-header">
+                        <div class="ml-panel-icon alerts-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                                <line x1="12" y1="9" x2="12" y2="13"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                        </div>
+                        <span class="ml-panel-title">Recent Anomaly Detections</span>
+                        <span style="font-size: 0.75rem; color: var(--color-text-tertiary);" id="alertsCount">0 alerts</span>
+                    </div>
+                    <div class="ml-panel-body" id="alertsTableContainer">
+                        <table class="ml-alerts-table">
+                            <thead>
+                                <tr>
+                                    <th>Agent</th>
+                                    <th>Risk</th>
+                                    <th>Score</th>
+                                    <th>Model Scores (IF / AE / LSTM)</th>
+                                    <th>Anomaly Types</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="alertsTableBody">
+                                <tr>
+                                    <td colspan="6">
+                                        <div class="ml-empty-state">
+                                            <p>Loading anomaly detections...</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/dashboard.js?v=19"></script>
+    <script src="../js/api.js?v=22"></script>
+    <script src="../js/dashboard-sidebar.js"></script>
+    <script src="../js/dashboard-search.js"></script>
+    <script src="../js/dashboard-theme.js"></script>
+    <script src="../js/session-timeout.js?v=2"></script>
+    <script src="../js/dashboard-ml-pipeline.js?v=1"></script>
+</body>
+</html>

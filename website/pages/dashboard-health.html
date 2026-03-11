@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>System Health - DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <script src="../js/auth-guard.js?v=4"></script>
+    <link rel="stylesheet" href="../css/style.css?v=2">
+    <link rel="stylesheet" href="../css/dashboard.css?v=21">
+    <link rel="stylesheet" href="../css/dashboard-components.css?v=9">
+    <link rel="stylesheet" href="../css/health.css?v=12">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Dashboard context overrides for health page */
+        .health-content .health-main {
+            padding: 0;
+            max-width: none;
+        }
+        .health-content .health-footer {
+            display: none;
+        }
+        /* Prevent health.css global * reset from conflicting */
+        .dashboard-layout, .dashboard-layout * {
+            box-sizing: border-box;
+        }
+        /* Auto-refresh indicator in header */
+        .auto-refresh-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            background: rgba(99, 102, 241, 0.08);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+        }
+        .auto-refresh-badge .pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #6366f1;
+            animation: pulse 1.5s infinite;
+        }
+        /* Light theme overrides for health content */
+        :root.light-theme .health-content .health-card {
+            background: rgba(0, 0, 0, 0.02);
+            border-color: rgba(0, 0, 0, 0.08);
+        }
+        :root.light-theme .health-content .health-card:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+        :root.light-theme .health-content .health-card h2 {
+            color: #64748b;
+        }
+        :root.light-theme .health-content .service-item {
+            background: rgba(0, 0, 0, 0.02);
+            border-color: rgba(0, 0, 0, 0.06);
+        }
+        :root.light-theme .health-content .service-item:hover {
+            background: rgba(0, 0, 0, 0.04);
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+        :root.light-theme .health-content .service-item .name {
+            color: #1e293b;
+        }
+        :root.light-theme .health-content .health-title h1 {
+            color: #1e293b;
+        }
+        :root.light-theme .health-content .status-banner {
+            background: rgba(239, 68, 68, 0.06);
+            border-color: rgba(239, 68, 68, 0.15);
+        }
+        :root.light-theme .health-content .status-banner.operational {
+            background: rgba(34, 197, 94, 0.06);
+            border-color: rgba(34, 197, 94, 0.15);
+        }
+        :root.light-theme .health-content .status-banner.degraded {
+            background: rgba(234, 179, 8, 0.06);
+            border-color: rgba(234, 179, 8, 0.15);
+        }
+        :root.light-theme .health-content .status-banner .status-text {
+            color: #1e293b;
+        }
+        :root.light-theme .health-content .security-item {
+            background: rgba(0, 0, 0, 0.02);
+            border-color: rgba(0, 0, 0, 0.06);
+        }
+        :root.light-theme .health-content .security-item.passed {
+            background: rgba(34, 197, 94, 0.06);
+            border-color: rgba(34, 197, 94, 0.12);
+        }
+        :root.light-theme .health-content .security-item .name {
+            color: #475569;
+        }
+        :root.light-theme .health-content .e2e-summary {
+            background: rgba(0, 0, 0, 0.02);
+            border-color: rgba(0, 0, 0, 0.06);
+        }
+        :root.light-theme .health-content .e2e-stat-value {
+            color: #1e293b;
+        }
+        :root.light-theme .health-content .e2e-phase {
+            background: rgba(0, 0, 0, 0.01);
+            border-color: rgba(0, 0, 0, 0.06);
+        }
+        :root.light-theme .health-content .e2e-phase-name {
+            color: #1e293b;
+        }
+        :root.light-theme .health-content .e2e-placeholder {
+            color: #94a3b8;
+        }
+        :root.light-theme .health-content .e2e-placeholder svg {
+            color: #cbd5e1;
+        }
+        :root.light-theme .health-content .sdk-item {
+            background: rgba(0, 0, 0, 0.02);
+            border-color: rgba(0, 0, 0, 0.06);
+        }
+        :root.light-theme .health-content .sdk-item .name {
+            color: #1e293b;
+        }
+        :root.light-theme .health-content .incidents-empty {
+            background: rgba(34, 197, 94, 0.06);
+            border-color: rgba(34, 197, 94, 0.12);
+        }
+        :root.light-theme .health-content .health-actions {
+            color: #64748b;
+        }
+        :root.light-theme .health-content .btn-outline {
+            border-color: rgba(0, 0, 0, 0.15);
+            color: #1e293b;
+        }
+        :root.light-theme .health-content .btn-outline:hover {
+            background: rgba(0, 0, 0, 0.05);
+            border-color: rgba(0, 0, 0, 0.25);
+        }
+        :root.light-theme .auto-refresh-badge {
+            background: rgba(99, 102, 241, 0.06);
+            border-color: rgba(99, 102, 241, 0.12);
+            color: #64748b;
+        }
+    </style>
+</head>
+<body class="dashboard-page" data-platform-page>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <a href="/" class="logo">
+                    <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield"><span class="logo-text">DAT Framework</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Overview
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        Dashboard
+                    </a>
+                    <a href="dashboard-analytics" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                        Analytics
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Agents
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-agents" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        My Agents
+                        <span class="nav-badge" id="agents-badge">0</span>
+                    </a>
+                    <a href="dashboard-register" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="16"/>
+                            <line x1="8" y1="12" x2="16" y2="12"/>
+                        </svg>
+                        Register Agent
+                    </a>
+                    <a href="dashboard-investigations" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        Investigations
+                    </a>
+                    <a href="dashboard-approvals" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                        </svg>
+                        Approvals
+                    </a>
+                    <a href="dashboard-agent" class="nav-item" data-platform-admin>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="4" y="4" width="16" height="16" rx="2"/>
+                            <path d="M9 9h6v6H9z"/>
+                            <line x1="9" y1="1" x2="9" y2="4"/>
+                            <line x1="15" y1="1" x2="15" y2="4"/>
+                            <line x1="9" y1="20" x2="9" y2="23"/>
+                            <line x1="15" y1="20" x2="15" y2="23"/>
+                            <line x1="20" y1="9" x2="23" y2="9"/>
+                            <line x1="20" y1="15" x2="23" y2="15"/>
+                            <line x1="1" y1="9" x2="4" y2="9"/>
+                            <line x1="1" y1="15" x2="4" y2="15"/>
+                        </svg>
+                        Agent Framework
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Developer
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-keys" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                        </svg>
+                        API Keys
+                    </a>
+                    <a href="dashboard-webhooks" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/>
+                        </svg>
+                        Webhooks
+                    </a>
+                    <a href="dashboard-audit" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <path d="M14 2v6h6"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <line x1="10" y1="9" x2="8" y2="9"/>
+                        </svg>
+                        Audit Logs
+                    </a>
+                    <a href="dashboard-compliance" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                            <rect x="9" y="3" width="6" height="4" rx="1"/>
+                            <path d="M9 14l2 2 4-4"/>
+                        </svg>
+                        Compliance
+                    </a>
+                    <a href="dashboard-security" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        Security Events
+                    </a>
+                    <a href="dashboard-health" class="nav-item active" data-platform-admin>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                        System Health
+                    </a>
+                    <a href="dashboard-bridge" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 4h12M6 4v16M18 4v16M6 12h12"/>
+                        </svg>
+                        ERC-8004 Bridge
+                    </a>
+                    <a href="dashboard-ml-pipeline" class="nav-item" data-platform-admin>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 20h.01"/>
+                            <path d="M7 20v-4"/>
+                            <path d="M12 20v-8"/>
+                            <path d="M17 20V8"/>
+                            <path d="M22 4v16"/>
+                        </svg>
+                        ML Pipeline
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Account
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-profile" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        Profile
+                    </a>
+                    <a href="dashboard-team" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        Team
+                    </a>
+                    <a href="dashboard-roles" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                        Roles &amp; Permissions
+                    </a>
+                    <a href="dashboard-settings" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+                        </svg>
+                        Settings
+                    </a>
+                    <a href="dashboard-settings#integrations" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                            <line x1="6" y1="6" x2="6.01" y2="6"/>
+                            <line x1="6" y1="18" x2="6.01" y2="18"/>
+                        </svg>
+                        Integrations
+                    </a>
+                    <a href="dashboard-settings#governance" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        Governance
+                    </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-menu">
+                    <div class="user-avatar" id="userAvatar">--</div>
+                    <div class="user-info">
+                        <span class="user-name" id="userName">Loading...</span>
+                        <span class="user-org" id="userOrg">Loading...</span>
+                    </div>
+                    <button class="user-menu-btn" id="userMenuBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                    <h1>System Health</h1>
+                </div>
+                <div class="header-right">
+                    <div class="auto-refresh-badge">
+                        <div class="pulse-dot"></div>
+                        Auto-refresh 60s
+                    </div>
+                    <div class="network-badge">
+                        <span class="network-dot"></span>
+                        Testnet
+                    </div>
+                    <div class="global-search">
+                        <svg class="global-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text" class="global-search-input" id="globalSearchInput" placeholder="Search..." autocomplete="off" />
+                        <span class="global-search-shortcut" id="searchShortcutHint"></span>
+                        <div class="global-search-results" id="globalSearchResults"></div>
+                    </div>
+                    <button class="header-btn" id="themeToggleBtn" title="Toggle theme">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="dashboard-content health-content">
+                <nav class="breadcrumb" style="margin-bottom: var(--space-md);">
+                    <a href="/pages/dashboard" class="breadcrumb-link">Dashboard</a>
+                    <span class="breadcrumb-sep">&rsaquo;</span>
+                    <span class="breadcrumb-current">System Health</span>
+                </nav>
+
+                <!-- Health page content (adapted from system-health.html) -->
+                <main class="health-main">
+                    <header class="health-header">
+                        <div class="health-title">
+                            <h1>Platform Status</h1>
+                            <p>Real-time service monitoring &amp; E2E tests</p>
+                        </div>
+                        <div class="health-actions">
+                            <span>Updated: <span class="update-time" id="lastUpdated">--:--:--</span></span>
+                            <button class="btn btn-outline" id="refreshBtn">Refresh</button>
+                        </div>
+                    </header>
+
+                    <div class="status-banner" id="statusBanner">
+                        <div class="status-indicator">
+                            <div class="status-dot checking"></div>
+                            <span class="status-text">Checking...</span>
+                        </div>
+                    </div>
+
+                    <!-- Main 2-column layout: Status left, E2E right -->
+                    <div class="health-layout">
+                        <!-- LEFT COLUMN: System Status -->
+                        <div class="health-left">
+                            <!-- Core Services + Security -->
+                            <div class="health-row-1">
+                                <div class="health-card card-services">
+                                    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Core Services</h2>
+                                    <div class="service-grid">
+                                        <div class="service-item" data-service="identity">
+                                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                                            <div class="info"><span class="name">Identity</span></div>
+                                            <div class="status"><span class="latency" id="identity-latency"></span><div class="status-dot checking" id="identity-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-service="binding">
+                                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div>
+                                            <div class="info"><span class="name">Binding</span></div>
+                                            <div class="status"><span class="latency" id="binding-latency"></span><div class="status-dot checking" id="binding-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-service="authorization">
+                                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+                                            <div class="info"><span class="name">Authorization</span></div>
+                                            <div class="status"><span class="latency" id="authorization-latency"></span><div class="status-dot checking" id="authorization-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-service="gateway">
+                                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div>
+                                            <div class="info"><span class="name">Gateway</span></div>
+                                            <div class="status"><span class="latency" id="gateway-latency"></span><div class="status-dot checking" id="gateway-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-service="monitoring">
+                                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+                                            <div class="info"><span class="name">Monitoring</span></div>
+                                            <div class="status"><span class="latency" id="monitoring-latency"></span><div class="status-dot checking" id="monitoring-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-service="reputation">
+                                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+                                            <div class="info"><span class="name">Reputation</span></div>
+                                            <div class="status"><span class="latency" id="reputation-latency"></span><div class="status-dot checking" id="reputation-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-service="graphql">
+                                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
+                                            <div class="info"><span class="name">GraphQL</span></div>
+                                            <div class="status"><span class="latency" id="graphql-latency"></span><div class="status-dot checking" id="graphql-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-service="anomaly">
+                                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg></div>
+                                            <div class="info"><span class="name">Anomaly ML</span></div>
+                                            <div class="status"><span class="latency" id="anomaly-latency"></span><div class="status-dot checking" id="anomaly-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-service="audit">
+                                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+                                            <div class="info"><span class="name">Audit Storage</span></div>
+                                            <div class="status"><span class="latency" id="audit-latency"></span><div class="status-dot checking" id="audit-status"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="health-sidebar-right">
+                                    <div class="health-card">
+                                        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Security</h2>
+                                        <div class="security-list" id="securityList">
+                                            <div class="security-item passed" data-check="https"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><span class="name">HTTPS</span></div>
+                                            <div class="security-item passed" data-check="hsts"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><span class="name">HSTS</span></div>
+                                            <div class="security-item passed" data-check="csp"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div><span class="name">CSP</span></div>
+                                            <div class="security-item passed" data-check="cors"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div><span class="name">CORS</span></div>
+                                            <div class="security-item passed" data-check="rate"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><span class="name">Rate Limit</span></div>
+                                            <div class="security-item passed" data-check="path"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></div><span class="name">Path Block</span></div>
+                                            <div class="security-item passed" data-check="xss"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div><span class="name">XSS</span></div>
+                                            <div class="security-item passed" data-check="sqli"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/></svg></div><span class="name">SQLi</span></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="health-card">
+                                        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Incidents (30d)</h2>
+                                        <div class="incidents-empty">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                            <span>No incidents</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Platform Services + Gateways -->
+                            <div class="health-row-1-5">
+                                <div class="health-card card-platform">
+                                    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Platform Services</h2>
+                                    <div class="service-grid service-grid-2">
+                                        <div class="service-item" data-service="chatbot">
+                                            <div class="icon icon-platform"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+                                            <div class="info"><span class="name">Chatbot</span></div>
+                                            <div class="status"><span class="latency" id="chatbot-latency"></span><div class="status-dot checking" id="chatbot-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-service="agentRegistry">
+                                            <div class="icon icon-platform"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></div>
+                                            <div class="info"><span class="name">Agent Registry</span></div>
+                                            <div class="status"><span class="latency" id="agentRegistry-latency"></span><div class="status-dot checking" id="agentRegistry-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-service="orgWebhook">
+                                            <div class="icon icon-platform"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+                                            <div class="info"><span class="name">Org-Webhook</span></div>
+                                            <div class="status"><span class="latency" id="orgWebhook-latency"></span><div class="status-dot checking" id="orgWebhook-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-service="bridge">
+                                            <div class="icon icon-platform"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg></div>
+                                            <div class="info"><span class="name">ERC-8004 Bridge</span></div>
+                                            <div class="status"><span class="latency" id="bridge-latency"></span><div class="status-dot checking" id="bridge-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-service="datAgent">
+                                            <div class="icon icon-platform"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a2 2 0 012 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 017 7h1a1 1 0 011 1v3a1 1 0 01-1 1h-1.27A7 7 0 015.27 19H4a1 1 0 01-1-1v-3a1 1 0 011-1h1a7 7 0 017-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 012-2z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/><path d="M9 17s1.5 1 3 1 3-1 3-1"/></svg></div>
+                                            <div class="info"><span class="name">DAT Agent</span></div>
+                                            <div class="status"><span class="latency" id="datAgent-latency"></span><div class="status-dot checking" id="datAgent-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-service="emailMcp">
+                                            <div class="icon icon-platform"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                                            <div class="info"><span class="name">Email MCP</span></div>
+                                            <div class="status"><span class="latency" id="emailMcp-latency"></span><div class="status-dot checking" id="emailMcp-status"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="health-card card-gateways">
+                                    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>Gateways</h2>
+                                    <div class="service-list">
+                                        <div class="service-item" data-gateway="telegram">
+                                            <div class="icon icon-gateway"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.2 4.4L2.4 10.5c-.6.2-.6 1.1 0 1.3l4.4 1.6 1.6 5.1c.2.5.8.7 1.2.4l2.3-1.9 4.5 3.3c.5.3 1.1 0 1.2-.5L21.9 5.4c.2-.7-.4-1.3-1-.9z"/></svg></div>
+                                            <div class="info"><span class="name">Telegram</span><span class="gw-detail" id="gw-telegram-detail">Checking...</span></div>
+                                            <div class="status"><div class="status-dot checking" id="gw-telegram-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-gateway="slack">
+                                            <div class="icon icon-gateway"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M14 20.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5z"/><path d="M10 9.5C10 10.33 9.33 11 8.5 11h-5C2.67 11 2 10.33 2 9.5S2.67 8 3.5 8h5c.83 0 1.5.67 1.5 1.5z"/><path d="M10 3.5C10 4.33 9.33 5 8.5 5S7 4.33 7 3.5 7.67 2 8.5 2s1.5.67 1.5 1.5z"/></svg></div>
+                                            <div class="info"><span class="name">Slack</span><span class="gw-detail" id="gw-slack-detail">Checking...</span></div>
+                                            <div class="status"><div class="status-dot checking" id="gw-slack-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-gateway="okta">
+                                            <div class="icon icon-gateway"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+                                            <div class="info"><span class="name">Okta</span><span class="gw-detail" id="gw-okta-detail">Checking...</span></div>
+                                            <div class="status"><div class="status-dot checking" id="gw-okta-status"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Trust + Infrastructure + SDKs -->
+                            <div class="health-row-2">
+                                <div class="health-card card-trust">
+                                    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Trust Infrastructure</h2>
+                                    <div class="service-grid service-grid-2">
+                                        <div class="service-item" data-service="verifier">
+                                            <div class="icon icon-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                                            <div class="info"><span class="name">DVN Verifier</span></div>
+                                            <div class="status"><span class="latency" id="verifier-latency"></span><div class="status-dot checking" id="verifier-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-service="zk">
+                                            <div class="icon icon-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/><circle cx="12" cy="16" r="1"/></svg></div>
+                                            <div class="info"><span class="name">ZK Identity</span></div>
+                                            <div class="status"><span class="latency" id="zk-latency"></span><div class="status-dot checking" id="zk-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-service="tee">
+                                            <div class="icon icon-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></div>
+                                            <div class="info"><span class="name">TEE Attestation</span></div>
+                                            <div class="status"><span class="latency" id="tee-latency"></span><div class="status-dot checking" id="tee-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-service="escrow">
+                                            <div class="icon icon-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+                                            <div class="info"><span class="name">Escrow/Slashing</span></div>
+                                            <div class="status"><span class="latency" id="escrow-latency"></span><div class="status-dot checking" id="escrow-status"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="health-card card-infra">
+                                    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Infrastructure</h2>
+                                    <div class="service-list">
+                                        <div class="service-item" data-service="postgres">
+                                            <div class="icon icon-infra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+                                            <div class="info"><span class="name">PostgreSQL</span></div>
+                                            <div class="status"><div class="status-dot checking" id="postgres-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-service="redis">
+                                            <div class="icon icon-infra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+                                            <div class="info"><span class="name">Redis</span></div>
+                                            <div class="status"><div class="status-dot checking" id="redis-status"></div></div>
+                                        </div>
+                                        <div class="service-item" data-service="nginx">
+                                            <div class="icon icon-infra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+                                            <div class="info"><span class="name">Nginx</span></div>
+                                            <div class="status"><div class="status-dot checking" id="nginx-status"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="health-card card-sdks">
+                                    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>SDKs</h2>
+                                    <div class="sdk-list">
+                                        <div class="sdk-item">
+                                            <div class="icon python"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05z"/></svg></div>
+                                            <div class="info"><span class="name">Python SDK</span><span class="version">v0.1.0</span></div>
+                                            <div class="status"><div class="status-dot healthy"></div></div>
+                                        </div>
+                                        <div class="sdk-item">
+                                            <div class="icon javascript"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65z"/></svg></div>
+                                            <div class="info"><span class="name">JavaScript SDK</span><span class="version">v0.1.0</span></div>
+                                            <div class="status"><div class="status-dot healthy"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT COLUMN: E2E Test Results -->
+                        <div class="health-right">
+                            <div class="health-card card-e2e">
+                                <div class="e2e-header">
+                                    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>E2E Test Results</h2>
+                                    <div class="e2e-actions">
+                                        <span class="e2e-last-run" id="e2eLastRun">Not run yet</span>
+                                        <button class="btn btn-outline btn-sm" id="e2eRunBtn">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                            Run Tests
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- E2E Summary Bar -->
+                                <div class="e2e-summary" id="e2eSummary" style="display: none;">
+                                    <div class="e2e-summary-stat">
+                                        <span class="e2e-stat-value" id="e2eTotalTests">0</span>
+                                        <span class="e2e-stat-label">Total</span>
+                                    </div>
+                                    <div class="e2e-summary-stat passed">
+                                        <span class="e2e-stat-value" id="e2ePassedTests">0</span>
+                                        <span class="e2e-stat-label">Passed</span>
+                                    </div>
+                                    <div class="e2e-summary-stat failed">
+                                        <span class="e2e-stat-value" id="e2eFailedTests">0</span>
+                                        <span class="e2e-stat-label">Failed</span>
+                                    </div>
+                                    <div class="e2e-summary-stat">
+                                        <span class="e2e-stat-value" id="e2ePassRate">0%</span>
+                                        <span class="e2e-stat-label">Pass Rate</span>
+                                    </div>
+                                    <div class="e2e-progress-bar">
+                                        <div class="e2e-progress-fill" id="e2eProgressFill"></div>
+                                    </div>
+                                </div>
+
+                                <!-- E2E Test Phases -->
+                                <div class="e2e-phases" id="e2ePhases">
+                                    <div class="e2e-placeholder">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+                                        <span>Click "Run Tests" to execute the E2E test suite</span>
+                                        <span class="e2e-placeholder-sub">Tests 76 endpoints across 18 phases</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/dashboard-modal.js?v=1"></script>
+    <script src="../js/dashboard-theme.js?v=1"></script>
+    <script src="../js/dashboard-sidebar.js?v=1"></script>
+    <script src="../js/dashboard-search.js?v=1"></script>
+    <script src="../js/api.js?v=21"></script>
+    <script src="../js/dashboard.js?v=19"></script>
+    <script src="../js/session-timeout.js?v=2"></script>
+    <script src="../js/health.js?v=15"></script>
+</body>
+</html>

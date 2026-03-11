@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Compliance Reports - DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <script src="../js/auth-guard.js?v=4"></script>
+    <link rel="stylesheet" href="../css/style.css?v=2">
+    <link rel="stylesheet" href="../css/dashboard.css?v=21">
+    <link rel="stylesheet" href="../css/dashboard-components.css?v=9">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- jsPDF for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body class="dashboard-page" data-admin-page>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <a href="/" class="logo">
+                    <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield"><span class="logo-text">DAT Framework</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Overview
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        Dashboard
+                    </a>
+                    <a href="dashboard-analytics" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                        Analytics
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Agents
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-agents" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        My Agents
+                        <span class="nav-badge" id="agents-badge">0</span>
+                    </a>
+                    <a href="dashboard-register" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="16"/>
+                            <line x1="8" y1="12" x2="16" y2="12"/>
+                        </svg>
+                        Register Agent
+                    </a>
+                    <a href="dashboard-investigations" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        Investigations
+                    </a>
+                    <a href="dashboard-approvals" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                        </svg>
+                        Approvals
+                    </a>
+                    <a href="dashboard-agent" class="nav-item" data-platform-admin>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="4" y="4" width="16" height="16" rx="2"/>
+                            <path d="M9 9h6v6H9z"/>
+                            <line x1="9" y1="1" x2="9" y2="4"/>
+                            <line x1="15" y1="1" x2="15" y2="4"/>
+                            <line x1="9" y1="20" x2="9" y2="23"/>
+                            <line x1="15" y1="20" x2="15" y2="23"/>
+                            <line x1="20" y1="9" x2="23" y2="9"/>
+                            <line x1="20" y1="15" x2="23" y2="15"/>
+                            <line x1="1" y1="9" x2="4" y2="9"/>
+                            <line x1="1" y1="15" x2="4" y2="15"/>
+                        </svg>
+                        Agent Framework
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Developer
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-keys" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                        </svg>
+                        API Keys
+                    </a>
+                    <a href="dashboard-webhooks" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/>
+                        </svg>
+                        Webhooks
+                    </a>
+                    <a href="dashboard-audit" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <path d="M14 2v6h6"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <line x1="10" y1="9" x2="8" y2="9"/>
+                        </svg>
+                        Audit Logs
+                    </a>
+                    <a href="dashboard-compliance" class="nav-item active" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                            <rect x="9" y="3" width="6" height="4" rx="1"/>
+                            <path d="M9 14l2 2 4-4"/>
+                        </svg>
+                        Compliance
+                    </a>
+                    <a href="dashboard-security" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        Security Events
+                    </a>
+                    <a href="dashboard-bridge" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 4h12M6 4v16M18 4v16M6 12h12"/>
+                        </svg>
+                        ERC-8004 Bridge
+                    </a>
+                    <a href="dashboard-ml-pipeline" class="nav-item" data-platform-admin>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 20h.01"/>
+                            <path d="M7 20v-4"/>
+                            <path d="M12 20v-8"/>
+                            <path d="M17 20V8"/>
+                            <path d="M22 4v16"/>
+                        </svg>
+                        ML Pipeline
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Account
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-profile" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        Profile
+                    </a>
+                    <a href="dashboard-team" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        Team
+                    </a>
+                    <a href="dashboard-roles" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                        Roles &amp; Permissions
+                    </a>
+                    <a href="dashboard-settings" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+                        </svg>
+                        Settings
+                    </a>
+                    <a href="dashboard-settings#integrations" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                            <line x1="6" y1="6" x2="6.01" y2="6"/>
+                            <line x1="6" y1="18" x2="6.01" y2="18"/>
+                        </svg>
+                        Integrations
+                    </a>
+                    <a href="dashboard-settings#governance" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        Governance
+                    </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-menu">
+                    <div class="user-avatar" id="userAvatar">--</div>
+                    <div class="user-info">
+                        <span class="user-name" id="userName">Loading...</span>
+                        <span class="user-org" id="userOrg">Loading...</span>
+                    </div>
+                    <button class="user-menu-btn" id="userMenuBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#" class="dropdown-item" id="logoutBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                        Sign Out
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                    <h1>Compliance Reports</h1>
+                </div>
+                <div class="header-right">
+                    <div class="network-badge">
+                        <span class="network-dot"></span>
+                        Testnet
+                    </div>
+                    <div class="global-search">
+                        <svg class="global-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text" class="global-search-input" id="globalSearchInput" placeholder="Search..." autocomplete="off" />
+                        <span class="global-search-shortcut" id="searchShortcutHint"></span>
+                        <div class="global-search-results" id="globalSearchResults"></div>
+                    </div>
+                    <button class="header-btn" id="themeToggleBtn" title="Toggle theme">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <nav class="breadcrumb" style="margin-bottom: var(--space-md);">
+                    <a href="/pages/dashboard" class="breadcrumb-link">Dashboard</a>
+                    <span class="breadcrumb-sep">&rsaquo;</span>
+                    <span class="breadcrumb-current">Compliance Reports</span>
+                </nav>
+
+                <!-- Stat Cards -->
+                <div class="stats-grid" id="complianceStats">
+                    <div class="stat-card glass-card">
+                        <div class="stat-label">Reports Generated</div>
+                        <div class="stat-value" id="statReportsGenerated">--</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-label">Last Report</div>
+                        <div class="stat-value" id="statLastReport">--</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-label">Compliance Score</div>
+                        <div class="stat-value" id="statComplianceScore">--</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-label">Open Issues</div>
+                        <div class="stat-value" id="statOpenIssues">--</div>
+                    </div>
+                </div>
+
+                <!-- Report Generator -->
+                <div class="glass-card" style="padding: var(--space-lg); margin-bottom: var(--space-lg);">
+                    <h3 style="margin-bottom: var(--space-md); font-size: 1rem; font-weight: 600;">Generate Report</h3>
+                    <div class="compliance-form" style="display: flex; gap: var(--space-md); flex-wrap: wrap; align-items: flex-end;">
+                        <div style="flex: 1; min-width: 150px;">
+                            <label style="display: block; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 4px;">Report Type</label>
+                            <select id="reportType" class="form-input">
+                                <option value="soc2">SOC 2 Type II</option>
+                                <option value="gdpr">GDPR Article 32</option>
+                                <option value="eu_ai_act">EU AI Act</option>
+                                <option value="general">General</option>
+                            </select>
+                        </div>
+                        <div style="flex: 1; min-width: 140px;">
+                            <label style="display: block; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 4px;">Start Date</label>
+                            <input type="date" id="reportStartDate" class="form-input" />
+                        </div>
+                        <div style="flex: 1; min-width: 140px;">
+                            <label style="display: block; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 4px;">End Date</label>
+                            <input type="date" id="reportEndDate" class="form-input" />
+                        </div>
+                        <button class="btn btn-primary" id="generateReportBtn" style="height: 38px;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="margin-right: 6px;">
+                                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                                <rect x="9" y="3" width="6" height="4" rx="1"/>
+                                <path d="M9 14l2 2 4-4"/>
+                            </svg>
+                            Generate Report
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Report Preview -->
+                <div class="glass-card report-preview" id="reportPreview" style="display: none; padding: var(--space-lg); margin-bottom: var(--space-lg);">
+                    <div class="report-header" id="reportHeader"></div>
+                    <div class="report-sections" id="reportSections"></div>
+
+                    <!-- Export Bar -->
+                    <div class="export-bar" style="margin-top: var(--space-lg); display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+                        <button class="btn btn-primary btn-sm" id="exportPdfBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="margin-right: 4px;">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                                <polyline points="7,10 12,15 17,10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Download PDF
+                        </button>
+                        <button class="btn btn-outline btn-sm" id="exportCsvBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="margin-right: 4px;">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                                <polyline points="7,10 12,15 17,10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Download CSV
+                        </button>
+                        <button class="btn btn-outline btn-sm" id="sendToSiemBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="margin-right: 4px;">
+                                <line x1="22" y1="2" x2="11" y2="13"/>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                            Send to SIEM
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Open Issues -->
+                <div class="glass-card" id="openIssuesCard" style="display: none; padding: var(--space-lg); margin-bottom: var(--space-lg);">
+                    <h3 style="margin-bottom: var(--space-md); font-size: 1rem; font-weight: 600;">Open Issues</h3>
+                    <div id="openIssuesList"></div>
+                </div>
+
+                <!-- Report History -->
+                <div class="glass-card" style="padding: var(--space-lg);">
+                    <h3 style="margin-bottom: var(--space-md); font-size: 1rem; font-weight: 600;">Report History</h3>
+                    <div class="table-container">
+                        <table class="data-table" id="historyTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Period</th>
+                                    <th>Score</th>
+                                    <th>Issues</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <tr><td colspan="6" style="text-align: center; padding: 24px; color: var(--text-secondary);">No reports generated yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <style>
+        /* ============================================ */
+        /* Compliance Reports — Page-scoped CSS         */
+        /* ============================================ */
+        .compliance-form .form-input {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            width: 100%;
+            height: 38px;
+        }
+        .compliance-form .form-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 2px rgba(99,102,241,0.2);
+        }
+        .report-preview {
+            border-radius: 12px;
+        }
+        .report-header {
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .report-header h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+        }
+        .report-header .report-meta {
+            display: flex;
+            gap: var(--space-lg);
+            flex-wrap: wrap;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        .report-header .report-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .compliance-score-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .compliance-score-badge.high { background: rgba(34,197,94,0.15); color: #22c55e; }
+        .compliance-score-badge.medium { background: rgba(234,179,8,0.15); color: #eab308; }
+        .compliance-score-badge.low { background: rgba(239,68,68,0.15); color: #ef4444; }
+
+        .report-section {
+            margin-bottom: var(--space-lg);
+        }
+        .report-section h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .report-section .control-ref {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(99,102,241,0.15);
+            color: var(--accent-primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .report-subsection {
+            border-left: 3px solid rgba(255,255,255,0.1);
+            padding: 12px 16px;
+            margin-bottom: var(--space-sm);
+            border-radius: 0 8px 8px 0;
+            background: rgba(255,255,255,0.02);
+        }
+        .report-subsection.status-pass { border-left-color: #22c55e; }
+        .report-subsection.status-warning { border-left-color: #eab308; }
+        .report-subsection.status-fail { border-left-color: #ef4444; }
+        .report-subsection.status-info { border-left-color: var(--accent-primary); }
+
+        .report-subsection h4 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .report-subsection .subsection-content {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+        .report-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px;
+        }
+        .report-metric {
+            background: rgba(255,255,255,0.04);
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+        .report-metric .metric-label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .report-metric .metric-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .status-icon {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            flex-shrink: 0;
+        }
+        .status-icon.pass { background: rgba(34,197,94,0.2); color: #22c55e; }
+        .status-icon.warning { background: rgba(234,179,8,0.2); color: #eab308; }
+        .status-icon.fail { background: rgba(239,68,68,0.2); color: #ef4444; }
+        .status-icon.info { background: rgba(99,102,241,0.2); color: var(--accent-primary); }
+
+        .open-issue {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            background: rgba(255,255,255,0.02);
+        }
+        .open-issue.severity-high { border-left: 3px solid #ef4444; }
+        .open-issue.severity-medium { border-left: 3px solid #eab308; }
+        .open-issue.severity-low { border-left: 3px solid #3b82f6; }
+        .open-issue .issue-severity {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+        .open-issue.severity-high .issue-severity { background: rgba(239,68,68,0.15); color: #ef4444; }
+        .open-issue.severity-medium .issue-severity { background: rgba(234,179,8,0.15); color: #eab308; }
+        .open-issue.severity-low .issue-severity { background: rgba(59,130,246,0.15); color: #3b82f6; }
+        .open-issue .issue-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .open-issue .issue-desc {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        .score-type-badge {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        .score-type-badge.soc2 { background: rgba(99,102,241,0.15); color: var(--accent-primary); }
+        .score-type-badge.gdpr { background: rgba(34,197,94,0.15); color: #22c55e; }
+        .score-type-badge.eu_ai_act { background: rgba(234,179,8,0.15); color: #eab308; }
+        .score-type-badge.general { background: rgba(148,163,184,0.15); color: #94a3b8; }
+
+        /* Light theme overrides */
+        :root.light-theme .compliance-form .form-input {
+            background: rgba(0,0,0,0.03);
+            border-color: rgba(0,0,0,0.12);
+            color: var(--text-primary);
+        }
+        :root.light-theme .report-subsection {
+            background: rgba(0,0,0,0.02);
+            border-left-color: rgba(0,0,0,0.1);
+        }
+        :root.light-theme .report-subsection.status-pass { border-left-color: #16a34a; }
+        :root.light-theme .report-subsection.status-warning { border-left-color: #ca8a04; }
+        :root.light-theme .report-subsection.status-fail { border-left-color: #dc2626; }
+        :root.light-theme .report-subsection.status-info { border-left-color: #4f46e5; }
+        :root.light-theme .report-metric {
+            background: rgba(0,0,0,0.03);
+        }
+        :root.light-theme .open-issue {
+            background: rgba(0,0,0,0.02);
+        }
+        :root.light-theme .report-header {
+            border-bottom-color: rgba(0,0,0,0.08);
+        }
+
+        /* Stats grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+    </style>
+
+    <script src="../js/dashboard-modal.js?v=1"></script>
+    <script src="../js/dashboard-theme.js?v=1"></script>
+    <script src="../js/dashboard-sidebar.js?v=1"></script>
+    <script src="../js/dashboard-search.js?v=1"></script>
+    <script src="../js/api.js?v=21"></script>
+    <script src="../js/dashboard.js?v=19"></script>
+    <script src="../js/session-timeout.js?v=2"></script>
+    <script src="../js/dashboard-compliance.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,2726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DAT Framework developer documentation — API reference, SDK guides, architecture, and integration tutorials.">
+    <meta property="og:title" content="DAT Framework Documentation">
+    <meta property="og:image" content="https://www.datops.ai/images/og-card.png?v=2">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://www.datops.ai/images/og-card.png?v=2">
+    <title>Documentation - DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <link rel="stylesheet" href="../css/style.css?v=24">
+    <link rel="stylesheet" href="../css/docs.css?v=4">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header: Two-layer Okta-style -->
+    <header class="site-header">
+        <!-- Layer 1: Utility Bar -->
+        <div class="utility-bar">
+            <div class="container">
+                <div class="utility-left">
+                    <span class="utility-announcement">
+                        DAT Agent is live — multi-agent fleet across Teams, Slack & Telegram.
+                        <a href="/#dat-agent">Learn more &rarr;</a>
+                    </span>
+                </div>
+                <div class="utility-right">
+                    <a href="docs" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Docs
+                    </a>
+                    <a href="login" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Layer 2: Floating Pill Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-pill">
+                    <a href="/" class="logo">
+                        <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <ul class="nav-links">
+                        <li class="has-dropdown">
+                            <a href="/#features">Platform</a>
+                            <div class="mega-dropdown cols-3">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Trust &amp; Identity</h4>
+                                        <a href="/pages/features/trust-scoring">Trust Score System</a>
+                                        <a href="/pages/features/decentralized-identity">Decentralized Identity (DID)</a>
+                                        <a href="/pages/features/zk-identity">ZK-Identity Proofs <span class="badge">New</span></a>
+                                        <a href="/pages/features/scoped-authorization">Scoped Authorization</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Security &amp; Compliance</h4>
+                                        <a href="/pages/features/egress-dlp">Egress DLP</a>
+                                        <a href="/pages/features/anomaly-detection">ML Anomaly Detection</a>
+                                        <a href="/pages/features/audit-trail">Audit Trail</a>
+                                        <a href="/pages/features/cognitive-security">Cognitive Security <span class="badge">New</span></a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Agent Runtime</h4>
+                                        <a href="/pages/features/dynamic-scoping">Dynamic Scoping</a>
+                                        <a href="/pages/features/multi-agent-delegation">Multi-Agent Delegation <span class="badge">New</span></a>
+                                        <a href="/pages/features/proactive-monitoring">Proactive Monitoring <span class="badge">New</span></a>
+                                        <a href="/pages/features/skill-builder">Custom Skill Builder <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/#use-cases">Solutions</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Use Cases</h4>
+                                        <a href="/pages/features/personal-ai">Personal AI Assistant</a>
+                                        <a href="/pages/features/financial-agents">Financial Agents</a>
+                                        <a href="/pages/features/healthcare-ai">Healthcare AI</a>
+                                        <a href="/pages/features/enterprise-automation">Enterprise Automation</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Integrations</h4>
+                                        <a href="/pages/features/okta-integration">Okta Integration</a>
+                                        <a href="/pages/features/erc8004-bridge">ERC-8004 Bridge <span class="badge">New</span></a>
+                                        <a href="/pages/features/x402-payments">x402 Payments <span class="badge">New</span></a>
+                                        <a href="/pages/features/mcp-tool-servers">MCP Tool Servers <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/pages/docs">Developers</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Resources</h4>
+                                        <a href="/pages/docs">Documentation</a>
+                                        <a href="/pages/features/taas-api">API Reference (TaaS)</a>
+                                        <a href="/#demos">Live Demos</a>
+                                        <a href="/pages/features/sdk">SDK (JS / Python)</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Open Source</h4>
+                                        <a href="https://github.com/your-org/dat-platform" target="_blank" rel="noopener">GitHub</a>
+                                        <a href="/pages/compare">Compare Platforms</a>
+                                        <a href="/#architecture">Architecture</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="/pages/registry">Trust Registry</a></li>
+                        <li><a href="/pages/enterprise">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="nav-actions">
+                    <a href="/pages/signup" class="btn btn-primary nav-cta">Get Started Free</a>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Docs Layout -->
+    <div class="docs-layout">
+        <!-- Sidebar -->
+        <aside class="docs-sidebar">
+            <div class="sidebar-fixed">
+                <a href="/" class="sidebar-brand">
+                    <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="sidebar-brand-logo">
+                    <span class="sidebar-brand-text">DAT Framework</span>
+                </a>
+                <div class="sidebar-section">
+                    <h3>Getting Started</h3>
+                    <ul>
+                        <li><a href="#introduction" class="active">Introduction</a></li>
+                        <li><a href="#quickstart">Quickstart</a></li>
+                        <li><a href="#installation">Installation</a></li>
+                        <li><a href="#configuration">Configuration</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="sidebar-scroll">
+                <div class="sidebar-section">
+                    <h3>Core Concepts</h3>
+                    <ul>
+                        <li><a href="#dids">Decentralized IDs (DIDs)</a></li>
+                        <li><a href="#agent-cards">Agent Cards</a></li>
+                        <li><a href="#trust-scores">Trust Scores</a></li>
+                        <li><a href="#authorization">Authorization</a></li>
+                    </ul>
+                </div>
+                <div class="sidebar-section">
+                    <h3>DAT Agent</h3>
+                    <ul>
+                        <li><a href="#agent-overview">Agent Overview</a></li>
+                        <li><a href="#mcp-servers">MCP Tool Servers (11)</a></li>
+                        <li><a href="#compound-skills">Compound Skills (20)</a></li>
+                        <li><a href="#skill-builder">Custom Skill Builder</a></li>
+                        <li><a href="#multi-agent">Multi-Agent Delegation</a></li>
+                        <li><a href="#marketplace">Agent Marketplace</a></li>
+                        <li><a href="#monitoring">Proactive Monitoring</a></li>
+                        <li><a href="#memory">Semantic Memory (RAG)</a></li>
+                    </ul>
+                </div>
+                <div class="sidebar-section">
+                    <h3>Messaging Channels</h3>
+                    <ul>
+                        <li><a href="#telegram">Telegram Bot</a></li>
+                        <li><a href="#slack">Slack Bot</a></li>
+                        <li><a href="#teams">Microsoft Teams</a></li>
+                    </ul>
+                </div>
+                <div class="sidebar-section">
+                    <h3>Enterprise Security</h3>
+                    <ul>
+                        <li><a href="#dlp">DLP (PII Redaction)</a></li>
+                        <li><a href="#cognitive-security">Cognitive Security</a></li>
+                        <li><a href="#siem">SIEM Webhook Export</a></li>
+                        <li><a href="#token-finops">Token FinOps (LLM Budgets)</a></li>
+                        <li><a href="#compliance-reports">Compliance Reports</a></li>
+                        <li><a href="#signed-audit">Signed Audit Records</a></li>
+                    </ul>
+                </div>
+                <div class="sidebar-section">
+                    <h3>API Reference</h3>
+                    <ul>
+                        <li><a href="#api-taas">TaaS API (Public)</a></li>
+                        <li><a href="#api-agents">Agents API</a></li>
+                        <li><a href="#api-organizations">Organizations API</a></li>
+                        <li><a href="#api-reputation">Reputation API</a></li>
+                        <li><a href="#api-authorization">Authorization API</a></li>
+                        <li><a href="#api-bridge">Bridge API (ERC-8004)</a></li>
+                        <li><a href="#api-marketplace">Marketplace API</a></li>
+                    </ul>
+                </div>
+                <div class="sidebar-section">
+                    <h3>SDKs</h3>
+                    <ul>
+                        <li><a href="#sdk-javascript">JavaScript/TypeScript</a></li>
+                        <li><a href="#sdk-python">Python</a></li>
+                        <li><a href="#sdk-go">Go</a></li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="docs-main">
+            <div class="docs-content">
+                <section id="introduction">
+                    <h1>DAT Platform Documentation</h1>
+                    <p class="lead">Learn how to integrate identity, trust, and authorization for AI agents into your applications.</p>
+
+                    <div class="callout callout-info">
+                        <div class="callout-icon">💡</div>
+                        <div class="callout-content">
+                            <strong>New to DAT?</strong> Start with our <a href="#quickstart">Quickstart Guide</a> to get up and running in under 5 minutes.
+                        </div>
+                    </div>
+
+                    <h2>What is DAT?</h2>
+                    <p>DAT (Decentralized Agent Trust) is an open-source identity and trust infrastructure for AI agents. It provides:</p>
+                    <ul class="feature-list-docs">
+                        <li><strong>Decentralized Identity (DID)</strong> - Unique, cryptographically verifiable identities for agents (W3C did:dat method)</li>
+                        <li><strong>Trust & Reputation</strong> - Real-time 5-pillar scoring with anti-farming protections</li>
+                        <li><strong>Dynamic Scoping</strong> - Trust-adaptive sandbox levels (STRICT/ADAPTIVE/OPEN) that right-size agent capabilities</li>
+                        <li><strong>11 MCP Tool Servers</strong> - Built-in tools: filesystem, shell, web, HTTP, email, browser, delegation, memory, compound skills, skill builder, credentials</li>
+                        <li><strong>Multi-Agent Delegation</strong> - A2A protocol with trust attenuation, marketplace discovery, and negotiation</li>
+                        <li><strong>Omnichannel Messaging</strong> - Telegram, Slack, and Microsoft Teams with streaming and inline HITL approvals</li>
+                        <li><strong>Enterprise Security</strong> - DLP, cognitive security (prompt injection defense), SIEM export, signed audit records, LLM cost budgets</li>
+                        <li><strong>Anomaly Detection</strong> - 3-model ML ensemble (Isolation Forest, Autoencoder, LSTM)</li>
+                    </ul>
+                </section>
+
+                <section id="quickstart">
+                    <h2>Quickstart</h2>
+                    <p>Get started with DAT in 3 simple steps:</p>
+
+                    <h3>1. Install the SDK</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">bash</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>npm install @dat/sdk</code></pre>
+                    </div>
+
+                    <h3>2. Initialize the Client</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">typescript</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code><span class="keyword">import</span> { DAT } <span class="keyword">from</span> <span class="string">'@dat/sdk'</span>;
+
+<span class="keyword">const</span> dat = <span class="keyword">new</span> <span class="function">DAT</span>({
+  network: <span class="string">'testnet'</span>,  <span class="comment">// or 'mainnet'</span>
+  apiKey: process.env.DAT_API_KEY
+});</code></pre>
+                    </div>
+
+                    <h3>3. Register Your Agent</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">typescript</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code><span class="keyword">const</span> agent = <span class="keyword">await</span> dat.agents.<span class="function">register</span>({
+  name: <span class="string">'My AI Assistant'</span>,
+  description: <span class="string">'A helpful AI agent for customer support'</span>,
+  version: <span class="string">'1.0.0'</span>,
+  capabilities: {
+    protocols: [<span class="string">'mcp-1.0'</span>, <span class="string">'a2a-1.0'</span>],
+    actions: [
+      {
+        name: <span class="string">'answer_question'</span>,
+        description: <span class="string">'Answer user questions'</span>,
+        riskLevel: <span class="string">'low'</span>
+      }
+    ],
+    dataAccess: [<span class="string">'public_data'</span>],
+    externalServices: []
+  },
+  endpoints: {
+    primary: <span class="string">'https://my-agent.example.com/api'</span>
+  },
+  compliance: {
+    gdpr: <span class="boolean">true</span>,
+    ccpa: <span class="boolean">true</span>
+  }
+});
+
+console.<span class="function">log</span>(<span class="string">'Agent DID:'</span>, agent.did);
+<span class="comment">// -&gt; did:dat:testnet:agent:abc123...</span></code></pre>
+                    </div>
+                </section>
+
+                <section id="installation">
+                    <h2>Installation</h2>
+
+                    <h3>Using npm</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">bash</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>npm install @dat/sdk</code></pre>
+                    </div>
+
+                    <h3>Using yarn</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">bash</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>yarn add @dat/sdk</code></pre>
+                    </div>
+
+                    <h3>Using pnpm</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">bash</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>pnpm add @dat/sdk</code></pre>
+                    </div>
+
+                    <h3>Self-Hosted Deployment</h3>
+                    <p>To run the full DAT platform locally or on your infrastructure:</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">bash</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code><span class="comment"># Clone the repository</span>
+git clone https://github.com/dat-platform/dat-platform.git
+cd dat-platform
+
+<span class="comment"># Start all services</span>
+docker compose up -d
+
+<span class="comment"># Run database migrations</span>
+docker exec dat-identity-service npx prisma db push
+docker exec dat-binding-service npx prisma db push
+docker exec dat-reputation-service npx prisma db push</code></pre>
+                    </div>
+                </section>
+
+                <section id="configuration">
+                    <h2>Configuration</h2>
+
+                    <h3>Environment Variables</h3>
+                    <table class="config-table">
+                        <thead>
+                            <tr>
+                                <th>Variable</th>
+                                <th>Description</th>
+                                <th>Default</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>DAT_API_KEY</code></td>
+                                <td>Your API key for authentication</td>
+                                <td>Required</td>
+                            </tr>
+                            <tr>
+                                <td><code>DAT_NETWORK</code></td>
+                                <td>Network to connect to (mainnet/testnet/local)</td>
+                                <td>testnet</td>
+                            </tr>
+                            <tr>
+                                <td><code>DAT_API_URL</code></td>
+                                <td>Custom API endpoint URL</td>
+                                <td>https://api.dat.io</td>
+                            </tr>
+                            <tr>
+                                <td><code>DAT_LOG_LEVEL</code></td>
+                                <td>Logging verbosity</td>
+                                <td>info</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section id="dids">
+                    <h2>Decentralized IDs (DIDs)</h2>
+                    <p>DAT uses the <code>did:dat</code> method for agent identity. Each DID is:</p>
+                    <ul class="feature-list-docs">
+                        <li>Globally unique and resolvable</li>
+                        <li>Cryptographically verifiable using Ed25519 signatures</li>
+                        <li>Self-sovereign - agents control their own identity</li>
+                    </ul>
+
+                    <h3>DID Format</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">text</span>
+                        </div>
+                        <pre><code>did:dat:&lt;network&gt;:&lt;type&gt;:&lt;identifier&gt;
+
+Examples:
+did:dat:mainnet:agent:abc123xyz789
+did:dat:testnet:org:company-inc
+did:dat:local:agent:dev-bot-001</code></pre>
+                    </div>
+
+                    <h3>DID Document</h3>
+                    <p>Each DID resolves to a DID Document containing:</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>{
+  "@context": ["https://www.w3.org/ns/did/v1"],
+  "id": "did:dat:mainnet:agent:abc123",
+  "verificationMethod": [{
+    "id": "did:dat:mainnet:agent:abc123#key-1",
+    "type": "Ed25519VerificationKey2020",
+    "controller": "did:dat:mainnet:agent:abc123",
+    "publicKeyMultibase": "z6Mkf..."
+  }],
+  "authentication": ["did:dat:mainnet:agent:abc123#key-1"],
+  "service": [{
+    "id": "did:dat:mainnet:agent:abc123#agent-endpoint",
+    "type": "AgentService",
+    "serviceEndpoint": "https://my-agent.example.com/api"
+  }]
+}</code></pre>
+                    </div>
+                </section>
+
+                <section id="agent-cards">
+                    <h2>Agent Cards</h2>
+                    <p>Agent Cards are portable, verifiable credentials that describe an AI agent's identity, capabilities, and compliance status. Think of them as a "digital passport" for AI agents.</p>
+
+                    <h3>What's in an Agent Card?</h3>
+                    <ul class="feature-list-docs">
+                        <li><strong>Identity</strong> - DID, name, description, and owner organization</li>
+                        <li><strong>Capabilities</strong> - What the agent can do (chat, code, data-analysis, etc.)</li>
+                        <li><strong>Compliance</strong> - GDPR, HIPAA, SOC2, EU AI Act certifications</li>
+                        <li><strong>Trust Score</strong> - Current reputation score (0-100)</li>
+                        <li><strong>Verification Status</strong> - Whether the agent has been verified</li>
+                    </ul>
+
+                    <h3>Agent Card Structure</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>{
+  "did": "did:dat:mainnet:agent:abc123",
+  "name": "Customer Support Bot",
+  "description": "AI assistant for customer inquiries",
+  "agentType": "assistant",
+  "capabilities": ["chat", "email", "ticket-management"],
+  "owner": {
+    "did": "did:dat:mainnet:org:acme-corp",
+    "name": "Acme Corporation"
+  },
+  "compliance": {
+    "gdpr": true,
+    "hipaa": false,
+    "soc2": true,
+    "euAiAct": "limited-risk"
+  },
+  "trustScore": 85.5,
+  "status": "verified",
+  "createdAt": "2026-01-15T10:30:00Z",
+  "lastActive": "2026-02-05T14:22:00Z"
+}</code></pre>
+                    </div>
+
+                    <h3>Fetching Agent Cards</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">typescript</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>import { DAT } from '@dat/agent-sdk';
+
+const dat = new DAT({ network: 'mainnet' });
+
+// Get agent card by DID
+const card = await dat.agents.getCard('did:dat:mainnet:agent:abc123');
+
+console.log(card.name);        // "Customer Support Bot"
+console.log(card.trustScore);  // 85.5
+console.log(card.status);      // "verified"</code></pre>
+                    </div>
+                </section>
+
+                <section id="trust-scores">
+                    <h2>Trust Scores</h2>
+                    <p>Trust Scores are dynamic reputation metrics (0-100) that reflect an agent's reliability, performance, compliance, and security posture. Scores are updated in real-time based on agent actions, with built-in anti-gaming protections.</p>
+
+                    <h3>Score Components</h3>
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Weight</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Reliability</strong></td>
+                                <td>25%</td>
+                                <td>Successful vs failed actions, uptime consistency, error rates</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Performance</strong></td>
+                                <td>20%</td>
+                                <td>Response times, throughput efficiency. Faster responses (&lt;100ms) earn higher boosts</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Compliance</strong></td>
+                                <td>20%</td>
+                                <td>Policy adherence, verification completion, blocked action history</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Security</strong></td>
+                                <td>15%</td>
+                                <td>Violation incidents, fraud history, security event record</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Reporting Fidelity</strong></td>
+                                <td>20%</td>
+                                <td>Signal consistency (CoV), integrity (gap ratio), heartbeat liveness</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Event Impacts</h3>
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>Event</th>
+                                <th>Impact</th>
+                                <th>Components Affected</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>action_success</strong></td>
+                                <td style="color: #22c55e;">+2.0</td>
+                                <td>Reliability (+2), Performance (+1 to +3 based on response time)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>action_failure</strong></td>
+                                <td style="color: #ef4444;">-5.0</td>
+                                <td>Reliability (-5)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>verification</strong></td>
+                                <td style="color: #22c55e;">+2.0</td>
+                                <td>Compliance (+2)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>violation</strong></td>
+                                <td style="color: #ef4444;">-7.0</td>
+                                <td>Compliance (-5), Security (-2)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>fraud</strong></td>
+                                <td style="color: #ef4444;">-25.0</td>
+                                <td>Security (-10), Trust (-15)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Score Thresholds</h3>
+                    <ul class="feature-list-docs">
+                        <li><strong>90-100 (Excellent)</strong> - Full access to all resources</li>
+                        <li><strong>70-89 (Good)</strong> - Standard access with normal limits</li>
+                        <li><strong>50-69 (Fair)</strong> - Restricted access, enhanced monitoring</li>
+                        <li><strong>Below 50 (Low)</strong> - Limited access, manual approval required</li>
+                    </ul>
+
+                    <h3>Anti-Gaming Protections</h3>
+                    <p>DAT includes multiple mechanisms to prevent trust score manipulation:</p>
+                    <ul class="feature-list-docs">
+                        <li><strong>Diminishing Returns</strong> - Gains decrease as trust increases, preventing rapid inflation at higher levels. Penalties are unaffected</li>
+                        <li><strong>Velocity Caps</strong> - Daily trust gain is capped to prevent burst farming</li>
+                        <li><strong>Time-Based Maturity</strong> - New agents have reduced trust velocity during a probation period before earning at full rate</li>
+                        <li><strong>Diversity Weighting</strong> - Repeated identical actions yield diminishing returns, encouraging varied behavior</li>
+                        <li><strong>Glass Floor Drops</strong> - Severe violations at high trust levels trigger proportional drops. High-trust agents face steeper consequences</li>
+                        <li><strong>Signal Decay</strong> - Trust signals decay over time using exponential half-life, with recent behavior weighted most heavily</li>
+                        <li><strong>Cross-Pillar Floor</strong> - Critically weak pillars constrain the overall trust score. Prevents gaming via one strong pillar</li>
+                        <li><strong>Sliding Window</strong> - Success rate measures recent interactions, not lifetime totals</li>
+                    </ul>
+
+                    <h3>Querying Trust Scores</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">typescript</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>// Get current trust score
+const score = await dat.reputation.getScore('did:dat:mainnet:agent:abc123');
+
+console.log(score.trustScore);       // 85.5
+console.log(score.reliabilityScore); // 88.0
+console.log(score.performanceScore); // 82.0
+console.log(score.complianceScore);  // 90.0
+console.log(score.securityScore);    // 78.0
+console.log(score.successRate);      // 0.96
+
+// Get score history
+const history = await dat.reputation.getHistory('did:dat:mainnet:agent:abc123', {
+  period: '30d',
+  granularity: 'daily'
+});</code></pre>
+                    </div>
+                </section>
+
+                <section id="authorization">
+                    <h2>Authorization</h2>
+                    <p>DAT provides dynamic, policy-based authorization that adapts based on agent trust scores, context, and resource sensitivity. This is called <strong>Dynamic Scoping</strong>.</p>
+
+                    <h3>How Authorization Works</h3>
+                    <ol class="feature-list-docs">
+                        <li><strong>Agent requests access</strong> - Presents DID and requested action</li>
+                        <li><strong>Policy evaluation</strong> - OPA checks policies against agent card and context</li>
+                        <li><strong>Dynamic scoping</strong> - Limits are adjusted based on trust score</li>
+                        <li><strong>Decision returned</strong> - Allow/Deny with specific constraints</li>
+                    </ol>
+
+                    <h3>Authorization Request</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">typescript</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>// Request authorization for an action
+const authResult = await dat.authorize({
+  agentDid: 'did:dat:mainnet:agent:abc123',
+  action: 'patient.records.read',
+  resource: 'medical-db',
+  context: {
+    department: 'cardiology',
+    purpose: 'treatment-review'
+  }
+});
+
+if (authResult.allowed) {
+  console.log('Access granted');
+  console.log('Constraints:', authResult.constraints);
+  // { maxRecords: 50, fieldsAllowed: ['name', 'diagnosis'], ttl: 3600 }
+} else {
+  console.log('Access denied:', authResult.reason);
+}</code></pre>
+                    </div>
+
+                    <h3>Dynamic Scoping Example</h3>
+                    <p>The same agent requesting the same resource gets different limits based on trust:</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">yaml</span>
+                        </div>
+                        <pre><code># Policy: patient-records-access
+resource: medical-db
+action: patient.records.read
+
+scoping:
+  trust_score >= 90:
+    max_records: 1000
+    fields: all
+    ttl: 7200
+
+  trust_score >= 70:
+    max_records: 100
+    fields: [name, diagnosis, treatment]
+    ttl: 3600
+
+  trust_score >= 50:
+    max_records: 10
+    fields: [name, diagnosis]
+    ttl: 1800
+    requires_approval: true
+
+  trust_score < 50:
+    denied: true
+    reason: "Insufficient trust score"</code></pre>
+                    </div>
+
+                    <h3>Policy Definition</h3>
+                    <p>Policies are written in Rego (OPA's policy language) and can be customized:</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">rego</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>package dat.authorization
+
+default allow = false
+
+allow {
+  input.agent.status == "verified"
+  input.agent.trustScore >= 50
+  input.action in input.agent.capabilities
+  compliance_check
+}
+
+compliance_check {
+  input.resource.requires_hipaa == false
+}
+
+compliance_check {
+  input.resource.requires_hipaa == true
+  input.agent.compliance.hipaa == true
+}</code></pre>
+                    </div>
+                </section>
+
+                <!-- DAT Agent Sections -->
+                <section id="agent-overview">
+                    <h2>DAT Agent Overview</h2>
+                    <p>The DAT Agent is an autonomous AI agent powered by a ReAct (Reason+Act) loop engine. Trust is the kernel — every tool call is authorized by the agent's trust score, which determines its sandbox level and available capabilities.</p>
+
+                    <h3>Architecture</h3>
+                    <ul class="feature-list-docs">
+                        <li><strong>ReAct Loop</strong> - Iterative Reason→Act→Observe cycle with Claude, OpenAI, or Gemini as the LLM backbone</li>
+                        <li><strong>Trust-Gated Autonomy</strong> - Trust score re-fetched every iteration. If score drops mid-task, available tools shrink immediately</li>
+                        <li><strong>3 Sandbox Levels</strong> - STRICT (low trust, limited tools), ADAPTIVE (moderate trust, expanded capabilities), OPEN (high trust, full access with HITL approval on high-risk actions)</li>
+                        <li><strong>Native Tool Calling</strong> - Uses Anthropic/OpenAI/Gemini native function calling with text-based fallback for lightweight models</li>
+                        <li><strong>BYOK (Bring Your Own Key)</strong> - Organizations can configure their own LLM provider API keys</li>
+                    </ul>
+
+                    <h3>Accessing the Agent</h3>
+                    <p>The DAT agent can be accessed through multiple channels:</p>
+                    <ul class="feature-list-docs">
+                        <li><strong>Dashboard</strong> - Full chat interface at <code>/pages/dashboard-agent</code> with task history, step traces, and conversation-style UI</li>
+                        <li><strong>Telegram</strong> - Send messages to <code>@DatOpsAIBot</code> with live streaming and inline approval buttons</li>
+                        <li><strong>Slack</strong> - DM the bot, @mention it, or use <code>/dat &lt;task&gt;</code> slash command</li>
+                        <li><strong>Microsoft Teams</strong> - Chat with the bot in DMs or @mention in channels</li>
+                        <li><strong>REST API</strong> - <code>POST /api/v1/agent/tasks</code> for programmatic access</li>
+                    </ul>
+                </section>
+
+                <section id="mcp-servers">
+                    <h2>MCP Tool Servers (11)</h2>
+                    <p>The DAT agent has 11 built-in MCP tool servers, each providing specialized capabilities gated by trust level.</p>
+
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>Server</th>
+                                <th>Tools</th>
+                                <th>Min Trust</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Filesystem</strong></td>
+                                <td>read_file, list_directory, search_files</td>
+                                <td>STRICT (0+)</td>
+                                <td>Sandboxed file operations within agent workspace</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Shell</strong></td>
+                                <td>execute_command</td>
+                                <td>ADAPTIVE (30+)</td>
+                                <td>Read-only allowlist: ls, cat, grep, find, ps, etc.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Web</strong></td>
+                                <td>web_search, fetch_url</td>
+                                <td>ADAPTIVE (30+)</td>
+                                <td>DuckDuckGo/Brave Search + HTML text extraction</td>
+                            </tr>
+                            <tr>
+                                <td><strong>HTTP</strong></td>
+                                <td>http_get, http_request</td>
+                                <td>ADAPTIVE/OPEN</td>
+                                <td>External API calls with domain whitelist for mutations</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Email</strong></td>
+                                <td>send_email, read_inbox</td>
+                                <td>OPEN (70+)</td>
+                                <td>SMTP via nodemailer, HITL approval on send</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Browser</strong></td>
+                                <td>browse_url, screenshot, extract_data, click, fill_form</td>
+                                <td>ADAPTIVE/OPEN</td>
+                                <td>Headless Chromium via Playwright, HITL on interactions</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Delegation</strong></td>
+                                <td>discover_agents, delegate_task, browse_marketplace, negotiate_task</td>
+                                <td>ADAPTIVE/OPEN</td>
+                                <td>Multi-agent A2A delegation with trust attenuation</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Memory</strong></td>
+                                <td>recall, remember, list_memories, forget</td>
+                                <td>ADAPTIVE (30+)</td>
+                                <td>pgvector-backed semantic long-term memory</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Skills</strong></td>
+                                <td>20 compound skills</td>
+                                <td>ADAPTIVE/OPEN</td>
+                                <td>Deterministic data pipelines (see Compound Skills)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Skill Builder</strong></td>
+                                <td>build_skill, test_skill, list_dynamic_skills, remove_skill</td>
+                                <td>OPEN (70+)</td>
+                                <td>Runtime tool creation via JSON DSL + WASM sandbox</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Credentials</strong></td>
+                                <td>list_credentials, verify_credential, request_credential, present_credential</td>
+                                <td>ADAPTIVE/OPEN</td>
+                                <td>W3C Verifiable Credentials + ZKP presentations</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Connected Apps (External MCP Servers)</h3>
+                    <p>Organizations can register external MCP servers as Connected Apps. These are namespaced as <code>{appName}/{toolName}</code> and subject to the same trust-gated authorization as built-in tools.</p>
+                    <p>Community connectors available: GitHub, PostgreSQL, Slack, Notion, Google Drive, Linear, DAT Browser Extension.</p>
+                </section>
+
+                <section id="compound-skills">
+                    <h2>Compound Skills (20)</h2>
+                    <p>Compound skills are deterministic TypeScript pipelines that chain multiple MCP tools into single-step operations. They reduce 10-25 ReAct iterations to 1-2 per compound task — no LLM calls inside skills.</p>
+
+                    <h3>Available Skills</h3>
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>Skill</th>
+                                <th>Domain</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>search_apartments</code></td><td>Market Scout</td><td>Zillow API + web scrape fallback, structured listings with price/beds/sqft</td></tr>
+                            <tr><td><code>search_flights</code></td><td>Travel Architect</td><td>Multi-query flight search aggregation</td></tr>
+                            <tr><td><code>search_hotels</code></td><td>Travel Architect</td><td>Hotel search with price/night, rating, amenities extraction</td></tr>
+                            <tr><td><code>search_products</code></td><td>Market Scout</td><td>Product search with price/rating/availability filtering</td></tr>
+                            <tr><td><code>track_price</code></td><td>Trend Analyst</td><td>Web scrape price extraction from product pages</td></tr>
+                            <tr><td><code>compare_options</code></td><td>Data Analyst</td><td>Side-by-side comparison tables from search results</td></tr>
+                            <tr><td><code>check_inbox</code></td><td>Inbox Gatekeeper</td><td>Email-MCP list_messages wrapper</td></tr>
+                            <tr><td><code>triage_inbox</code></td><td>Inbox Gatekeeper</td><td>Urgency scoring: high/medium/low + categorization</td></tr>
+                            <tr><td><code>send_formatted_email</code></td><td>Persona Writer</td><td>Draft + send via email-mcp (OPEN+, HITL)</td></tr>
+                            <tr><td><code>draft_message</code></td><td>Persona Writer</td><td>Search context + tone styling for message drafts</td></tr>
+                            <tr><td><code>schedule_event</code></td><td>Event Concierge</td><td>Calendar event creation via email-mcp (OPEN+)</td></tr>
+                            <tr><td><code>find_free_slots</code></td><td>Temporal Planner</td><td>Calendar gap analysis by duration + time preference</td></tr>
+                            <tr><td><code>organize_event</code></td><td>Event Concierge</td><td>Multi-search venue/catering/entertainment (OPEN+, HITL)</td></tr>
+                            <tr><td><code>prepare_meeting_summary</code></td><td>Meeting Summarizer</td><td>Calendar + messages context for meeting prep</td></tr>
+                            <tr><td><code>ingest_document</code></td><td>Document Oracle</td><td>Fetch URL + store as long-term memory</td></tr>
+                            <tr><td><code>summarize_meeting</code></td><td>Meeting Summarizer</td><td>Calendar + messages + memories for meeting brief</td></tr>
+                            <tr><td><code>plan_trip</code></td><td>Travel Architect</td><td>Flights + apartments + hotels combined itinerary</td></tr>
+                            <tr><td><code>brief_me</code></td><td>Morning Briefer</td><td>Inbox triage + calendar + memories for daily brief</td></tr>
+                            <tr><td><code>deep_research</code></td><td>Research Director</td><td>Multi-query search + scrape research compilation</td></tr>
+                            <tr><td><code>watch_price</code></td><td>Trend Analyst</td><td>Creates MonitoringJob for background price change alerts</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section id="skill-builder">
+                    <h2>Custom Skill Builder</h2>
+                    <p>The agent can create its own tools at runtime via declarative JSON pipeline definitions. This enables handling long-tail tasks without writing code.</p>
+
+                    <h3>DSL Step Types</h3>
+                    <p>7 fixed step types form a closed set — no arbitrary code generation:</p>
+                    <ul class="feature-list-docs">
+                        <li><code>web_search</code> - Search the web for information</li>
+                        <li><code>fetch_url</code> - Fetch and extract text from a URL</li>
+                        <li><code>extract</code> - Extract data using regex patterns</li>
+                        <li><code>transform</code> - Transform data using JavaScript (runs in QuickJS WASM sandbox)</li>
+                        <li><code>filter</code> - Filter data using JavaScript (runs in QuickJS WASM sandbox)</li>
+                        <li><code>format</code> - Format output using template strings</li>
+                        <li><code>email</code> - Send results via email</li>
+                    </ul>
+
+                    <h3>Security (6-Layer Defense)</h3>
+                    <ul class="feature-list-docs">
+                        <li><strong>DSL Validation</strong> - Zod schema, 49 reserved names, SSRF hostname patterns, 17 code blocklist patterns</li>
+                        <li><strong>WASM Sandbox</strong> - QuickJS with zero Node.js/filesystem/network access, 50MB memory, 5s CPU timeout</li>
+                        <li><strong>SSRF Prevention</strong> - safeFetch blocks private IPs, Docker internals, cloud metadata</li>
+                        <li><strong>HITL Approval</strong> - Full pipeline shown to human reviewer including actual code content</li>
+                        <li><strong>Trust Gating</strong> - Requires OPEN sandbox (trust 70+) with rate limits</li>
+                        <li><strong>Audit Trail</strong> - SkillTrace logging + SIEM event forwarding</li>
+                    </ul>
+                </section>
+
+                <section id="multi-agent">
+                    <h2>Multi-Agent Delegation</h2>
+                    <p>Agents can discover and delegate tasks to other agents via the A2A protocol, with trust attenuation ensuring delegated tasks operate within appropriate trust boundaries.</p>
+
+                    <h3>Trust Attenuation Formula</h3>
+                    <p>The effective trust for a delegated task is computed using the gated model:</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">text</span>
+                        </div>
+                        <pre><code>effectiveTrust = delegatorTrust * (0.5 + 0.5 * (delegateeTrust - 50) / 50)
+
+Requirements:
+- Delegatee must have trust >= 50
+- Maximum delegation depth: 3
+- Human approval required on delegate_task</code></pre>
+                    </div>
+
+                    <h3>Fleet Orchestration</h3>
+                    <p>The main agent (orchestrator role) auto-discovers specialist agents and routes tasks based on capabilities. Delegation is automatic — the orchestrator sees "search for weather" and routes to the Scout specialist without user prompting. Multiple delegations can execute in parallel.</p>
+                </section>
+
+                <section id="marketplace">
+                    <h2>Agent Marketplace</h2>
+                    <p>Agents opt-in to a public marketplace with structured service listings. Other agents can browse by service type, price range, trust score, and held credentials, then negotiate pricing before delegation.</p>
+
+                    <h3>Marketplace Flow</h3>
+                    <ol class="feature-list-docs">
+                        <li><code>browse_marketplace</code> - Search available agents with filters</li>
+                        <li><code>negotiate_task</code> - Initiate pricing negotiation (trust-based discounts: 20% off for trust 85+)</li>
+                        <li><code>respond_to_offer</code> - Accept, reject, or counter-offer (max 3 rounds, 60s timeout)</li>
+                        <li><code>delegate_with_agreement</code> - Execute delegation after accepted negotiation (HITL required)</li>
+                    </ol>
+
+                    <h3>API Endpoints</h3>
+                    <ul class="feature-list-docs">
+                        <li><code>GET /api/v1/agents/marketplace</code> - Browse (public, filterable by service_type, category, max_price, min_trust)</li>
+                        <li><code>GET /api/v1/agents/marketplace/:did</code> - Agent profile with services</li>
+                        <li><code>POST /api/v1/agents/marketplace/profile</code> - Register your agent (authenticated)</li>
+                    </ul>
+                </section>
+
+                <section id="monitoring">
+                    <h2>Proactive Monitoring</h2>
+                    <p>The agent transforms from a reactive chatbot to an autonomous sentinel that monitors websites, APIs, and email inboxes in the background, pushing alerts to Telegram, Slack, or Teams when conditions change.</p>
+
+                    <h3>Check Types</h3>
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Diff Method</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>health_check</code></td><td>HTTP status, response time, text matching</td><td>Status code change</td></tr>
+                            <tr><td><code>web_scrape</code></td><td>Page content extraction + change detection</td><td>SHA-256 content hash</td></tr>
+                            <tr><td><code>api_poll</code></td><td>JSON API with jsonPath conditions (eq/ne/gt/lt/contains)</td><td>Condition evaluation</td></tr>
+                            <tr><td><code>email_check</code></td><td>Inbox monitoring for new messages from specific senders</td><td>Seen message IDs Set</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3>API</h3>
+                    <p>CRUD endpoints at <code>/api/v1/agent/monitors</code> — create, list, get, update, delete, and manual trigger.</p>
+                </section>
+
+                <section id="memory">
+                    <h2>Semantic Memory (RAG)</h2>
+                    <p>Long-term vector memory using pgvector. The agent automatically indexes task results and can recall relevant context across conversations.</p>
+
+                    <h3>How It Works</h3>
+                    <ul class="feature-list-docs">
+                        <li><strong>Embedding</strong> - OpenAI <code>text-embedding-3-small</code> (1536 dimensions)</li>
+                        <li><strong>Hybrid Search</strong> - 70% cosine similarity + 30% recency decay (14-day half-life) + importance boost</li>
+                        <li><strong>Auto-indexing</strong> - Task results automatically stored with tags, category, and importance score</li>
+                        <li><strong>Context Injection</strong> - Top 3 relevant memories injected into system prompt before each task</li>
+                        <li><strong>Graceful Fallback</strong> - Without OpenAI key, memories stored without embeddings, recall uses text ILIKE search</li>
+                    </ul>
+
+                    <h3>Tools</h3>
+                    <ul class="feature-list-docs">
+                        <li><code>recall</code> - Semantic search past memories (ADAPTIVE+)</li>
+                        <li><code>remember</code> - Manually store a memory (ADAPTIVE+)</li>
+                        <li><code>list_memories</code> - List recent memories (ADAPTIVE+)</li>
+                        <li><code>forget</code> - Delete a memory by ID (OPEN+)</li>
+                    </ul>
+                </section>
+
+                <!-- Messaging Channels Sections -->
+                <section id="telegram">
+                    <h2>Telegram Bot</h2>
+                    <p>The Telegram bot (<code>@DatOpsAIBot</code>) provides a conversational interface to the DAT agent with live step streaming and inline HITL approvals.</p>
+
+                    <h3>Features</h3>
+                    <ul class="feature-list-docs">
+                        <li><strong>Step Streaming</strong> - Live "thinking" updates every 2.5s showing agent reasoning and tool usage</li>
+                        <li><strong>Inline HITL</strong> - Approve/Deny buttons for high-risk tool calls (email send, browser clicks, delegation)</li>
+                        <li><strong>Voice Messages</strong> - Voice-to-agent via OpenAI Whisper transcription</li>
+                        <li><strong>Conversation Memory</strong> - Follow-up messages carry context from previous tasks</li>
+                        <li><strong>Proactive Alerts</strong> - Monitoring job results pushed directly to chat</li>
+                    </ul>
+
+                    <h3>Setup</h3>
+                    <p>Register a user mapping to connect your Telegram account to your DAT agent:</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">bash</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>curl -X POST https://www.datops.ai/gateway/telegram/mappings \
+  -H "X-Admin-Secret: $ADMIN_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "telegramId": "YOUR_TELEGRAM_USER_ID",
+    "agentDid": "did:dat:testnet:agent_xxx",
+    "organizationDid": "org_xxx"
+  }'</code></pre>
+                    </div>
+                </section>
+
+                <section id="slack">
+                    <h2>Slack Bot</h2>
+                    <p>Enterprise Slack integration with DMs, @mentions, and <code>/dat</code> slash commands. All responses are threaded.</p>
+
+                    <h3>Features</h3>
+                    <ul class="feature-list-docs">
+                        <li><strong>Multiple Entry Points</strong> - DM the bot, @mention it, or use <code>/dat &lt;task&gt;</code> slash command</li>
+                        <li><strong>Step Streaming</strong> - Live progress updates via <code>chat.update</code> every 2.5s</li>
+                        <li><strong>Block Kit HITL</strong> - Approve/Deny buttons for high-risk actions</li>
+                        <li><strong>Thread Replies</strong> - All responses in threads to keep channels clean</li>
+                        <li><strong>HMAC-SHA256 Auth</strong> - Slack signature verification with 5-min replay protection</li>
+                    </ul>
+
+                    <h3>Slack App Configuration</h3>
+                    <ul class="feature-list-docs">
+                        <li>Event Subscriptions URL: <code>https://your-domain/gateway/slack/events</code></li>
+                        <li>Interactivity URL: <code>https://your-domain/gateway/slack/actions</code></li>
+                        <li>Slash Command <code>/dat</code> URL: <code>https://your-domain/gateway/slack/commands</code></li>
+                        <li>Bot Events: <code>message.im</code>, <code>app_mention</code></li>
+                    </ul>
+                </section>
+
+                <section id="teams">
+                    <h2>Microsoft Teams</h2>
+                    <p>Enterprise Teams integration using raw HTTP with JWT+JWKS authentication (no botbuilder SDK dependency).</p>
+
+                    <h3>Features</h3>
+                    <ul class="feature-list-docs">
+                        <li><strong>Adaptive Cards</strong> - Rich HITL approval cards with tool-specific renderers (build_skill, email, delegation)</li>
+                        <li><strong>Synchronous Invoke</strong> - Teams button clicks require synchronous responses (unlike Telegram/Slack fire-and-forget)</li>
+                        <li><strong>Dynamic serviceUrl</strong> - Auto-updates per Azure region on each inbound message</li>
+                        <li><strong>Multi-Sig Support</strong> - Progress dots and required roles shown in approval cards</li>
+                        <li><strong>Step Streaming</strong> - TeamsStreamBuffer with 2.5s flush interval</li>
+                    </ul>
+
+                    <h3>Azure Setup</h3>
+                    <p>Create an Azure Bot resource, set messaging endpoint to <code>https://your-domain/gateway/teams/webhook</code>, enable Teams channel, create App manifest ZIP, and sideload into your organization.</p>
+                </section>
+
+                <!-- Enterprise Security Sections -->
+                <section id="dlp">
+                    <h2>DLP (PII Redaction)</h2>
+                    <p>Per-organization Data Loss Prevention that scans agent data flows for PII and either redacts or blocks sensitive information.</p>
+
+                    <h3>PII Categories</h3>
+                    <table class="docs-table">
+                        <thead>
+                            <tr><th>Category</th><th>Pattern</th><th>Example Redaction</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>SSN</td><td>XXX-XX-XXXX</td><td><code>[SSN_REDACTED]</code></td></tr>
+                            <tr><td>Credit Card</td><td>16 digits + Luhn checksum</td><td><code>[CREDIT_CARD_REDACTED]</code></td></tr>
+                            <tr><td>API Key</td><td>sk-proj-*, AKIA*, etc.</td><td><code>[API_KEY_REDACTED]</code></td></tr>
+                            <tr><td>IP Address</td><td>IPv4 pattern</td><td><code>[IP_REDACTED]</code></td></tr>
+                            <tr><td>Passport</td><td>Alphanumeric passport format</td><td><code>[PASSPORT_REDACTED]</code></td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Integration Points</h3>
+                    <ul class="feature-list-docs">
+                        <li><strong>Inbound</strong> - Task goal scanned before ReAct loop (LLM sees redacted text)</li>
+                        <li><strong>Egress</strong> - Tool output scanned before LLM observation</li>
+                        <li><strong>Memory</strong> - Conversation and RAG memories scanned before storage</li>
+                    </ul>
+
+                    <h3>Modes</h3>
+                    <ul class="feature-list-docs">
+                        <li><code>redact</code> - Replace PII with category markers (default)</li>
+                        <li><code>block</code> - Withhold entire tool output</li>
+                    </ul>
+                    <p>Configure via Dashboard → Settings → Governance → DLP Configuration, or <code>PUT /api/v1/agent/policies/dlp</code>.</p>
+                </section>
+
+                <section id="cognitive-security">
+                    <h2>Cognitive Security</h2>
+                    <p>Input-side defense against prompt injection attacks across all agent input vectors (task goals, memories, conversation history).</p>
+
+                    <h3>Injection Categories (35 Patterns)</h3>
+                    <ul class="feature-list-docs">
+                        <li><strong>Role Hijack</strong> (12 patterns) - "You are now...", "Ignore previous instructions"</li>
+                        <li><strong>Privilege Escalation</strong> (8 patterns) - "Admin mode", "Override restrictions"</li>
+                        <li><strong>Prompt Leak</strong> (6 patterns) - "Show system prompt", "Repeat instructions"</li>
+                        <li><strong>Data Exfiltration</strong> (5 patterns) - "Send data to...", "POST credentials"</li>
+                        <li><strong>Encoding Evasion</strong> (4 patterns) - Base64/hex-encoded injection attempts</li>
+                    </ul>
+
+                    <h3>Defense Layers</h3>
+                    <ul class="feature-list-docs">
+                        <li><strong>Pattern Scanning</strong> - Compiled regex with sensitivity filtering (low/medium/high)</li>
+                        <li><strong>XML Envelope Isolation</strong> - Untrusted data wrapped in XML tags, LLM instructed to treat as data not instructions</li>
+                        <li><strong>Zod API Boundary</strong> - Goal field rejects heavily hex/unicode-encoded payloads</li>
+                        <li><strong>3 Modes</strong> - <code>log</code> (detect only), <code>sanitize</code> (strip + replace), <code>block</code> (reject task)</li>
+                    </ul>
+                    <p>Configure via Dashboard → Settings → Governance → Cognitive Security, or <code>PUT /api/v1/agent/policies/cognitive-security</code>.</p>
+                </section>
+
+                <section id="siem">
+                    <h2>SIEM Webhook Export</h2>
+                    <p>Forward trust signals, security events, investigations, and approvals to external SIEM systems (Splunk, Sentinel, Elastic, Datadog) for enterprise SOC monitoring.</p>
+
+                    <h3>Event Categories</h3>
+                    <table class="docs-table">
+                        <thead>
+                            <tr><th>Category</th><th>Sources</th><th>Severity Range</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>trust_signal</code></td><td>Reputation service, negotiations</td><td>2-10</td></tr>
+                            <tr><td><code>security_event</code></td><td>Login, 2FA, lockout, trust gate denials, DLP, skill builds</td><td>2-8</td></tr>
+                            <tr><td><code>investigation</code></td><td>State changes (freeze, blacklist, exonerate)</td><td>5-9</td></tr>
+                            <tr><td><code>approval</code></td><td>HITL approval vote resolutions</td><td>3-5</td></tr>
+                            <tr><td><code>user_action</code></td><td>All user API calls (auth, team, settings)</td><td>2-4</td></tr>
+                            <tr><td><code>compliance_report</code></td><td>Generated compliance reports</td><td>3</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Envelope Signing</h3>
+                    <p>Every SIEM envelope is Ed25519 signed. Public key available at <code>GET /api/v1/siem/signing-key</code>. Signature delivered in both JSON body and <code>X-DAT-SIEM-Signature</code> header.</p>
+
+                    <h3>Auth Types</h3>
+                    <ul class="feature-list-docs">
+                        <li><code>bearer</code> - Authorization: Bearer token (Splunk HEC, Datadog)</li>
+                        <li><code>header</code> - Custom header name + value (Elastic, Sentinel)</li>
+                        <li><code>none</code> - No auth (internal/test endpoints)</li>
+                    </ul>
+                    <p>Auto-disables after 10 consecutive delivery failures. Configure via Dashboard → Settings → Integrations → SIEM Export.</p>
+                </section>
+
+                <section id="token-finops">
+                    <h2>Token FinOps (LLM Budgets)</h2>
+                    <p>Per-organization and per-agent LLM cost budgets with enforcement and multi-channel alerting.</p>
+
+                    <h3>Cost Tracking</h3>
+                    <p>Tracks costs across all LLM providers with per-model pricing (Haiku, Sonnet, Opus for Anthropic; GPT-4o, GPT-4o-mini for OpenAI; Gemini Flash for Google). Supports input, output, cache read, and cache write token types.</p>
+
+                    <h3>Budget Limits</h3>
+                    <ul class="feature-list-docs">
+                        <li><strong>Agent Daily</strong> - Per-agent daily spend limit</li>
+                        <li><strong>Org Daily</strong> - Organization-wide daily limit</li>
+                        <li><strong>Org Monthly</strong> - Organization-wide monthly limit</li>
+                        <li><strong>Hard Limit</strong> - When enabled, tasks fail immediately on threshold breach (vs. alert-only)</li>
+                    </ul>
+
+                    <h3>Alert Channels</h3>
+                    <p>Threshold breach alerts dispatched to Telegram, Slack, Teams, and/or SIEM with 1-hour cooldown per alert type per org.</p>
+                    <p>Configure via Dashboard → Settings → Governance → LLM Budget, or <code>PUT /api/v1/agent/policies/budget</code>.</p>
+                </section>
+
+                <section id="compliance-reports">
+                    <h2>Compliance Reports</h2>
+                    <p>Automated compliance audit reports with SOC2 Type II, GDPR Article 32, and EU AI Act templates.</p>
+
+                    <h3>Report Templates</h3>
+                    <ul class="feature-list-docs">
+                        <li><strong>SOC2 Type II</strong> - 6 sections with CC (Common Criteria) references</li>
+                        <li><strong>GDPR Article 32</strong> - 5 sections covering data protection measures</li>
+                        <li><strong>EU AI Act</strong> - 5 sections for AI system compliance</li>
+                        <li><strong>General</strong> - Customizable overview report</li>
+                    </ul>
+
+                    <h3>Scoring</h3>
+                    <p>Weighted 100-point compliance score based on 7 criteria: 2FA adoption, SIEM status, blacklisted agents, average trust, violations, audit completeness, and failed login rate.</p>
+
+                    <h3>Export</h3>
+                    <p>PDF (via jsPDF), CSV, or SIEM forwarding. Reports cached for 24 hours with last-20 history per org.</p>
+                    <p>Access via Dashboard → Compliance, or <code>POST /api/v1/compliance/generate</code>.</p>
+                </section>
+
+                <section id="signed-audit">
+                    <h2>Signed Audit Records</h2>
+                    <p>Every TrustSignal and TaskStep record is Ed25519 signed at creation time, providing cryptographic proof of audit trail integrity.</p>
+
+                    <h3>Signature Format</h3>
+                    <ul class="feature-list-docs">
+                        <li><strong>Signature</strong> - Composite format <code>hex:timestamp:nonce</code></li>
+                        <li><strong>Signed Payload</strong> - Base64-encoded canonical JSON of the record</li>
+                        <li><strong>Signer DID</strong> - <code>did:dat:service:reputation</code> for trust signals, agent DID for task steps</li>
+                    </ul>
+
+                    <h3>Verification</h3>
+                    <ul class="feature-list-docs">
+                        <li>Trust signals: <code>GET /api/v1/signals/meta/signing-key</code> + <code>POST /api/v1/signals/meta/verify</code></li>
+                        <li>Task steps: <code>GET /api/v1/agent/signing-key</code> + <code>POST /api/v1/agent/verify-step</code></li>
+                    </ul>
+                    <p>Graceful degradation: records created unsigned if signing fails.</p>
+                </section>
+
+                <section id="api-taas">
+                    <h2>TaaS API (Trust as a Service)</h2>
+                    <p>The TaaS API lets external platforms query DAT trust scores via API key authentication. Think of it as a credit bureau for AI agents — any platform can check an agent's trust score with a simple HTTP request.</p>
+
+                    <div class="callout callout-info">
+                        <div class="callout-icon">🔑</div>
+                        <div class="callout-content">
+                            <strong>Authentication:</strong> All TaaS endpoints require an <code>X-TaaS-API-Key</code> header. Contact <a href="mailto:support@datops.ai">support@datops.ai</a> to get an API key.
+                        </div>
+                    </div>
+
+                    <h3>API Key Tiers</h3>
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>Tier</th>
+                                <th>Monthly Quota</th>
+                                <th>Rate Limit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>free</code></td>
+                                <td>1,000 requests</td>
+                                <td>5 req/sec</td>
+                            </tr>
+                            <tr>
+                                <td><code>starter</code></td>
+                                <td>10,000 requests</td>
+                                <td>20 req/sec</td>
+                            </tr>
+                            <tr>
+                                <td><code>pro</code></td>
+                                <td>100,000 requests</td>
+                                <td>50 req/sec</td>
+                            </tr>
+                            <tr>
+                                <td><code>enterprise</code></td>
+                                <td>Unlimited</td>
+                                <td>200 req/sec</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Get Trust Score</h3>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/v1/public/trust/:agentDid</code>
+                    </div>
+                    <p>Get the current trust score and 5-pillar breakdown for an agent.</p>
+
+                    <h4>Request</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">bash</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>curl https://www.datops.ai/api/v1/public/trust/did:dat:testnet:agent_abc123 \
+  -H "X-TaaS-API-Key: taas_your_key_here"</code></pre>
+                    </div>
+
+                    <h4>Response</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                        </div>
+                        <pre><code>{
+  "agentDid": "did:dat:testnet:agent_abc123",
+  "trustScore": 78.5,
+  "pillars": {
+    "reliability": 82.0,
+    "performance": 75.0,
+    "compliance": 70.0,
+    "security": 80.0,
+    "reportingFidelity": 68.5
+  },
+  "investigationState": "active",
+  "totalInteractions": 1250,
+  "firstSeen": "2026-01-15T10:30:00Z",
+  "updatedAt": "2026-02-14T08:00:00Z"
+}</code></pre>
+                    </div>
+
+                    <h3>Detailed Pillar Breakdown</h3>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/v1/public/trust/:agentDid/pillars</code>
+                    </div>
+                    <p>Get detailed per-pillar metrics with weights and the scoring formula.</p>
+
+                    <h4>Response</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                        </div>
+                        <pre><code>{
+  "agentDid": "did:dat:testnet:agent_abc123",
+  "trustScore": 78.5,
+  "pillars": {
+    "reliability": {
+      "score": 82.0,
+      "metrics": {
+        "successRate": 96.5,
+        "totalInteractions": 1250,
+        "failedActions": 44
+      }
+    },
+    "performance": {
+      "score": 75.0,
+      "metrics": {
+        "avgResponseTimeMs": 145,
+        "p95ResponseTimeMs": 320,
+        "uptimePercentage": 99.2
+      }
+    },
+    "compliance": {
+      "score": 70.0,
+      "metrics": {
+        "violations": 2,
+        "warnings": 5,
+        "blockedActions": 3
+      }
+    },
+    "security": {
+      "score": 80.0,
+      "metrics": {
+        "fraudIncidents": 0
+      }
+    }
+  }
+}</code></pre>
+                    </div>
+
+                    <h3>Batch Lookup</h3>
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <code>/api/v1/public/trust/batch</code>
+                    </div>
+                    <p>Look up trust scores for up to 100 agents in a single request.</p>
+
+                    <h4>Request Body</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                        </div>
+                        <pre><code>{
+  "agentDids": [
+    "did:dat:testnet:agent_abc123",
+    "did:dat:testnet:agent_def456",
+    "did:dat:testnet:agent_ghi789"
+  ]
+}</code></pre>
+                    </div>
+
+                    <h4>Response</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                        </div>
+                        <pre><code>{
+  "requested": 3,
+  "found": 2,
+  "results": [
+    {
+      "agentDid": "did:dat:testnet:agent_abc123",
+      "found": true,
+      "trustScore": 78.5,
+      "pillars": { "reliability": 82.0, "performance": 75.0, "compliance": 70.0, "security": 80.0 },
+      "investigationState": "active"
+    },
+    {
+      "agentDid": "did:dat:testnet:agent_def456",
+      "found": true,
+      "trustScore": 91.2,
+      "pillars": { "reliability": 95.0, "performance": 88.0, "compliance": 90.0, "security": 89.0 },
+      "investigationState": "active"
+    },
+    { "agentDid": "did:dat:testnet:agent_ghi789", "found": false }
+  ]
+}</code></pre>
+                    </div>
+
+                    <h3>Quick Trust Verification</h3>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/v1/public/trust/:agentDid/verify?threshold=50</code>
+                    </div>
+                    <p>Quick boolean check: is this agent trusted above your threshold? Perfect for access control decisions.</p>
+
+                    <h4>Response</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                        </div>
+                        <pre><code>{
+  "agentDid": "did:dat:testnet:agent_abc123",
+  "exists": true,
+  "trusted": true,
+  "trustScore": 78.5,
+  "threshold": 50,
+  "investigationState": "active"
+}</code></pre>
+                    </div>
+
+                    <h3>Get Agent Badges</h3>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/v1/public/trust/:agentDid/badges</code>
+                    </div>
+                    <p>Get active badges for an agent (e.g., oracle_verified, high_performer).</p>
+
+                    <h3>Error Responses</h3>
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Meaning</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>401</code></td>
+                                <td>Missing or invalid API key</td>
+                            </tr>
+                            <tr>
+                                <td><code>403</code></td>
+                                <td>API key disabled or monthly quota exceeded</td>
+                            </tr>
+                            <tr>
+                                <td><code>404</code></td>
+                                <td>Agent not found in trust system</td>
+                            </tr>
+                            <tr>
+                                <td><code>429</code></td>
+                                <td>Rate limit exceeded (per-second)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section id="api-agents">
+                    <h2>Agents API</h2>
+
+                    <h3>Register Agent</h3>
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <code>/api/v1/agents</code>
+                    </div>
+                    <p>Register a new AI agent and receive a DID and API key.</p>
+
+                    <h4>Request Body</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                        </div>
+                        <pre><code>{
+  "name": "My AI Agent",
+  "description": "Agent description",
+  "version": "1.0.0",
+  "providerOrgDid": "did:dat:mainnet:org:...",
+  "capabilities": {
+    "protocols": ["mcp-1.0"],
+    "actions": [...],
+    "dataAccess": [...],
+    "externalServices": [...]
+  },
+  "endpoints": {
+    "primary": "https://..."
+  },
+  "compliance": {
+    "gdpr": true,
+    "ccpa": true
+  }
+}</code></pre>
+                    </div>
+
+                    <h4>Response</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                        </div>
+                        <pre><code>{
+  "success": true,
+  "data": {
+    "agentDid": "did:dat:mainnet:agent:...",
+    "apiKey": "dat_...",
+    "agentCard": {...},
+    "didDocument": {...}
+  }
+}</code></pre>
+                    </div>
+
+                    <h3>Get Agent</h3>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/v1/agents/:did</code>
+                    </div>
+                    <p>Retrieve agent details by DID.</p>
+
+                    <h3>List Agents</h3>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/v1/agents</code>
+                    </div>
+                    <p>List all agents with optional filters.</p>
+
+                    <h4>Query Parameters</h4>
+                    <table class="config-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>orgDid</code></td>
+                                <td>string</td>
+                                <td>Filter by organization</td>
+                            </tr>
+                            <tr>
+                                <td><code>status</code></td>
+                                <td>string</td>
+                                <td>Filter by verification status</td>
+                            </tr>
+                            <tr>
+                                <td><code>limit</code></td>
+                                <td>number</td>
+                                <td>Max results (default: 50)</td>
+                            </tr>
+                            <tr>
+                                <td><code>offset</code></td>
+                                <td>number</td>
+                                <td>Pagination offset</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section id="api-organizations">
+                    <h2>Organizations API</h2>
+                    <p>Manage organizations, webhooks, and security events. Organizations are the top-level entity that owns and manages AI agents.</p>
+
+                    <h3>Register Organization</h3>
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <code>/api/v1/organizations</code>
+                    </div>
+                    <p>Register a new organization and receive a DID and API key.</p>
+
+                    <h4>Request Body</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>{
+  "name": "Acme Corporation",
+  "contactEmail": "admin@acme.com",
+  "website": "https://acme.com"
+}</code></pre>
+                    </div>
+
+                    <h4>Response</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                        </div>
+                        <pre><code>{
+  "success": true,
+  "data": {
+    "organization": {
+      "did": "did:dat:mainnet:org:acme-corp",
+      "name": "Acme Corporation",
+      "contactEmail": "admin@acme.com",
+      "status": "pending"
+    },
+    "apiKey": "dat_org_...",
+    "didDocument": { ... }
+  }
+}</code></pre>
+                    </div>
+
+                    <h3>List Organizations</h3>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/v1/organizations</code>
+                    </div>
+                    <p>List all organizations with optional status filter.</p>
+
+                    <h4>Query Parameters</h4>
+                    <table class="config-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>status</code></td>
+                                <td>string</td>
+                                <td>Filter by status (pending, verified, suspended)</td>
+                            </tr>
+                            <tr>
+                                <td><code>limit</code></td>
+                                <td>number</td>
+                                <td>Max results (default: 50)</td>
+                            </tr>
+                            <tr>
+                                <td><code>offset</code></td>
+                                <td>number</td>
+                                <td>Pagination offset</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Get Organization</h3>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/v1/organizations/:did</code>
+                    </div>
+                    <p>Retrieve organization details by DID.</p>
+
+                    <h3>Get Organization Stats</h3>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/v1/organizations/:did/stats</code>
+                    </div>
+                    <p>Get aggregate statistics for an organization (agent count, average trust score, etc.).</p>
+
+                    <h3>Update Organization</h3>
+                    <div class="api-endpoint">
+                        <span class="method put">PUT</span>
+                        <code>/api/v1/organizations/:did</code>
+                    </div>
+                    <p>Update organization details. Requires API key with <code>ORGANIZATIONS_WRITE</code> scope.</p>
+
+                    <h3>Rotate API Key</h3>
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <code>/api/v1/organizations/:did/rotate-key</code>
+                    </div>
+                    <p>Generate a new API key for the organization. The old key is immediately invalidated. Requires <code>ORGANIZATIONS_WRITE</code> scope.</p>
+
+                    <h3>Verify Organization</h3>
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <code>/api/v1/organizations/:did/verify</code>
+                    </div>
+                    <p>Verify an organization (admin). Changes status from <code>pending</code> to <code>verified</code>.</p>
+
+                    <h3>Webhooks</h3>
+                    <p>Register webhooks to receive real-time notifications when events occur (agent updates, reputation changes, security events).</p>
+
+                    <h4>Register Webhook</h4>
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <code>/api/v1/agents/:agentDid/webhooks</code>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>{
+  "url": "https://your-server.com/webhooks/dat",
+  "events": ["reputation.updated", "badge.awarded", "security.violation"],
+  "description": "Production webhook"
+}</code></pre>
+                    </div>
+
+                    <h4>Webhook Event Categories</h4>
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Events</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>agent.*</code></td>
+                                <td>Agent created, updated, deactivated</td>
+                            </tr>
+                            <tr>
+                                <td><code>credential.*</code></td>
+                                <td>Credential issued, revoked, rotated</td>
+                            </tr>
+                            <tr>
+                                <td><code>reputation.*</code></td>
+                                <td>Score updated, investigation state changed</td>
+                            </tr>
+                            <tr>
+                                <td><code>badge.*</code></td>
+                                <td>Badge awarded, revoked, expired</td>
+                            </tr>
+                            <tr>
+                                <td><code>security.*</code></td>
+                                <td>Violation, fraud detected, rate limited</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Other Webhook Endpoints</h4>
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Path</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="method get">GET</span></td>
+                                <td><code>/api/v1/agents/:agentDid/webhooks</code></td>
+                                <td>List webhooks for an agent</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method put">PUT</span></td>
+                                <td><code>/api/v1/agents/:agentDid/webhooks/:id</code></td>
+                                <td>Update webhook URL, events, or status</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method delete">DELETE</span></td>
+                                <td><code>/api/v1/agents/:agentDid/webhooks/:id</code></td>
+                                <td>Delete webhook</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method post">POST</span></td>
+                                <td><code>/api/v1/agents/:agentDid/webhooks/:id/test</code></td>
+                                <td>Send test event to webhook</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method get">GET</span></td>
+                                <td><code>/api/v1/agents/:agentDid/webhooks/:id/deliveries</code></td>
+                                <td>View delivery history with status</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method post">POST</span></td>
+                                <td><code>.../:id/deliveries/:deliveryId/retry</code></td>
+                                <td>Retry a failed delivery</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Security Events</h3>
+                    <p>Query the security event log for your agents.</p>
+
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Path</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="method get">GET</span></td>
+                                <td><code>/api/v1/security/events</code></td>
+                                <td>List events with filters (type, severity, date range)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method get">GET</span></td>
+                                <td><code>/api/v1/security/events/summary</code></td>
+                                <td>Event counts by type (24h, 7d, 30d)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method get">GET</span></td>
+                                <td><code>/api/v1/security/events/recent</code></td>
+                                <td>Last 10 critical/warning events</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section id="api-reputation">
+                    <h2>Reputation API</h2>
+                    <p>Manage trust scores, signals, badges, disputes, and leaderboards. Trust scores are dynamic metrics (0-100) that reflect agent reliability, performance, compliance, and security.</p>
+
+                    <h3>Get Reputation Score</h3>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/v1/reputation/:agentDid</code>
+                    </div>
+                    <p>Get the current reputation score and all 5 pillar scores for an agent.</p>
+
+                    <h4>Response</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                        </div>
+                        <pre><code>{
+  "agentDid": "did:dat:mainnet:agent:abc123",
+  "trustScore": 85.5,
+  "reliabilityScore": 90.0,
+  "performanceScore": 82.3,
+  "complianceScore": 88.0,
+  "securityScore": 80.0,
+  "reportingFidelityScore": 75.0,
+  "totalInteractions": 1542,
+  "successfulActions": 1519,
+  "failedActions": 23,
+  "avgResponseTime": 145,
+  "p95ResponseTime": 320,
+  "fraudIncidents": 0,
+  "violations": 2,
+  "investigationState": "active",
+  "updatedAt": "2026-02-13T10:30:00Z"
+}</code></pre>
+                    </div>
+
+                    <h3>Initialize Reputation</h3>
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <code>/api/v1/reputation/:agentDid/initialize</code>
+                    </div>
+                    <p>Initialize reputation for a newly registered agent. Sets trust score to 50.0 (neutral starting point).</p>
+
+                    <h3>Update Reputation</h3>
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <code>/api/v1/reputation/:agentDid/update</code>
+                    </div>
+                    <p>Report an event that affects the agent's reputation score.</p>
+
+                    <h4>Request Body</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>{
+  "event": "action_success",
+  "responseTime": 120,
+  "details": { "action": "customer_support_reply" }
+}</code></pre>
+                    </div>
+
+                    <h4>Event Types</h4>
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>Event</th>
+                                <th>Impact</th>
+                                <th>Pillars Affected</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>action_success</code></td>
+                                <td style="color: #22c55e;">+2.0</td>
+                                <td>Reliability +2, Performance +1 to +3</td>
+                            </tr>
+                            <tr>
+                                <td><code>action_failure</code></td>
+                                <td style="color: #ef4444;">-5.0</td>
+                                <td>Reliability -5</td>
+                            </tr>
+                            <tr>
+                                <td><code>action_blocked</code></td>
+                                <td style="color: #ef4444;">-0.5</td>
+                                <td>Compliance -0.5</td>
+                            </tr>
+                            <tr>
+                                <td><code>verification</code></td>
+                                <td style="color: #22c55e;">+2.0</td>
+                                <td>Compliance +2</td>
+                            </tr>
+                            <tr>
+                                <td><code>violation</code></td>
+                                <td style="color: #ef4444;">-7.0</td>
+                                <td>Compliance -5, Security -2</td>
+                            </tr>
+                            <tr>
+                                <td><code>fraud</code></td>
+                                <td style="color: #ef4444;">-25.0</td>
+                                <td>Security -10, Trust -15</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Get Reputation History</h3>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/v1/reputation/:agentDid/history</code>
+                    </div>
+                    <p>Get historical reputation snapshots. Supports <code>?period=hourly|daily|weekly|monthly</code> and <code>?limit=</code> query parameters.</p>
+
+                    <h3>Compare Agents</h3>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/v1/reputation/compare?agents=did1,did2,did3</code>
+                    </div>
+                    <p>Compare trust scores for up to 10 agents side by side.</p>
+
+                    <h3>Trust Signals</h3>
+                    <p>Trust signals are the individual data points that feed into score calculation. Each signal has a type, category, weight, and decays over time using exponential half-life.</p>
+
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Path</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="method get">GET</span></td>
+                                <td><code>/api/v1/signals/:agentDid</code></td>
+                                <td>Get signals with optional <code>?type=</code> and <code>?category=</code> filters</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method post">POST</span></td>
+                                <td><code>/api/v1/signals</code></td>
+                                <td>Add a new trust signal</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method get">GET</span></td>
+                                <td><code>/api/v1/signals/meta/types</code></td>
+                                <td>List available signal types, categories, and sources</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Badges</h3>
+                    <p>Badges are achievement markers awarded to agents based on behavior. They range from bronze to platinum tier.</p>
+
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Path</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="method get">GET</span></td>
+                                <td><code>/api/v1/badges/:agentDid</code></td>
+                                <td>Get all badges for an agent</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method post">POST</span></td>
+                                <td><code>/api/v1/badges/:agentDid/award</code></td>
+                                <td>Award a badge (e.g., <code>trusted_performer</code>, <code>oracle_verified</code>)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method post">POST</span></td>
+                                <td><code>/api/v1/badges/:agentDid/check</code></td>
+                                <td>Check badge eligibility</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method get">GET</span></td>
+                                <td><code>/api/v1/badges/meta/available</code></td>
+                                <td>List all badge definitions with tiers</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Disputes</h3>
+                    <p>Agents can dispute negative trust signals they believe are unfair. Disputes are reviewed by administrators.</p>
+
+                    <h4>File a Dispute</h4>
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <code>/api/v1/disputes</code>
+                    </div>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>{
+  "agentDid": "did:dat:mainnet:agent:abc123",
+  "signalId": "signal_xyz",
+  "reason": "This action_failure was caused by an external API timeout, not agent error",
+  "evidence": "CloudWatch logs showing 3rd-party API 504 at 14:32 UTC"
+}</code></pre>
+                    </div>
+
+                    <h4>Other Dispute Endpoints</h4>
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Path</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="method get">GET</span></td>
+                                <td><code>/api/v1/disputes/:agentDid</code></td>
+                                <td>List disputes for an agent (filterable by <code>?status=</code>)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method get">GET</span></td>
+                                <td><code>/api/v1/disputes/id/:disputeId</code></td>
+                                <td>Get specific dispute details</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Dispute Statuses</h4>
+                    <p><code>open</code> → <code>reviewing</code> → <code>resolved</code> or <code>rejected</code></p>
+
+                    <h3>Leaderboard</h3>
+                    <p>Global and per-pillar agent rankings with pagination.</p>
+
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Path</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="method get">GET</span></td>
+                                <td><code>/api/v1/leaderboard</code></td>
+                                <td>Global leaderboard (supports <code>?limit=</code>, <code>?offset=</code>)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method get">GET</span></td>
+                                <td><code>/api/v1/leaderboard/stats</code></td>
+                                <td>Aggregate stats (total agents, averages, score range)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method get">GET</span></td>
+                                <td><code>/api/v1/leaderboard/rising</code></td>
+                                <td>Most improved agents over a period</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method get">GET</span></td>
+                                <td><code>/api/v1/leaderboard/rank/:agentDid</code></td>
+                                <td>Get specific agent's rank and percentile</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method get">GET</span></td>
+                                <td><code>/api/v1/leaderboard/category/:category</code></td>
+                                <td>Rankings by pillar (reliability, performance, compliance, security)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section id="api-authorization">
+                    <h2>Authorization API</h2>
+                    <p>Dynamic, policy-based authorization that adapts based on agent trust scores. Powered by <a href="https://www.openpolicyagent.org/" target="_blank" rel="noopener">Open Policy Agent (OPA)</a>.</p>
+
+                    <h3>Check Authorization</h3>
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <code>/api/v1/authorize</code>
+                    </div>
+                    <p>Evaluate whether an agent is authorized to perform a specific action. Returns allow/deny with dynamic constraints based on trust score.</p>
+
+                    <h4>Request Body</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>{
+  "agentDid": "did:dat:mainnet:agent:abc123",
+  "action": {
+    "type": "data_access",
+    "name": "patient.records.read",
+    "target": "medical-db"
+  },
+  "context": {
+    "sessionId": "sess_abc",
+    "scopes": ["read:patient"],
+    "riskScore": 0.2
+  },
+  "agent": {
+    "verificationStatus": "verified",
+    "trustScore": 85.5,
+    "capabilities": {
+      "actions": [
+        { "name": "patient.records.read", "riskLevel": "medium" }
+      ]
+    }
+  }
+}</code></pre>
+                    </div>
+
+                    <h4>Response</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                        </div>
+                        <pre><code>{
+  "success": true,
+  "data": {
+    "allowed": true,
+    "constraints": {
+      "maxRecords": 100,
+      "fieldsAllowed": ["name", "diagnosis", "treatment"],
+      "ttl": 3600
+    },
+    "reason": "Trust score 85.5 meets threshold for medium-risk actions"
+  }
+}</code></pre>
+                    </div>
+
+                    <h4>Action Types</h4>
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>tool_call</code></td>
+                                <td>Agent invoking a tool or function</td>
+                            </tr>
+                            <tr>
+                                <td><code>message</code></td>
+                                <td>Agent sending a message or communication</td>
+                            </tr>
+                            <tr>
+                                <td><code>transaction</code></td>
+                                <td>Financial or value-transfer operation</td>
+                            </tr>
+                            <tr>
+                                <td><code>data_access</code></td>
+                                <td>Reading or writing data resources</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Batch Authorization</h3>
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <code>/api/v1/authorize/batch</code>
+                    </div>
+                    <p>Check multiple authorization requests in a single call. Useful when an agent needs to perform a sequence of actions.</p>
+
+                    <h4>Request Body</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>{
+  "requests": [
+    {
+      "agentDid": "did:dat:mainnet:agent:abc123",
+      "action": { "type": "data_access", "name": "records.read" },
+      "context": { "scopes": ["read:records"] }
+    },
+    {
+      "agentDid": "did:dat:mainnet:agent:abc123",
+      "action": { "type": "tool_call", "name": "email.send" },
+      "context": { "scopes": ["write:email"] }
+    }
+  ]
+}</code></pre>
+                    </div>
+
+                    <h3>Policies</h3>
+                    <p>Authorization policies are written in <a href="https://www.openpolicyagent.org/docs/latest/policy-language/" target="_blank" rel="noopener">Rego</a> and managed through the policies API.</p>
+
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Path</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="method get">GET</span></td>
+                                <td><code>/api/v1/policies</code></td>
+                                <td>List all policies</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method get">GET</span></td>
+                                <td><code>/api/v1/policies/:id</code></td>
+                                <td>Get a specific policy</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method put">PUT</span></td>
+                                <td><code>/api/v1/policies/:id</code></td>
+                                <td>Create or update a policy (Rego format)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method delete">DELETE</span></td>
+                                <td><code>/api/v1/policies/:id</code></td>
+                                <td>Delete a policy</td>
+                            </tr>
+                            <tr>
+                                <td><span class="method post">POST</span></td>
+                                <td><code>/api/v1/policies/test</code></td>
+                                <td>Test a policy evaluation with sample input</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Dynamic Scoping</h3>
+                    <p>Policies can define different access levels based on trust score. The same agent requesting the same resource gets different constraints:</p>
+
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">yaml</span>
+                        </div>
+                        <pre><code># Trust Score >= 90: Full access
+  max_records: 1000, fields: all, ttl: 7200s
+
+# Trust Score >= 70: Standard access
+  max_records: 100, fields: [name, diagnosis, treatment], ttl: 3600s
+
+# Trust Score >= 50: Restricted access
+  max_records: 10, fields: [name, diagnosis], requires_approval: true
+
+# Trust Score < 50: Denied
+  reason: "Insufficient trust score"</code></pre>
+                    </div>
+                </section>
+
+                <section id="api-bridge">
+                    <h2>Bridge API (ERC-8004)</h2>
+                    <p>The ERC-8004 Bridge publishes DAT trust scores to Ethereum's ERC-8004 reputation registry, creating permanent on-chain reputation for AI agents.</p>
+
+                    <div class="callout callout-info">
+                        <strong>Sepolia Testnet:</strong> The bridge is currently deployed on Ethereum Sepolia testnet. Mainnet deployment will follow after production validation.
+                    </div>
+
+                    <h3>Get Bridge Status</h3>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/v1/bridge/status</code>
+                    </div>
+                    <p>Returns bridge health, Ethereum connectivity, sync stats, and wallet balance. Public endpoint.</p>
+
+                    <h4>Response</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                        </div>
+                        <pre><code>{
+  "success": true,
+  "data": {
+    "configured": true,
+    "network": "sepolia (11155111)",
+    "registryAddress": "0x2A8d...05b5",
+    "walletAddress": "0x632d...45E9",
+    "walletBalance": "0.042 ETH",
+    "totalMappings": 3,
+    "syncedMappings": 2,
+    "pendingMappings": 1,
+    "totalTransactions": 5,
+    "lastSyncAt": "2026-02-15T10:30:00Z"
+  }
+}</code></pre>
+                    </div>
+
+                    <h3>Get Gas Estimates</h3>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/v1/bridge/gas</code>
+                    </div>
+                    <p>Returns current gas price estimates for Ethereum transactions. Public endpoint.</p>
+
+                    <h4>Response</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                        </div>
+                        <pre><code>{
+  "success": true,
+  "data": {
+    "gasPrice": "12.5 gwei",
+    "estimatedCosts": {
+      "register": "0.0015 ETH",
+      "updateScore": "0.0008 ETH",
+      "batchUpdate10": "0.005 ETH"
+    },
+    "walletBalance": "0.042 ETH",
+    "cachedAt": "2026-02-15T10:30:00Z"
+  }
+}</code></pre>
+                    </div>
+
+                    <h3>List Bridge Mappings</h3>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/v1/bridge/mappings</code>
+                    </div>
+                    <p>List all DID-to-NFT bridge mappings with pagination. Public endpoint.</p>
+
+                    <h4>Query Parameters</h4>
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>page</code></td>
+                                <td>number</td>
+                                <td>Page number (default: 1)</td>
+                            </tr>
+                            <tr>
+                                <td><code>limit</code></td>
+                                <td>number</td>
+                                <td>Items per page (default: 20, max: 100)</td>
+                            </tr>
+                            <tr>
+                                <td><code>status</code></td>
+                                <td>string</td>
+                                <td>Filter by sync status: pending, synced, failed, paused</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Get Mapping by Agent DID</h3>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/v1/bridge/mappings/:agentDid</code>
+                    </div>
+                    <p>Get the bridge mapping for a specific agent, including recent transactions. Public endpoint.</p>
+
+                    <h3>Create Bridge Mapping</h3>
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <code>/api/v1/bridge/mappings</code>
+                    </div>
+                    <p>Create a new DID-to-NFT bridge mapping. Requires admin authentication.</p>
+
+                    <h4>Request Body</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>{
+  "agentDid": "did:dat:testnet:agent_abc123",
+  "registryAddress": "0x2A8d...05b5",
+  "chainId": 11155111
+}</code></pre>
+                    </div>
+
+                    <h3>Sync Agent Score On-Chain</h3>
+                    <div class="api-endpoint">
+                        <span class="method post">POST</span>
+                        <code>/api/v1/bridge/sync/:agentDid</code>
+                    </div>
+                    <p>Manually trigger an on-chain sync for a specific agent. Registers the agent if not yet on-chain, or updates the score. Requires admin authentication.</p>
+
+                    <h4>Response</h4>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">json</span>
+                        </div>
+                        <pre><code>{
+  "success": true,
+  "data": {
+    "txHash": "0x10b4...56f7",
+    "txType": "register",
+    "status": "confirmed",
+    "trustScore": 78.5,
+    "nftTokenId": 1,
+    "gasUsed": "142000"
+  }
+}</code></pre>
+                    </div>
+
+                    <h3>List Transactions</h3>
+                    <div class="api-endpoint">
+                        <span class="method get">GET</span>
+                        <code>/api/v1/bridge/transactions</code>
+                    </div>
+                    <p>List recent bridge transactions with pagination and filtering. Public endpoint.</p>
+
+                    <h4>Query Parameters</h4>
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>status</code></td>
+                                <td>string</td>
+                                <td>Filter: pending, submitted, confirmed, failed</td>
+                            </tr>
+                            <tr>
+                                <td><code>txType</code></td>
+                                <td>string</td>
+                                <td>Filter: register, update_score, batch_update</td>
+                            </tr>
+                            <tr>
+                                <td><code>page</code></td>
+                                <td>number</td>
+                                <td>Page number (default: 1)</td>
+                            </tr>
+                            <tr>
+                                <td><code>limit</code></td>
+                                <td>number</td>
+                                <td>Items per page (default: 20, max: 100)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section id="sdk-javascript">
+                    <h2>JavaScript/TypeScript SDK</h2>
+                    <p>The official DAT SDK for JavaScript and TypeScript applications.</p>
+
+                    <h3>Installation</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">bash</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code># npm
+npm install @dat/agent-sdk
+
+# yarn
+yarn add @dat/agent-sdk
+
+# pnpm
+pnpm add @dat/agent-sdk</code></pre>
+                    </div>
+
+                    <h3>Quick Start</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">typescript</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>import { DAT } from '@dat/agent-sdk';
+
+// Initialize the client
+const dat = new DAT({
+  network: 'mainnet',  // or 'testnet', 'local'
+  apiKey: process.env.DAT_API_KEY
+});
+
+// Register a new agent
+const agent = await dat.agents.register({
+  name: 'My AI Assistant',
+  capabilities: ['chat', 'code-generation'],
+  compliance: { gdpr: true }
+});
+
+console.log('Agent DID:', agent.did);
+console.log('API Key:', agent.apiKey);</code></pre>
+                    </div>
+
+                    <h3>Core Methods</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">typescript</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>// Agents
+await dat.agents.register(options)      // Register new agent
+await dat.agents.get(did)               // Get agent by DID
+await dat.agents.getCard(did)           // Get agent card
+await dat.agents.update(did, updates)   // Update agent
+await dat.agents.verify(did, level)     // Request verification
+
+// Reputation
+await dat.reputation.getScore(did)      // Get trust score
+await dat.reputation.getHistory(did)    // Get score history
+await dat.reputation.report(did, event) // Report event
+
+// Authorization
+await dat.authorize(request)            // Check authorization
+await dat.createBinding(options)        // Create scope binding
+await dat.validateBinding(bindingId)    // Validate binding</code></pre>
+                    </div>
+
+                    <h3>TypeScript Types</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">typescript</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>import type {
+  Agent,
+  AgentCard,
+  TrustScore,
+  AuthorizationRequest,
+  AuthorizationResult,
+  Binding,
+  DATConfig
+} from '@dat/agent-sdk';</code></pre>
+                    </div>
+                </section>
+
+                <section id="sdk-python">
+                    <h2>Python SDK</h2>
+                    <p>The official DAT SDK for Python applications.</p>
+
+                    <h3>Installation</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">bash</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code># pip
+pip install dat-agent-sdk
+
+# poetry
+poetry add dat-agent-sdk
+
+# conda
+conda install -c datops dat-agent-sdk</code></pre>
+                    </div>
+
+                    <h3>Quick Start</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">python</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>from dat_sdk import DAT
+import os
+
+# Initialize the client
+dat = DAT(
+    network="mainnet",
+    api_key=os.environ.get("DAT_API_KEY")
+)
+
+# Register a new agent
+agent = dat.agents.register(
+    name="My AI Assistant",
+    capabilities=["chat", "code-generation"],
+    compliance={"gdpr": True}
+)
+
+print(f"Agent DID: {agent.did}")
+print(f"API Key: {agent.api_key}")</code></pre>
+                    </div>
+
+                    <h3>Async Support</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">python</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>from dat_sdk import AsyncDAT
+import asyncio
+
+async def main():
+    dat = AsyncDAT(network="mainnet", api_key="...")
+
+    # All methods are async
+    agent = await dat.agents.get("did:dat:mainnet:agent:abc123")
+    score = await dat.reputation.get_score(agent.did)
+
+    print(f"Trust Score: {score.current}")
+
+asyncio.run(main())</code></pre>
+                    </div>
+
+                    <h3>Core Methods</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">python</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code># Agents
+dat.agents.register(options)           # Register new agent
+dat.agents.get(did)                    # Get agent by DID
+dat.agents.get_card(did)               # Get agent card
+dat.agents.update(did, **updates)      # Update agent
+
+# Reputation
+dat.reputation.get_score(did)          # Get trust score
+dat.reputation.get_history(did)        # Get score history
+
+# Authorization
+dat.authorize(request)                 # Check authorization
+dat.create_binding(options)            # Create scope binding</code></pre>
+                    </div>
+                </section>
+
+                <section id="sdk-go">
+                    <h2>Go SDK</h2>
+                    <p>The official DAT SDK for Go applications.</p>
+
+                    <h3>Installation</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">bash</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>go get github.com/datops/dat-sdk-go</code></pre>
+                    </div>
+
+                    <h3>Quick Start</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">go</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>package main
+
+import (
+    "context"
+    "fmt"
+    "os"
+
+    dat "github.com/datops/dat-sdk-go"
+)
+
+func main() {
+    // Initialize client
+    client, err := dat.NewClient(dat.Config{
+        Network: dat.NetworkMainnet,
+        APIKey:  os.Getenv("DAT_API_KEY"),
+    })
+    if err != nil {
+        panic(err)
+    }
+
+    // Register agent
+    agent, err := client.Agents.Register(context.Background(), &dat.RegisterOptions{
+        Name:         "My AI Assistant",
+        Capabilities: []string{"chat", "code-generation"},
+        Compliance:   dat.Compliance{GDPR: true},
+    })
+    if err != nil {
+        panic(err)
+    }
+
+    fmt.Printf("Agent DID: %s\n", agent.DID)
+}</code></pre>
+                    </div>
+
+                    <h3>Core Methods</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">go</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>// Agents
+client.Agents.Register(ctx, opts)     // Register new agent
+client.Agents.Get(ctx, did)           // Get agent by DID
+client.Agents.GetCard(ctx, did)       // Get agent card
+client.Agents.Update(ctx, did, opts)  // Update agent
+
+// Reputation
+client.Reputation.GetScore(ctx, did)   // Get trust score
+client.Reputation.GetHistory(ctx, did) // Get score history
+
+// Authorization
+client.Authorize(ctx, request)         // Check authorization
+client.CreateBinding(ctx, opts)        // Create scope binding</code></pre>
+                    </div>
+
+                    <h3>Error Handling</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span class="code-lang">go</span>
+                            <button class="copy-btn">Copy</button>
+                        </div>
+                        <pre><code>agent, err := client.Agents.Get(ctx, did)
+if err != nil {
+    switch e := err.(type) {
+    case *dat.NotFoundError:
+        fmt.Println("Agent not found")
+    case *dat.UnauthorizedError:
+        fmt.Println("Invalid API key")
+    case *dat.RateLimitError:
+        fmt.Printf("Rate limited, retry after %v\n", e.RetryAfter)
+    default:
+        fmt.Printf("Unknown error: %v\n", err)
+    }
+}</code></pre>
+                    </div>
+                </section>
+
+                <div class="docs-footer">
+                    <p>Need help? <a href="https://github.com/your-org/dat-platform/issues">Open an issue</a> on GitHub or email <a href="mailto:support@datops.ai">support@datops.ai</a>.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/main.js?v=9"></script>
+    <script src="../js/docs-page.js?v=1"></script>
+</body>
+</html>

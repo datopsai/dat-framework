@@ -1,0 +1,40 @@
+{
+  "name": "@datplatform/dat-desktop",
+  "version": "1.0.0",
+  "description": "DAT Desktop — local filesystem, shell, git tools + Chrome browser automation for DAT Agent",
+  "bin": {
+    "dat-desktop": "./bin/cli.js"
+  },
+  "main": "lib/server.js",
+  "scripts": {
+    "start": "node bin/cli.js"
+  },
+  "dependencies": {
+    "@ngrok/ngrok": "^1.7.0",
+    "express": "^5.1.0",
+    "open": "^10.1.0",
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "dat",
+    "mcp",
+    "agent",
+    "browser-automation",
+    "local-tools",
+    "ngrok",
+    "chrome-extension"
+  ],
+  "author": "DatOps, Inc.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/dat-platform.git",
+    "directory": "packages/dat-desktop"
+  }
+}

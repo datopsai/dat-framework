@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Git Stats</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0d1117;
+    font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+    color: #c9d1d9;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .terminal {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    width: 720px;
+    overflow: hidden;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+  }
+  .titlebar {
+    background: #21262d;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #30363d;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.red { background: #ff5f57; }
+  .dot.yellow { background: #febc2e; }
+  .dot.green { background: #28c840; }
+  .titlebar-text {
+    flex: 1;
+    text-align: center;
+    font-size: 13px;
+    color: #8b949e;
+    margin-right: 52px;
+  }
+  .content {
+    padding: 20px 24px 24px;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  .prompt { color: #7ee787; }
+  .cmd { color: #f0f6fc; }
+  .dim { color: #484f58; }
+  .muted { color: #8b949e; }
+  .green { color: #3fb950; }
+  .red { color: #f85149; }
+  .cyan { color: #58a6ff; }
+  .purple { color: #bc8cff; }
+  .orange { color: #d29922; }
+  .white { color: #f0f6fc; font-weight: 600; }
+
+  .section { margin-top: 18px; }
+  .section:first-child { margin-top: 0; }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #21262d;
+    margin: 16px 0;
+  }
+
+  .commit-line {
+    display: flex;
+    gap: 10px;
+    line-height: 1.6;
+  }
+  .commit-hash { color: #d29922; min-width: 62px; }
+  .commit-msg { color: #c9d1d9; }
+
+  .stat-row {
+    display: flex;
+    gap: 8px;
+    line-height: 1.55;
+  }
+  .stat-file {
+    color: #c9d1d9;
+    min-width: 310px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .stat-bar { letter-spacing: -1px; }
+  .stat-num { color: #8b949e; min-width: 40px; text-align: right; margin-right: 4px; }
+
+  .summary-box {
+    margin-top: 16px;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .summary-stat {
+    text-align: center;
+  }
+  .summary-num {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .summary-label {
+    font-size: 11px;
+    color: #8b949e;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .badge-green { background: rgba(63,185,80,0.15); color: #3fb950; border: 1px solid rgba(63,185,80,0.3); }
+  .badge-purple { background: rgba(188,140,255,0.15); color: #bc8cff; border: 1px solid rgba(188,140,255,0.3); }
+</style>
+</head>
+<body>
+<div class="terminal">
+  <div class="titlebar">
+    <div class="dot red"></div>
+    <div class="dot yellow"></div>
+    <div class="dot green"></div>
+    <div class="titlebar-text">dat-platform &mdash; git log &amp; diff stats</div>
+  </div>
+  <div class="content">
+
+    <!-- Command 1: git log -->
+    <div class="section">
+      <span class="prompt">❯</span> <span class="cmd">git log --oneline -15</span>
+    </div>
+
+    <div style="margin-top: 8px;">
+      <div class="commit-line"><span class="commit-hash">7523323</span> <span class="commit-msg">Update enterprise readiness assessment: 65% → 88%</span></div>
+      <div class="commit-line"><span class="commit-hash">10dcbb7</span> <span class="commit-msg">Add SCIM 2.0 provisioning for enterprise user lifecycle</span></div>
+      <div class="commit-line"><span class="commit-hash">ed47084</span> <span class="commit-msg">Add SAML 2.0 SSO for enterprise single sign-on</span></div>
+      <div class="commit-line"><span class="commit-hash">6c40657</span> <span class="commit-msg">Threshold approvals: multi-sig by risk level + role</span></div>
+      <div class="commit-line"><span class="commit-hash">3d57446</span> <span class="commit-msg">Add signed audit records — Ed25519 sign every TrustSignal</span></div>
+      <div class="commit-line"><span class="commit-hash">e19f992</span> <span class="commit-msg">SIEM Phase 2: Ed25519 signing, denials, skill builds</span></div>
+      <div class="commit-line"><span class="commit-hash">5e26b02</span> <span class="commit-msg">Add pending approvals polish + SIEM webhook export</span></div>
+      <div class="commit-line"><span class="commit-hash">8a6b860</span> <span class="commit-msg">Add Slack bot gateway for enterprise messaging</span></div>
+      <div class="commit-line"><span class="commit-hash">f38d167</span> <span class="commit-msg">Add unified dat-desktop package (bridge + browser)</span></div>
+      <div class="commit-line"><span class="commit-hash">cc36645</span> <span class="commit-msg">Add threshold approvals for risk-based approval routing</span></div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Command 2: diff stat -->
+    <div class="section">
+      <span class="prompt">❯</span> <span class="cmd">git diff --stat HEAD~28 HEAD</span>
+    </div>
+
+    <div style="margin-top: 8px;">
+      <div class="stat-row"><span class="stat-file">src/services/identity/src/routes/saml.ts</span> <span class="stat-num">580</span> <span class="stat-bar"><span class="green">+++++++++++++++++++</span></span></div>
+      <div class="stat-row"><span class="stat-file">src/services/identity/src/routes/scim.ts</span> <span class="stat-num">662</span> <span class="stat-bar"><span class="green">+++++++++++++++++++++</span></span></div>
+      <div class="stat-row"><span class="stat-file">org-webhook/src/services/siemForwarder.ts</span> <span class="stat-num">320</span> <span class="stat-bar"><span class="green">+++++++++++</span></span></div>
+      <div class="stat-row"><span class="stat-file">website/js/dashboard-settings.js</span> <span class="stat-num">743</span> <span class="stat-bar"><span class="green">+++++++++++++++++++++++</span></span></div>
+      <div class="stat-row"><span class="stat-file">website/pages/dashboard-settings.html</span> <span class="stat-num">353</span> <span class="stat-bar"><span class="green">++++++++++++</span></span></div>
+      <div class="stat-row"><span class="stat-file dim">... and 125 more files</span> <span class="stat-num"></span> <span class="stat-bar"></span></div>
+    </div>
+
+    <div style="margin-top: 10px; font-size: 13px;">
+      <span class="white">133 files changed</span><span class="muted">,</span>
+      <span class="green"> 12,624 insertions(+)</span><span class="muted">,</span>
+      <span class="red"> 384 deletions(-)</span>
+    </div>
+
+    <!-- Summary box -->
+    <div class="summary-box">
+      <div class="summary-stat">
+        <div class="summary-num white">28</div>
+        <div class="summary-label">Commits</div>
+      </div>
+      <div class="summary-stat">
+        <div class="summary-num white">133</div>
+        <div class="summary-label">Files Changed</div>
+      </div>
+      <div class="summary-stat">
+        <div class="summary-num green">+12,624</div>
+        <div class="summary-label">Insertions</div>
+      </div>
+      <div class="summary-stat">
+        <div class="summary-num red">-384</div>
+        <div class="summary-label">Deletions</div>
+      </div>
+      <div class="summary-stat">
+        <div class="summary-num purple">7</div>
+        <div class="summary-label">Features</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

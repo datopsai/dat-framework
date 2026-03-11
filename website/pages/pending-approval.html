@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Account Pending Approval - DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <script src="../js/auth-guard.js?v=4"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css?v=4">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <!-- Left side - Branding -->
+        <div class="auth-branding">
+            <div class="auth-branding-content">
+                <a href="/" class="logo">
+                    <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield"><span class="logo-text">DAT Framework</span>
+                </a>
+                <a href="/" class="back-home-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+                    Back to Home
+                </a>
+                <h1>Almost there!</h1>
+                <p>Your email has been verified. An administrator will review your registration and approve your account shortly.</p>
+
+                <div class="auth-features">
+                    <div class="auth-feature">
+                        <div class="auth-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Admin Review</h4>
+                            <p>Your registration is being reviewed by our team</p>
+                        </div>
+                    </div>
+                    <div class="auth-feature">
+                        <div class="auth-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Email Notification</h4>
+                            <p>You'll be notified by email once approved</p>
+                        </div>
+                    </div>
+                    <div class="auth-feature">
+                        <div class="auth-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Quick Process</h4>
+                            <p>Most accounts are approved within 24 hours</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="auth-branding-bg">
+                <div class="grid-pattern"></div>
+                <div class="gradient-orb orb-1"></div>
+            </div>
+        </div>
+
+        <!-- Right side - Pending Approval Content -->
+        <div class="auth-form-container">
+            <div class="auth-form-wrapper">
+                <a href="/" class="back-home-link back-home-mobile">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+                    Back to Home
+                </a>
+                <div class="auth-form-header">
+                    <div class="verify-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Hourglass body -->
+                            <rect x="12" y="4" width="24" height="4" rx="1" fill="#f59e0b" opacity="0.3"/>
+                            <rect x="12" y="40" width="24" height="4" rx="1" fill="#f59e0b" opacity="0.3"/>
+                            <!-- Top glass -->
+                            <path d="M14 8 L24 22 L34 8" stroke="#f59e0b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Bottom glass -->
+                            <path d="M14 40 L24 26 L34 40" stroke="#f59e0b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Sand in top -->
+                            <path d="M18 12 L24 19 L30 12" fill="#fbbf24" opacity="0.4"/>
+                            <!-- Sand in bottom -->
+                            <path d="M16 38 L24 29 L32 38" fill="#f59e0b" opacity="0.5"/>
+                            <!-- Falling sand particles -->
+                            <circle cx="24" cy="23" r="1" fill="#fbbf24" opacity="0.8"/>
+                            <circle cx="24" cy="25" r="0.8" fill="#fbbf24" opacity="0.6"/>
+                        </svg>
+                    </div>
+                    <h2>Account Pending Approval</h2>
+                    <p class="verify-subtitle">Your email has been verified successfully!<br>Your registration is now being reviewed by our team.</p>
+                </div>
+
+                <div style="text-align: center; margin-bottom: 24px;">
+                    <p style="color: rgba(255,255,255,0.7); font-size: 14px; line-height: 1.6;">
+                        You'll receive an email notification once your account is approved.
+                    </p>
+                </div>
+
+                <div id="pendingUserInfo" style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.2); border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; display: none;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        <span id="pendingName" style="color: rgba(255,255,255,0.9); font-size: 14px; font-weight: 500;"></span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        <span id="pendingEmail" style="color: rgba(255,255,255,0.7); font-size: 14px;"></span>
+                    </div>
+                </div>
+
+                <a href="login" class="btn btn-primary btn-full" style="display: block; text-align: center; text-decoration: none;">
+                    Back to Login
+                </a>
+
+                <p class="auth-footer">
+                    Need help? <a href="mailto:support@datops.ai">Contact support</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const email = localStorage.getItem('dat_pending_email');
+            const name = localStorage.getItem('dat_pending_name');
+            const infoBox = document.getElementById('pendingUserInfo');
+            const nameEl = document.getElementById('pendingName');
+            const emailEl = document.getElementById('pendingEmail');
+
+            if (email || name) {
+                infoBox.style.display = 'block';
+                if (name) nameEl.textContent = name;
+                if (email) emailEl.textContent = email;
+                if (!name) nameEl.parentElement.style.display = 'none';
+                if (!email) emailEl.parentElement.style.display = 'none';
+            }
+        })();
+    </script>
+</body>
+</html>

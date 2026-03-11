@@ -1,0 +1,22 @@
+{
+  "name": "dat-trust",
+  "version": "1.0.0",
+  "description": "Decentralized identity and trust scoring for OpenClaw agents. Auto-registers a DID, reports behavioral trust signals, and provides tools to verify other agents. Powered by the DAT platform (DatOps).",
+  "author": "datops",
+  "license": "MIT",
+  "permissions": ["network"],
+  "entry": "SKILL.md",
+  "tags": [
+    "trust",
+    "identity",
+    "security",
+    "did",
+    "reputation",
+    "verification",
+    "decentralized",
+    "w3c",
+    "erc-8004"
+  ],
+  "models": ["claude-*", "gpt-*", "deepseek-*"],
+  "minOpenClawVersion": "0.9.0"
+}

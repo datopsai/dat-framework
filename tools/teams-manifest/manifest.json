@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.16/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.16",
+  "version": "1.0.0",
+  "id": "17b97494-397e-4aaa-b34c-5510117c269a",
+  "developer": {
+    "name": "DatOps, Inc.",
+    "websiteUrl": "https://www.datops.ai",
+    "privacyUrl": "https://www.datops.ai/privacy",
+    "termsOfUseUrl": "https://www.datops.ai/terms"
+  },
+  "name": {
+    "short": "DAT Agent",
+    "full": "DAT Agent — AI Assistant"
+  },
+  "description": {
+    "short": "Your personal AI agent in Teams",
+    "full": "Send tasks to your DAT agent directly from Microsoft Teams. DAT Agent executes multi-step tasks using AI reasoning, tools, and trust-gated execution. Get real-time progress updates and approve sensitive actions with interactive cards."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#6366F1",
+  "bots": [
+    {
+      "botId": "17b97494-397e-4aaa-b34c-5510117c269a",
+      "scopes": ["personal", "team", "groupChat"],
+      "commandLists": [
+        {
+          "scopes": ["personal"],
+          "commands": [
+            {
+              "title": "help",
+              "description": "Show available commands and usage"
+            },
+            {
+              "title": "status",
+              "description": "Check your agent's trust score and status"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "permissions": ["identity", "messageTeamMembers"],
+  "validDomains": ["www.datops.ai"]
+}

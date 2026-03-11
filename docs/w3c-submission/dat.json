@@ -1,0 +1,9 @@
+{
+  "name": "dat",
+  "status": "registered",
+  "verifiableDataRegistry": "DAT Network",
+  "contactName": "DatOps, Inc.",
+  "contactEmail": "",
+  "contactWebsite": "https://datops.ai",
+  "specification": "https://github.com/your-org/dat-platform/blob/main/docs/did-method-dat-spec.md"
+}

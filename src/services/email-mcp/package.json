@@ -1,0 +1,39 @@
+{
+  "name": "@dat/email-mcp-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Universal Email & Calendar MCP Server - Microsoft, Google, IMAP/SMTP",
+  "scripts": {
+    "build": "tsc --skipLibCheck",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "db:push": "prisma db push"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.3.0",
+    "@prisma/client": "^7.3.0",
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "express-rate-limit": "^7.1.5",
+    "helmet": "^8.0.0",
+    "ioredis": "^5.3.2",
+    "nodemailer": "^6.9.8",
+    "pg": "^8.13.0",
+    "uuid": "^9.0.0",
+    "winston": "^3.11.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/compression": "^1.7.5",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.2.2",
+    "@types/nodemailer": "^6.4.14",
+    "@types/pg": "^8.16.0",
+    "@types/uuid": "^9.0.7",
+    "prisma": "^7.3.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.3.0"
+  }
+}

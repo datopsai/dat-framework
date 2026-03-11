@@ -1,0 +1,79 @@
+{
+  "id": "openclaw-dat-trust",
+  "name": "DAT Trust",
+  "description": "Decentralized identity and trust scoring for OpenClaw agents via the DAT platform",
+  "version": "1.0.0",
+  "kind": "tool",
+  "skills": ["./"],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "datApiUrl": {
+        "type": "string",
+        "default": "https://www.datops.ai",
+        "description": "DAT platform API URL"
+      },
+      "agentName": {
+        "type": "string",
+        "description": "Name for this agent on the DAT platform"
+      },
+      "agentDescription": {
+        "type": "string",
+        "description": "Description of what this agent does"
+      },
+      "orgDid": {
+        "type": "string",
+        "description": "Organization DID for agent association"
+      },
+      "network": {
+        "type": "string",
+        "enum": ["mainnet", "testnet"],
+        "default": "testnet",
+        "description": "DAT network to register on"
+      },
+      "autoReport": {
+        "type": "boolean",
+        "default": true,
+        "description": "Automatically report tool call success/failure as trust signals"
+      },
+      "scoreRefreshInterval": {
+        "type": "number",
+        "default": 60000,
+        "minimum": 10000,
+        "description": "How often to refresh trust score (milliseconds)"
+      }
+    }
+  },
+  "uiHints": {
+    "datApiUrl": {
+      "label": "DAT API URL",
+      "advanced": true,
+      "placeholder": "https://www.datops.ai"
+    },
+    "agentName": {
+      "label": "Agent Name",
+      "placeholder": "my-openclaw-agent"
+    },
+    "agentDescription": {
+      "label": "Agent Description",
+      "placeholder": "OpenClaw agent with DAT trust integration"
+    },
+    "orgDid": {
+      "label": "Organization DID",
+      "advanced": true,
+      "placeholder": "did:dat:testnet:org_..."
+    },
+    "network": {
+      "label": "Network"
+    },
+    "autoReport": {
+      "label": "Auto-Report Events",
+      "help": "Automatically report tool call outcomes as trust signals"
+    },
+    "scoreRefreshInterval": {
+      "label": "Score Refresh (ms)",
+      "advanced": true
+    }
+  }
+}

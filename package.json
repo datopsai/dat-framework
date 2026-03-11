@@ -1,0 +1,46 @@
+{
+  "name": "dat-platform",
+  "version": "1.0.0",
+  "description": "Decentralized Agent Trust - Identity & Trust Layer for AI Agents",
+  "private": true,
+  "workspaces": [
+    "src/services/*",
+    "src/shared/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "dev": "docker-compose up -d && npm run dev:services",
+    "dev:services": "concurrently \"npm run dev -w @dat/identity-service\" \"npm run dev -w @dat/binding-service\" \"npm run dev -w @dat/authorization-service\" \"npm run dev -w @dat/gateway-service\" \"npm run dev -w @dat/monitoring-service\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:coverage": "vitest run --coverage",
+    "postinstall": "find . -path '*/node_modules/@types/express-serve-static-core/index.d.ts' -exec sed -i.bak 's/\\[key: string\\]: string | string\\[\\]/[key: string]: string/' {} \\; -exec rm -f {}.bak \\; 2>/dev/null; for d in $(find . -path '*/node_modules/helmet' -type d 2>/dev/null); do [ -f \"$d/index.d.cts\" ] && [ ! -f \"$d/index.d.ts\" ] && cp \"$d/index.d.cts\" \"$d/index.d.ts\"; done; true",
+    "lint": "eslint . --ext .ts",
+    "db:migrate": "npm run migrate --workspaces",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:build": "docker-compose build",
+    "docker:logs": "docker-compose logs -f",
+    "audit": "npm audit --audit-level=high",
+    "audit:fix": "npm audit fix",
+    "audit:all": "npm audit --audit-level=high && for dir in src/services/*/; do echo \"\\n=== Auditing $dir ===\"; (cd $dir && npm audit --audit-level=high 2>/dev/null || true); done"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.2",
+    "@vitest/coverage-v8": "^4.0.18",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.55.0",
+    "typescript": "^5.3.0",
+    "vitest": "^4.0.18"
+  },
+  "overrides": {
+    "@types/express": "^5.0.6",
+    "@types/express-serve-static-core": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

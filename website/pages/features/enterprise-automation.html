@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Automation | DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <link rel="stylesheet" href="../../css/style.css?v=24">
+    <link rel="stylesheet" href="../../css/feature-pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header: Two-layer Okta-style -->
+    <header class="site-header">
+        <!-- Layer 1: Utility Bar -->
+        <div class="utility-bar">
+            <div class="container">
+                <div class="utility-left">
+                    <span class="utility-announcement">
+                        DAT Agent is live — multi-agent fleet across Teams, Slack & Telegram.
+                        <a href="/#dat-agent">Learn more &rarr;</a>
+                    </span>
+                </div>
+                <div class="utility-right">
+                    <a href="/pages/docs" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Docs
+                    </a>
+                    <a href="/pages/login" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Layer 2: Floating Pill Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-pill">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <ul class="nav-links">
+                        <li class="has-dropdown">
+                            <a href="/#features">Platform</a>
+                            <div class="mega-dropdown cols-3">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Trust &amp; Identity</h4>
+                                        <a href="/pages/features/trust-scoring">Trust Score System</a>
+                                        <a href="/pages/features/decentralized-identity">Decentralized Identity (DID)</a>
+                                        <a href="/pages/features/zk-identity">ZK-Identity Proofs <span class="badge">New</span></a>
+                                        <a href="/pages/features/scoped-authorization">Scoped Authorization</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Security &amp; Compliance</h4>
+                                        <a href="/pages/features/egress-dlp">Egress DLP</a>
+                                        <a href="/pages/features/anomaly-detection">ML Anomaly Detection</a>
+                                        <a href="/pages/features/audit-trail">Audit Trail</a>
+                                        <a href="/pages/features/cognitive-security">Cognitive Security <span class="badge">New</span></a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Agent Runtime</h4>
+                                        <a href="/pages/features/dynamic-scoping">Dynamic Scoping</a>
+                                        <a href="/pages/features/multi-agent-delegation">Multi-Agent Delegation <span class="badge">New</span></a>
+                                        <a href="/pages/features/proactive-monitoring">Proactive Monitoring <span class="badge">New</span></a>
+                                        <a href="/pages/features/skill-builder">Custom Skill Builder <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/#use-cases">Solutions</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Use Cases</h4>
+                                        <a href="/pages/features/personal-ai">Personal AI Assistant</a>
+                                        <a href="/pages/features/financial-agents">Financial Agents</a>
+                                        <a href="/pages/features/healthcare-ai">Healthcare AI</a>
+                                        <a href="/pages/features/enterprise-automation">Enterprise Automation</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Integrations</h4>
+                                        <a href="/pages/features/okta-integration">Okta Integration</a>
+                                        <a href="/pages/features/erc8004-bridge">ERC-8004 Bridge <span class="badge">New</span></a>
+                                        <a href="/pages/features/x402-payments">x402 Payments <span class="badge">New</span></a>
+                                        <a href="/pages/features/mcp-tool-servers">MCP Tool Servers <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/pages/docs">Developers</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Resources</h4>
+                                        <a href="/pages/docs">Documentation</a>
+                                        <a href="/pages/features/taas-api">API Reference (TaaS)</a>
+                                        <a href="/#demos">Live Demos</a>
+                                        <a href="/pages/features/sdk">SDK (JS / Python)</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Open Source</h4>
+                                        <a href="https://github.com/your-org/dat-platform" target="_blank" rel="noopener">GitHub</a>
+                                        <a href="/pages/compare">Compare Platforms</a>
+                                        <a href="/#architecture">Architecture</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="/pages/registry">Trust Registry</a></li>
+                        <li><a href="/pages/enterprise">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="nav-actions">
+                    <a href="/pages/signup" class="btn btn-primary nav-cta">Get Started Free</a>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Feature Hero -->
+    <section class="feature-hero">
+        <div class="hero-bg"><div class="grid-pattern"></div><div class="gradient-orb orb-1"></div><div class="gradient-orb orb-2"></div></div>
+        <div class="container">
+            <nav class="feature-breadcrumb">
+                <a href="/">Home</a><span class="separator">&rsaquo;</span><a href="/#use-cases">Solutions</a><span class="separator">&rsaquo;</span><span>Enterprise Automation</span>
+            </nav>
+            <div class="feature-hero-content">
+                <span class="section-label">Use Cases</span>
+                <h1>Enterprise <span class="gradient-text">Automation</span></h1>
+                <p class="feature-subtitle">Multi-agent fleet orchestration with SAML SSO, SCIM provisioning, role-based governance, and SIEM integration for enterprise-grade AI agent deployment.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="feature-section">
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>Multi-Agent Fleet Management</h3>
+                    <p>Deploy a fleet of specialist agents orchestrated by a central coordinator. The orchestrator automatically routes tasks to the right specialist based on capabilities, while trust attenuation ensures delegated tasks carry appropriate permission levels.</p>
+                    <ul>
+                        <li>Orchestrator + specialist agent fleet with automatic capability routing</li>
+                        <li>Parallel dispatch — N delegations in 3 iterations regardless of fleet size</li>
+                        <li>Trust attenuation formula prevents privilege escalation across agents</li>
+                        <li>Cross-agent delegation with Ed25519 cryptographic request signing</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>// Multi-agent fleet architecture
+
+Orchestrator (trust: 77)
+  ├── Scout Agent (trust: 65)
+  │   └── web_search, fetch_url, browse_url
+  ├── Herald Agent (trust: 65)
+  │   └── send_email, read_inbox, calendar
+  └── Custom Specialists...
+
+// Trust attenuation on delegation
+effective = orchestrator × (0.5 + 0.5 ×
+  (specialist - 50) / 50)
+
+// Example: 77 × (0.5 + 0.5 × 15/50) = 50.05
+// Delegated task runs at trust 50, not 77</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <div class="feature-grid reversed">
+                <div class="feature-text">
+                    <h3>Enterprise Governance Controls</h3>
+                    <p>Full governance lifecycle from agent onboarding to investigation to exoneration. Shadow scoring continues computing trust during investigations, and multi-sig approvals require role-based sign-off for high-risk actions.</p>
+                    <ul>
+                        <li>Investigation lifecycle: active, investigating, frozen, blacklisted</li>
+                        <li>Shadow scoring — frozen agents continue earning trust in the background</li>
+                        <li>Multi-sig threshold approvals with role requirements (manager, security, compliance)</li>
+                        <li>Compliance reports: SOC2 Type II, GDPR Article 32, EU AI Act</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>// Governance state machine
+active → investigating → frozen → exonerated
+                      ↘ blacklisted (permanent)
+
+// Shadow scoring during freeze
+visible:  trust = 30 (frozen)
+shadow:   trust = 72.4 (computing)
+
+// Exoneration formula
+final = preFreeze + (heldGains × 0.5)
+      + (penalties × 1.0)
+
+// Multi-sig approval
+{
+  requiredApprovals: 2,
+  requiredRoles: ["manager", "security"],
+  toolName: "send_email"
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>Enterprise Identity &amp; Compliance</h3>
+                    <p>Integrate with existing enterprise identity infrastructure via SAML SSO and SCIM provisioning. Every agent action is audit-logged with Ed25519 signatures and forwarded to your SIEM for SOC monitoring.</p>
+                    <ul>
+                        <li>Okta Event Hook integration for bidirectional trust signals</li>
+                        <li>SIEM webhook export to Splunk, Sentinel, Elastic, and Datadog</li>
+                        <li>User action audit trail with Express middleware capture</li>
+                        <li>Signal retention policy with MinIO cold storage archival</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>// SIEM envelope (Ed25519 signed)
+{
+  "version": "1.0.0",
+  "source": "dat-platform",
+  "eventCategory": "security_event",
+  "eventType": "login_failed",
+  "severity": 6,
+  "agentDid": "did:dat:testnet:agent_...",
+  "signature": "a8f2c1...",
+  "signerPublicKey": "ed25519:..."
+}
+
+// 7 event categories forwarded:
+// trust_signal, security_event,
+// investigation, approval, user_action,
+// compliance_report, shadow_agent</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <div class="feature-metrics">
+            <div class="metric-card"><div class="metric-value">~97%</div><div class="metric-label">Enterprise Ready</div></div>
+            <div class="metric-card"><div class="metric-value">3</div><div class="metric-label">Compliance Frameworks</div></div>
+            <div class="metric-card"><div class="metric-value">7</div><div class="metric-label">SIEM Event Types</div></div>
+            <div class="metric-card"><div class="metric-value">Ed25519</div><div class="metric-label">Audit Signatures</div></div>
+        </div>
+    </div>
+
+    <section class="related-features">
+        <div class="container">
+            <h2>Related Features</h2>
+            <div class="related-grid">
+                <a href="/pages/features/personal-ai" class="related-card"><span class="card-label">Use Cases</span><h3>Personal AI Assistant</h3><p>Omnichannel AI assistant with email, calendar, web search, and long-term memory.</p></a>
+                <a href="/pages/features/financial-agents" class="related-card"><span class="card-label">Use Cases</span><h3>Financial Agents</h3><p>Trust-gated AI for financial services with PII protection and compliance reporting.</p></a>
+                <a href="/pages/features/healthcare-ai" class="related-card"><span class="card-label">Use Cases</span><h3>Healthcare AI</h3><p>HIPAA-ready agent infrastructure with PHI protection and anomaly detection.</p></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-cta">
+        <div class="container">
+            <h2>Enterprise-Grade Agent Governance</h2>
+            <p>Deploy AI agents with the controls your compliance team demands.</p>
+            <div class="cta-actions">
+                <a href="/pages/signup" class="btn btn-primary btn-lg">Get Started Free</a>
+                <a href="/pages/enterprise" class="btn btn-outline btn-lg">Contact Sales</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <p>The identity and trust infrastructure for AI agents. A DatOps product.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/your-org/dat-platform" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://x.com/DatOpsAI" aria-label="X">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="/#features">Features</a></li>
+                        <li><a href="/#use-cases">Use Cases</a></li>
+                        <li><a href="/pages/docs">Documentation</a></li>
+                        <li><a href="/pages/pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Developers</h4>
+                    <ul>
+                        <li><a href="/pages/docs#api-agents">API Reference</a></li>
+                        <li><a href="/pages/docs#sdk-javascript">SDK</a></li>
+                        <li><a href="/#demos">Live Demos</a></li>
+                        <li><a href="https://github.com/your-org/dat-platform" target="_blank" rel="noopener">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/pages/about">About</a></li>
+                        <li><a href="/pages/blog">Blog</a></li>
+                        <li><a href="/pages/careers">Careers</a></li>
+                        <li><a href="/pages/enterprise#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DatOps, Inc. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="/pages/privacy">Privacy Policy</a>
+                    <a href="/pages/terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=9"></script>
+</body>
+</html>

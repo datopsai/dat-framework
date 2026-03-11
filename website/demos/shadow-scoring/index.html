@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shadow Score System Flow | DAT Platform</title>
+  <meta name="description" content="Interactive flowchart showing how DAT's shadow scoring system works during agent investigations, freezes, and exonerations.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+  <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-primary: #0f0f1a;
+      --bg-secondary: #1a1a2e;
+      --bg-tertiary: #252540;
+      --color-text: #e2e8f0;
+      --color-text-secondary: #94a3b8;
+      --color-text-tertiary: #64748b;
+      --color-indigo: #6366f1;
+      --color-green: #10b981;
+      --color-red: #ef4444;
+      --color-amber: #f59e0b;
+      --color-blue: #3b82f6;
+      --color-cyan: #06b6d4;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--color-text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.5rem;
+      background: rgba(15, 15, 26, 0.95);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-left { display: flex; align-items: center; gap: 0.75rem; }
+    .header-logo {
+      display: flex; align-items: center; gap: 0.5rem;
+      text-decoration: none; color: var(--color-text);
+      font-weight: 700; font-size: 1.125rem;
+    }
+    .logo-shield { width: 28px; height: 28px; }
+    .header-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.12); }
+    .header-title { font-size: 0.875rem; color: var(--color-text-secondary); font-weight: 500; }
+    .header-right { display: flex; gap: 1rem; }
+    .header-link {
+      color: var(--color-text-secondary); text-decoration: none; font-size: 0.8125rem;
+      transition: color 0.2s;
+    }
+    .header-link:hover { color: var(--color-text); }
+
+    /* Main container */
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .page-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .page-subtitle {
+      font-size: 0.9375rem;
+      color: var(--color-text-secondary);
+      text-align: center;
+      margin-bottom: 2rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+    }
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+    }
+
+    /* Flowchart SVG */
+    .flowchart-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+    }
+    .flowchart-svg {
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Tooltip */
+    .flow-tooltip {
+      position: fixed;
+      z-index: 1000;
+      background: var(--bg-secondary);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      max-width: 320px;
+      font-size: 0.8125rem;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    .flow-tooltip.visible { opacity: 1; }
+    .flow-tooltip strong { color: var(--color-text); }
+    .flow-tooltip code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      background: rgba(255,255,255,0.06);
+      padding: 0.125rem 0.375rem;
+      border-radius: 3px;
+      color: var(--color-cyan);
+    }
+
+    /* Step highlight animation */
+    @keyframes pulse-glow {
+      0%, 100% { filter: drop-shadow(0 0 0px transparent); }
+      50% { filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.5)); }
+    }
+    .flow-node:hover { cursor: pointer; }
+    .flow-node:hover rect,
+    .flow-node:hover polygon { filter: brightness(1.2); }
+    .flow-node.active rect,
+    .flow-node.active polygon { animation: pulse-glow 1.5s ease-in-out infinite; }
+
+    /* Info section below */
+    .info-section {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .info-card {
+      background: var(--bg-secondary);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+    }
+    .info-card-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .info-card-title .icon { font-size: 1rem; }
+    .info-card p {
+      font-size: 0.8125rem;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+    .info-card code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      background: rgba(255,255,255,0.06);
+      padding: 0.125rem 0.375rem;
+      border-radius: 3px;
+      color: var(--color-cyan);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .page-title { font-size: 1.375rem; }
+      .main-container { padding: 1.5rem 1rem; }
+      .info-section { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-left">
+      <a href="/" class="header-logo">
+        <img src="/images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+        <span>DAT Framework</span>
+      </a>
+      <div class="header-divider"></div>
+      <span class="header-title">Shadow Score System Flow</span>
+    </div>
+    <div class="header-right">
+      <a href="/demos/" class="header-link">All Demos</a>
+      <a href="/" class="header-link">Home</a>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <h1 class="page-title">Shadow Score System Flow</h1>
+    <p class="page-subtitle">
+      When an agent is frozen during investigation, DAT continues computing trust scores
+      in shadow fields. If exonerated, scores are restored with a patience bonus. This flowchart
+      shows the complete data flow.
+    </p>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-swatch" style="background:#64748b;"></div> Input / State</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#f59e0b;"></div> Decision</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#10b981;"></div> Shadow Computation</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#3b82f6;"></div> Aggregation</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#ef4444;"></div> Public State</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#8b5cf6;"></div> Admin Action</div>
+      <div class="legend-item"><div class="legend-swatch" style="background:#06b6d4;"></div> Database</div>
+    </div>
+
+    <div class="flowchart-wrapper">
+      <svg class="flowchart-svg" viewBox="0 0 1100 1050" width="1100" height="1050" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+            <polygon points="0 0, 10 3.5, 0 7" fill="rgba(255,255,255,0.3)" />
+          </marker>
+          <marker id="arrow-green" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+            <polygon points="0 0, 10 3.5, 0 7" fill="rgba(16,185,129,0.6)" />
+          </marker>
+          <marker id="arrow-red" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+            <polygon points="0 0, 10 3.5, 0 7" fill="rgba(239,68,68,0.5)" />
+          </marker>
+          <marker id="arrow-purple" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+            <polygon points="0 0, 10 3.5, 0 7" fill="rgba(139,92,246,0.5)" />
+          </marker>
+        </defs>
+
+        <!-- ============================================= -->
+        <!-- PHASE 1: Signal Arrives                       -->
+        <!-- ============================================= -->
+
+        <!-- Input: Agent State -->
+        <g class="flow-node" data-tip="The agent's current investigation state in the reputation service database. Can be: active, investigating, frozen, or blacklisted.">
+          <rect x="30" y="30" width="180" height="50" rx="6" fill="#334155" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <text x="120" y="52" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Agent State:</text>
+          <text x="120" y="68" text-anchor="middle" fill="#94a3b8" font-size="10">"investigating" or "frozen"</text>
+        </g>
+
+        <!-- Input: Event Triggered -->
+        <g class="flow-node" data-tip="A trust-relevant event occurs (e.g., action_success, action_failure, verification, violation). These events come from the monitoring service, chatbot, or escrow service.">
+          <rect x="30" y="110" width="180" height="50" rx="6" fill="#334155" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <text x="120" y="132" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Event Triggered</text>
+          <text x="120" y="148" text-anchor="middle" fill="#94a3b8" font-size="10">(e.g., action_success)</text>
+        </g>
+
+        <!-- Arrow: inputs to decision -->
+        <line x1="210" y1="55" x2="330" y2="115" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="210" y1="135" x2="330" y2="125" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <!-- Decision: Is Agent investigating or frozen? -->
+        <g class="flow-node" data-tip="The reputation service checks the agent's investigationState field. Shadow scoring only applies to agents in 'investigating' or 'frozen' states. Active agents use normal scoring.">
+          <polygon points="430,70 530,125 430,180 330,125" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="430" y="118" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="600">Is Agent</text>
+          <text x="430" y="132" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="600">"investigating"</text>
+          <text x="430" y="146" text-anchor="middle" fill="#fbbf24" font-size="9">or "frozen"?</text>
+        </g>
+
+        <!-- NO branch: Normal scoring -->
+        <line x1="430" y1="70" x2="430" y2="25" stroke="rgba(239,68,68,0.4)" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+        <text x="445" y="40" fill="#ef4444" font-size="9" font-weight="600">NO</text>
+        <g class="flow-node" data-tip="If the agent is 'active', normal trust score calculation applies. No shadow fields are used. Scores update in real-time with diminishing returns, anti-farming, velocity caps, etc.">
+          <rect x="355" y="0" width="150" height="22" rx="4" fill="rgba(239,68,68,0.1)" stroke="rgba(239,68,68,0.3)" stroke-width="1"/>
+          <text x="430" y="15" text-anchor="middle" fill="#fca5a5" font-size="9">Normal Score Update</text>
+        </g>
+
+        <!-- YES branch arrow -->
+        <line x1="530" y1="125" x2="620" y2="125" stroke="rgba(16,185,129,0.4)" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+        <text x="560" y="118" fill="#10b981" font-size="9" font-weight="600">YES</text>
+
+        <!-- ============================================= -->
+        <!-- PHASE 2: Shadow Pillar Updates (4 pillars)    -->
+        <!-- ============================================= -->
+
+        <!-- shadow_reliability_score -->
+        <g class="flow-node" data-tip="shadow_reliability is updated based on the event type. Weights: action_success +2, action_failure -5, verification +3. Diminishing returns apply at higher scores (0-69: 1.0x, 70-84: 0.5x, 85-94: 0.25x, 95+: 0.10x).">
+          <rect x="630" y="50" width="220" height="44" rx="6" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.4)" stroke-width="1"/>
+          <text x="740" y="68" text-anchor="middle" fill="#10b981" font-size="11" font-weight="600">shadow_reliability</text>
+          <text x="740" y="83" text-anchor="middle" fill="#6ee7b7" font-size="9">Apply Diminishing Returns</text>
+        </g>
+
+        <!-- shadow_performance_score -->
+        <g class="flow-node" data-tip="shadow_performance tracks response times, throughput, and operational metrics. Same diminishing returns tiers apply. Weight in final trust: 25%.">
+          <rect x="630" y="104" width="220" height="44" rx="6" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.4)" stroke-width="1"/>
+          <text x="740" y="122" text-anchor="middle" fill="#10b981" font-size="11" font-weight="600">shadow_performance</text>
+          <text x="740" y="137" text-anchor="middle" fill="#6ee7b7" font-size="9">Apply Diminishing Returns</text>
+        </g>
+
+        <!-- shadow_compliance_score -->
+        <g class="flow-node" data-tip="shadow_compliance tracks protocol adherence, rate limit compliance, and policy conformance. Weight in final trust: 25%.">
+          <rect x="630" y="158" width="220" height="44" rx="6" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.4)" stroke-width="1"/>
+          <text x="740" y="176" text-anchor="middle" fill="#10b981" font-size="11" font-weight="600">shadow_compliance</text>
+          <text x="740" y="191" text-anchor="middle" fill="#6ee7b7" font-size="9">Apply Diminishing Returns</text>
+        </g>
+
+        <!-- shadow_security_score -->
+        <g class="flow-node" data-tip="shadow_security tracks authentication practices, encryption usage, and security event history. Weight in final trust: 20%.">
+          <rect x="630" y="212" width="220" height="44" rx="6" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.4)" stroke-width="1"/>
+          <text x="740" y="230" text-anchor="middle" fill="#10b981" font-size="11" font-weight="600">shadow_security</text>
+          <text x="740" y="245" text-anchor="middle" fill="#6ee7b7" font-size="9">Apply Diminishing Returns</text>
+        </g>
+
+        <!-- Arrows from decision to 4 pillars -->
+        <line x1="620" y1="110" x2="628" y2="72" stroke="rgba(16,185,129,0.3)" stroke-width="1" marker-end="url(#arrow-green)"/>
+        <line x1="620" y1="120" x2="628" y2="126" stroke="rgba(16,185,129,0.3)" stroke-width="1" marker-end="url(#arrow-green)"/>
+        <line x1="620" y1="135" x2="628" y2="180" stroke="rgba(16,185,129,0.3)" stroke-width="1" marker-end="url(#arrow-green)"/>
+        <line x1="620" y1="140" x2="628" y2="234" stroke="rgba(16,185,129,0.3)" stroke-width="1" marker-end="url(#arrow-green)"/>
+
+        <!-- ============================================= -->
+        <!-- PHASE 3: Aggregate to shadow_trust_score      -->
+        <!-- ============================================= -->
+
+        <!-- Arrows from pillars to aggregation -->
+        <line x1="850" y1="72" x2="920" y2="155" stroke="rgba(59,130,246,0.3)" stroke-width="1" marker-end="url(#arrow)"/>
+        <line x1="850" y1="126" x2="920" y2="160" stroke="rgba(59,130,246,0.3)" stroke-width="1" marker-end="url(#arrow)"/>
+        <line x1="850" y1="180" x2="920" y2="170" stroke="rgba(59,130,246,0.3)" stroke-width="1" marker-end="url(#arrow)"/>
+        <line x1="850" y1="234" x2="920" y2="180" stroke="rgba(59,130,246,0.3)" stroke-width="1" marker-end="url(#arrow)"/>
+
+        <!-- Aggregation box -->
+        <g class="flow-node" data-tip="Shadow trust score is calculated using the same weighted formula as normal trust: (R × 0.30) + (P × 0.25) + (C × 0.25) + (S × 0.20). Bond multiplier and cross-pillar floor also apply.">
+          <rect x="925" y="140" width="155" height="50" rx="6" fill="rgba(59,130,246,0.12)" stroke="rgba(59,130,246,0.4)" stroke-width="1"/>
+          <text x="1002" y="160" text-anchor="middle" fill="#60a5fa" font-size="10" font-weight="600">shadow_trust_score</text>
+          <text x="1002" y="175" text-anchor="middle" fill="#93c5fd" font-size="9">(Weighted Sum)</text>
+        </g>
+
+        <!-- ============================================= -->
+        <!-- PUBLIC SCORE: Locked                          -->
+        <!-- ============================================= -->
+
+        <!-- Arrow from decision down to public score -->
+        <line x1="430" y1="180" x2="430" y2="280" stroke="rgba(239,68,68,0.3)" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+        <!-- Public Score box -->
+        <g class="flow-node" data-tip="While the agent is frozen, the public-facing trust score stays locked at 30. All pillar scores are also locked. This is what other agents and the leaderboard see. The 403 block prevents the agent from earning real trust.">
+          <rect x="335" y="285" width="190" height="55" rx="6" fill="rgba(239,68,68,0.15)" stroke="rgba(239,68,68,0.5)" stroke-width="1.5"/>
+          <text x="430" y="305" text-anchor="middle" fill="#ef4444" font-size="11" font-weight="700">Public Score:</text>
+          <text x="430" y="322" text-anchor="middle" fill="#fca5a5" font-size="10">Capped at 30 (Locked) &#x1F512;</text>
+        </g>
+
+        <!-- UI indicator -->
+        <g class="flow-node" data-tip="The dashboard shows the frozen state with a lock icon, amber/red badge, and the shadow vitality score in parentheses. Example: '30 (72.4)' where 72.4 is the shadow trust score.">
+          <rect x="335" y="360" width="190" height="40" rx="6" fill="#334155" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <text x="430" y="377" text-anchor="middle" fill="#94a3b8" font-size="10">UI shows: </text>
+          <text x="430" y="392" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="600">30 (72.4) &#x1F512;</text>
+        </g>
+        <line x1="430" y1="340" x2="430" y2="358" stroke="rgba(255,255,255,0.15)" stroke-width="1" marker-end="url(#arrow)"/>
+
+        <!-- ============================================= -->
+        <!-- PHASE 4: DB Persist shadow fields             -->
+        <!-- ============================================= -->
+
+        <line x1="1002" y1="190" x2="1002" y2="290" stroke="rgba(6,182,212,0.3)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <g class="flow-node" data-tip="Shadow scores are persisted to the ReputationScore table in the database. Fields: shadowReliability, shadowPerformance, shadowCompliance, shadowSecurity. These are nullable — only populated when agent is frozen/investigating.">
+          <rect x="920" y="295" width="165" height="50" rx="6" fill="rgba(6,182,212,0.1)" stroke="rgba(6,182,212,0.4)" stroke-width="1"/>
+          <text x="1002" y="314" text-anchor="middle" fill="#06b6d4" font-size="10" font-weight="600">DB: Persist</text>
+          <text x="1002" y="330" text-anchor="middle" fill="#67e8f9" font-size="9">shadow_* fields</text>
+        </g>
+
+        <!-- ============================================= -->
+        <!-- DIVIDER LINE                                  -->
+        <!-- ============================================= -->
+        <line x1="30" y1="440" x2="1070" y2="440" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="6 4"/>
+        <text x="550" y="460" text-anchor="middle" fill="rgba(255,255,255,0.15)" font-size="11" font-weight="600" letter-spacing="3">EXONERATION FLOW</text>
+
+        <!-- ============================================= -->
+        <!-- PHASE 5: Admin Exoneration                    -->
+        <!-- ============================================= -->
+
+        <!-- Admin Action -->
+        <g class="flow-node" data-tip="An admin clicks 'Exonerate' in the Investigation Review modal after reviewing the evidence, radar chart, signal timeline, and anomaly data. A mandatory resolution (10-2000 chars) must be provided explaining the decision.">
+          <rect x="345" y="490" width="270" height="55" rx="6" fill="rgba(139,92,246,0.15)" stroke="rgba(139,92,246,0.5)" stroke-width="1.5"/>
+          <text x="480" y="513" text-anchor="middle" fill="#a78bfa" font-size="12" font-weight="700">Admin Action: "Exonerate"</text>
+          <text x="480" y="530" text-anchor="middle" fill="#c4b5fd" font-size="10">(from Review Modal)</text>
+        </g>
+
+        <!-- Arrow to read shadow -->
+        <line x1="615" y1="518" x2="750" y2="518" stroke="rgba(6,182,212,0.3)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <!-- Read shadow from DB -->
+        <g class="flow-node" data-tip="The exoneration endpoint reads the current shadow_* fields and preFreezeScores from the database. These are needed to calculate the patience bonus for each pillar.">
+          <rect x="755" y="495" width="165" height="50" rx="6" fill="rgba(6,182,212,0.1)" stroke="rgba(6,182,212,0.4)" stroke-width="1"/>
+          <text x="837" y="514" text-anchor="middle" fill="#06b6d4" font-size="10" font-weight="600">DB: Read</text>
+          <text x="837" y="530" text-anchor="middle" fill="#67e8f9" font-size="9">shadow_* &amp; preFreezeScores</text>
+        </g>
+
+        <!-- ============================================= -->
+        <!-- PHASE 6: Calculate Patience Bonus             -->
+        <!-- ============================================= -->
+
+        <line x1="480" y1="545" x2="480" y2="590" stroke="rgba(139,92,246,0.3)" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+
+        <!-- Patience Bonus Calculation -->
+        <g class="flow-node" data-tip="For each pillar independently: heldGains = max(0, shadow_score - preFreeze_score). Gains get 50% credit (patience bonus). Penalties get 100% credit. Formula per pillar: final = preFreeze + (heldGains × 0.5) + (penalties × 1.0). Result clamped to [0, 100].">
+          <rect x="280" y="595" width="400" height="70" rx="6" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.5)" stroke-width="1.5"/>
+          <text x="480" y="618" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">Calculate Patience Bonus (Per Pillar)</text>
+          <text x="480" y="636" text-anchor="middle" fill="#6ee7b7" font-size="9.5">heldGains = max(0, shadow_pillar - preFreeze_pillar)</text>
+          <text x="480" y="652" text-anchor="middle" fill="#6ee7b7" font-size="9.5">final = preFreeze + (heldGains × 0.5) + (penalties × 1.0) → clamp [0, 100]</text>
+        </g>
+
+        <!-- Arrow down -->
+        <line x1="480" y1="665" x2="480" y2="710" stroke="rgba(16,185,129,0.3)" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+        <!-- ============================================= -->
+        <!-- PHASE 7: Apply Final Scores                   -->
+        <!-- ============================================= -->
+
+        <g class="flow-node" data-tip="The agent's real pillar scores are updated to the calculated values. Investigation state changes from frozen → active. Trust score is recalculated using the standard weighted formula with the new pillar scores.">
+          <rect x="300" y="715" width="360" height="65" rx="6" fill="rgba(16,185,129,0.15)" stroke="rgba(16,185,129,0.5)" stroke-width="1.5"/>
+          <text x="480" y="738" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">Restore Scores &amp; Reactivate</text>
+          <text x="480" y="755" text-anchor="middle" fill="#6ee7b7" font-size="9.5">state → "active" | pillar scores updated</text>
+          <text x="480" y="770" text-anchor="middle" fill="#6ee7b7" font-size="9.5">trust = (R×0.30) + (P×0.25) + (C×0.25) + (S×0.20)</text>
+        </g>
+
+        <!-- Arrows to DB operations -->
+        <line x1="300" y1="748" x2="180" y2="748" stroke="rgba(6,182,212,0.3)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="660" y1="748" x2="780" y2="748" stroke="rgba(6,182,212,0.3)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <!-- DB: Update real scores -->
+        <g class="flow-node" data-tip="The real pillar scores (reliabilityScore, performanceScore, etc.) are updated in the database with the patience-bonus-adjusted values. The agent is now active and earning trust normally.">
+          <rect x="30" y="725" width="150" height="50" rx="6" fill="rgba(6,182,212,0.1)" stroke="rgba(6,182,212,0.4)" stroke-width="1"/>
+          <text x="105" y="744" text-anchor="middle" fill="#06b6d4" font-size="10" font-weight="600">DB: Update</text>
+          <text x="105" y="760" text-anchor="middle" fill="#67e8f9" font-size="9">real pillar scores</text>
+        </g>
+
+        <!-- DB: Reset shadow fields -->
+        <g class="flow-node" data-tip="Shadow fields are set to null after exoneration: shadowReliability, shadowPerformance, shadowCompliance, shadowSecurity, preFreezeScores, frozenAt. The agent no longer needs shadow tracking.">
+          <rect x="785" y="725" width="165" height="50" rx="6" fill="rgba(6,182,212,0.1)" stroke="rgba(6,182,212,0.4)" stroke-width="1"/>
+          <text x="867" y="744" text-anchor="middle" fill="#06b6d4" font-size="10" font-weight="600">DB: Reset</text>
+          <text x="867" y="760" text-anchor="middle" fill="#67e8f9" font-size="9">shadow_* → null</text>
+        </g>
+
+        <!-- ============================================= -->
+        <!-- PHASE 8: Signal Neutralization (optional)     -->
+        <!-- ============================================= -->
+
+        <line x1="480" y1="780" x2="480" y2="825" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+
+        <g class="flow-node" data-tip="If a trigger signal was identified (e.g., the fraud or violation event that caused the investigation), its weight is set to 0 so it no longer affects the agent's score going forward. The signal is preserved for audit but neutralized.">
+          <rect x="330" y="830" width="300" height="44" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="480" y="849" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="500">Optional: Neutralize Trigger Signal</text>
+          <text x="480" y="864" text-anchor="middle" fill="#64748b" font-size="9">weight → 0 (preserved for audit)</text>
+        </g>
+
+        <!-- ============================================= -->
+        <!-- EXAMPLE BOX                                   -->
+        <!-- ============================================= -->
+
+        <rect x="130" y="920" width="840" height="100" rx="8" fill="rgba(99,102,241,0.06)" stroke="rgba(99,102,241,0.2)" stroke-width="1"/>
+        <text x="550" y="945" text-anchor="middle" fill="#818cf8" font-size="11" font-weight="700">Example: Agent Exoneration</text>
+
+        <text x="160" y="968" fill="#94a3b8" font-size="9.5">Pre-freeze:  R=66.0  P=60.0  C=45.0  S=38.0  (Trust=53.6)</text>
+        <text x="160" y="985" fill="#6ee7b7" font-size="9.5">Shadow:      R=80.0  P=72.0  C=50.0  S=44.0  (Shadow Trust=64.2)</text>
+        <text x="160" y="1002" fill="#fbbf24" font-size="9.5">Held Gains:  R=+14   P=+12   C=+5    S=+6    (×0.5 patience bonus)</text>
+        <text x="680" y="968" fill="#94a3b8" font-size="9.5">Final:  R=73.0  P=66.0  C=47.5  S=41.0</text>
+        <text x="680" y="985" fill="#10b981" font-size="9.5" font-weight="600">Restored Trust = 59.1</text>
+        <text x="680" y="1002" fill="#64748b" font-size="9.5">(was locked at 30 during freeze)</text>
+
+      </svg>
+    </div>
+
+    <!-- Info cards -->
+    <div class="info-section">
+      <div class="info-card">
+        <div class="info-card-title"><span class="icon">&#x1F512;</span> Why Lock at 30?</div>
+        <p>Frozen agents keep a visible score of 30 — low enough to signal untrustworthiness, but not zero. This prevents the agent from being used in production while preserving the possibility of recovery through exoneration.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title"><span class="icon">&#x1F331;</span> Patience Bonus</div>
+        <p>Shadow gains receive 50% credit upon exoneration. This rewards agents that continue good behavior during investigation. Penalties apply at 100% — no discount for bad behavior during freeze. Formula: <code>preFreeze + (gains × 0.5) + (penalties × 1.0)</code></p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title"><span class="icon">&#x1F4CA;</span> Shadow Vitality</div>
+        <p>The dashboard shows shadow scores inline as <code>30 (72.4)</code> — the parenthesized number is the shadow trust. Color-coded: green ≥50, amber 30-49, red &lt;30. Admins see the full shadow radar chart in the review modal.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title"><span class="icon">&#9760;</span> Hard Reset Alternative</div>
+        <p>Instead of exoneration, admins can Hard Reset — resetting all scores to 0 and permanently blacklisting the agent. This triggers an escrow slash if the agent has bonded funds. Hard Reset is irreversible.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tooltip element -->
+  <div class="flow-tooltip" id="flowTooltip"></div>
+
+  <script>
+    (function() {
+      var tooltip = document.getElementById('flowTooltip');
+      var nodes = document.querySelectorAll('.flow-node');
+
+      nodes.forEach(function(node) {
+        var tip = node.getAttribute('data-tip');
+        if (!tip) return;
+
+        node.addEventListener('mouseenter', function(e) {
+          tooltip.innerHTML = tip;
+          tooltip.classList.add('visible');
+          positionTooltip(e);
+        });
+
+        node.addEventListener('mousemove', function(e) {
+          positionTooltip(e);
+        });
+
+        node.addEventListener('mouseleave', function() {
+          tooltip.classList.remove('visible');
+        });
+      });
+
+      function positionTooltip(e) {
+        var x = e.clientX + 16;
+        var y = e.clientY + 16;
+        var tipW = tooltip.offsetWidth;
+        var tipH = tooltip.offsetHeight;
+
+        if (x + tipW > window.innerWidth - 20) {
+          x = e.clientX - tipW - 16;
+        }
+        if (y + tipH > window.innerHeight - 20) {
+          y = e.clientY - tipH - 16;
+        }
+
+        tooltip.style.left = x + 'px';
+        tooltip.style.top = y + 'px';
+      }
+    })();
+  </script>
+</body>
+</html>

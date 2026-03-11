@@ -1,0 +1,216 @@
+# ============================================================================
+# DAT Platform - Prometheus Configuration
+# Metrics Collection and Monitoring
+# ============================================================================
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: 'dat-platform'
+    environment: 'development'
+
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+          # - alertmanager:9093
+
+# Rule files for alerting
+rule_files:
+  - /etc/prometheus/rules/*.yml
+
+# Scrape configurations
+scrape_configs:
+  # ========================================
+  # Prometheus self-monitoring
+  # ========================================
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+    metrics_path: /metrics
+
+  # ========================================
+  # DAT Core Services
+  # ========================================
+  - job_name: 'dat-identity-service'
+    static_configs:
+      - targets: ['identity-service:3001']
+    metrics_path: /metrics
+    scrape_interval: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'identity-service'
+
+  - job_name: 'dat-binding-service'
+    static_configs:
+      - targets: ['binding-service:3002']
+    metrics_path: /metrics
+    scrape_interval: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'binding-service'
+
+  - job_name: 'dat-authorization-service'
+    static_configs:
+      - targets: ['authorization-service:3003']
+    metrics_path: /metrics
+    scrape_interval: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'authorization-service'
+
+  - job_name: 'dat-gateway-service'
+    static_configs:
+      - targets: ['gateway-service:3004']
+    metrics_path: /metrics
+    scrape_interval: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'gateway-service'
+
+  - job_name: 'dat-monitoring-service'
+    static_configs:
+      - targets: ['monitoring-service:3005']
+    metrics_path: /metrics
+    scrape_interval: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'monitoring-service'
+
+  - job_name: 'dat-reputation-service'
+    static_configs:
+      - targets: ['reputation-service:3006']
+    metrics_path: /metrics
+    scrape_interval: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'reputation-service'
+
+  - job_name: 'dat-graphql-service'
+    static_configs:
+      - targets: ['graphql-service:3007']
+    metrics_path: /metrics
+    scrape_interval: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'graphql-service'
+
+  - job_name: 'dat-anomaly-detection-service'
+    static_configs:
+      - targets: ['anomaly-detection-service:3008']
+    metrics_path: /metrics
+    scrape_interval: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'anomaly-detection-service'
+
+  - job_name: 'dat-audit-storage-service'
+    static_configs:
+      - targets: ['audit-storage-service:3009']
+    metrics_path: /metrics
+    scrape_interval: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'audit-storage-service'
+
+  # ========================================
+  # DAT Phase 4 Services (DVN, ZK, TEE, Escrow)
+  # ========================================
+  - job_name: 'dat-verifier-service'
+    static_configs:
+      - targets: ['verifier-service:3010']
+    metrics_path: /metrics
+    scrape_interval: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'verifier-service'
+
+  - job_name: 'dat-zk-service'
+    static_configs:
+      - targets: ['zk-service:3011']
+    metrics_path: /metrics
+    scrape_interval: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'zk-service'
+
+  - job_name: 'dat-tee-attestation-service'
+    static_configs:
+      - targets: ['tee-attestation-service:3012']
+    metrics_path: /metrics
+    scrape_interval: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'tee-attestation-service'
+
+  - job_name: 'dat-escrow-service'
+    static_configs:
+      - targets: ['escrow-service:3013']
+    metrics_path: /metrics
+    scrape_interval: 10s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'escrow-service'
+
+  # ========================================
+  # Infrastructure Services
+  # ========================================
+  - job_name: 'nginx'
+    static_configs:
+      - targets: ['nginx:80']
+    metrics_path: /metrics
+    scrape_interval: 15s
+
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis:6379']
+    metrics_path: /metrics
+    scrape_interval: 15s
+
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres-exporter:9187']
+    metrics_path: /metrics
+    scrape_interval: 15s
+
+  - job_name: 'timescaledb'
+    static_configs:
+      - targets: ['timescaledb:5432']
+    metrics_path: /metrics
+    scrape_interval: 30s
+
+  - job_name: 'opa'
+    static_configs:
+      - targets: ['opa:8181']
+    metrics_path: /metrics
+    scrape_interval: 15s
+
+  - job_name: 'minio'
+    static_configs:
+      - targets: ['minio:9000']
+    metrics_path: /minio/v2/metrics/cluster
+    scrape_interval: 30s
+
+  # ========================================
+  # Node Exporter (if deployed)
+  # ========================================
+  - job_name: 'node'
+    static_configs:
+      - targets: []
+        # - node-exporter:9100
+    scrape_interval: 30s

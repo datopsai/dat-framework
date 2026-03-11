@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en" data-platform-page>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Agent Framework - DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <script src="../js/auth-guard.js?v=4"></script>
+    <link rel="stylesheet" href="../css/style.css?v=2">
+    <link rel="stylesheet" href="../css/dashboard.css?v=21">
+    <link rel="stylesheet" href="../css/dashboard-components.css?v=9">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <a href="/" class="logo">
+                    <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield"><span class="logo-text">DAT Framework</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Overview
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        Dashboard
+                    </a>
+                    <a href="dashboard-analytics" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                        Analytics
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Agents
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-agents" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        My Agents
+                        <span class="nav-badge" id="agents-badge">0</span>
+                    </a>
+                    <a href="dashboard-register" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="16"/>
+                            <line x1="8" y1="12" x2="16" y2="12"/>
+                        </svg>
+                        Register Agent
+                    </a>
+                    <a href="dashboard-investigations" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        Investigations
+                    </a>
+                    <a href="dashboard-approvals" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                        </svg>
+                        Approvals
+                    </a>
+                    <a href="dashboard-agent" class="nav-item active" data-platform-admin>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="4" y="4" width="16" height="16" rx="2"/>
+                            <path d="M9 9h6v6H9z"/>
+                            <line x1="9" y1="1" x2="9" y2="4"/>
+                            <line x1="15" y1="1" x2="15" y2="4"/>
+                            <line x1="9" y1="20" x2="9" y2="23"/>
+                            <line x1="15" y1="20" x2="15" y2="23"/>
+                            <line x1="20" y1="9" x2="23" y2="9"/>
+                            <line x1="20" y1="15" x2="23" y2="15"/>
+                            <line x1="1" y1="9" x2="4" y2="9"/>
+                            <line x1="1" y1="15" x2="4" y2="15"/>
+                        </svg>
+                        Agent Framework
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Developer
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-keys" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                        </svg>
+                        API Keys
+                    </a>
+                    <a href="dashboard-webhooks" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/>
+                        </svg>
+                        Webhooks
+                    </a>
+                    <a href="dashboard-audit" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <path d="M14 2v6h6"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <line x1="10" y1="9" x2="8" y2="9"/>
+                        </svg>
+                        Audit Logs
+                    </a>
+                    <a href="dashboard-compliance" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                            <rect x="9" y="3" width="6" height="4" rx="1"/>
+                            <path d="M9 14l2 2 4-4"/>
+                        </svg>
+                        Compliance
+                    </a>
+                    <a href="dashboard-security" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        Security Events
+                    </a>
+                    <a href="dashboard-credentials" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0110 0v4"/>
+                        </svg>
+                        Credentials
+                    </a>
+                    <a href="dashboard-bridge" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 4h12M6 4v16M18 4v16M6 12h12"/>
+                        </svg>
+                        ERC-8004 Bridge
+                    </a>
+                    <a href="dashboard-ml-pipeline" class="nav-item" data-platform-admin>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 20h.01"/>
+                            <path d="M7 20v-4"/>
+                            <path d="M12 20v-8"/>
+                            <path d="M17 20V8"/>
+                            <path d="M22 4v16"/>
+                        </svg>
+                        ML Pipeline
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Settings
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-team" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        Team
+                    </a>
+                    <a href="dashboard-roles" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                        Roles &amp; Permissions
+                    </a>
+                    <a href="dashboard-settings" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+                        </svg>
+                        Settings
+                    </a>
+                    <a href="dashboard-settings#integrations" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                            <line x1="6" y1="6" x2="6.01" y2="6"/>
+                            <line x1="6" y1="18" x2="6.01" y2="18"/>
+                        </svg>
+                        Integrations
+                    </a>
+                    <a href="dashboard-settings#governance" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        Governance
+                    </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-menu">
+                    <div class="user-avatar" id="userAvatar">--</div>
+                    <div class="user-info">
+                        <span class="user-name" id="userName">Loading...</span>
+                        <span class="user-org" id="userOrg">Loading...</span>
+                    </div>
+                    <button class="user-menu-btn" id="userMenuBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Top Bar -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                    <h1>Agent Framework</h1>
+                </div>
+                <div class="header-right">
+                    <div class="global-search">
+                        <svg class="global-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text" class="global-search-input" id="globalSearchInput" placeholder="Search..." autocomplete="off" />
+                        <span class="global-search-shortcut" id="searchShortcutHint"></span>
+                        <div class="global-search-results" id="globalSearchResults"></div>
+                    </div>
+                    <button class="header-btn" id="themeToggleBtn" title="Toggle theme">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <nav class="breadcrumb">
+                        <a href="/pages/dashboard" class="breadcrumb-link">Dashboard</a>
+                        <span class="breadcrumb-sep">&rsaquo;</span>
+                        <span class="breadcrumb-current">Agent Framework</span>
+                    </nav>
+                    <div>
+                        <h1>Autonomous Agent</h1>
+                        <p>DAT-secured ReAct agent with trust-gated tool execution</p>
+                    </div>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="agent-summary">
+                    <div class="summary-card agent-card-status">
+                        <div class="summary-card-header">
+                            <svg class="summary-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/></svg>
+                            <div class="summary-label">Agent Identity</div>
+                        </div>
+                        <div class="summary-value summary-value-sm" id="agentDid">
+                            <div class="skeleton skeleton-cell w-3-4"></div>
+                        </div>
+                        <div class="summary-meta" id="agentStatusMeta"></div>
+                        <div class="summary-meta" id="llmProviderMeta" style="margin-top:4px;"></div>
+                    </div>
+                    <div class="summary-card agent-card-trust">
+                        <div class="summary-card-header">
+                            <svg class="summary-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            <div class="summary-label">Trust Score</div>
+                        </div>
+                        <div class="trust-score-row">
+                            <div class="summary-value" id="trustScore">--</div>
+                            <span class="trust-score-max">/ 100</span>
+                        </div>
+                        <div class="trust-bar-container">
+                            <div class="trust-bar" id="trustBar"></div>
+                        </div>
+                    </div>
+                    <div class="summary-card agent-card-sandbox">
+                        <div class="summary-card-header">
+                            <svg class="summary-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01"/><path d="M17 12h.01"/><path d="M7 12h.01"/></svg>
+                            <div class="summary-label">Sandbox Level</div>
+                        </div>
+                        <div class="summary-value" id="sandboxLevel">--</div>
+                        <div class="summary-meta" id="sandboxMeta"></div>
+                    </div>
+                    <div class="summary-card agent-card-tools">
+                        <div class="summary-card-header">
+                            <svg class="summary-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+                            <div class="summary-label">Available Tools</div>
+                        </div>
+                        <div class="summary-value" id="toolCount">--</div>
+                        <div class="summary-meta" id="toolsMeta"></div>
+                    </div>
+                </div>
+
+                <!-- Chat + Context Split Layout -->
+                <div class="agent-split-layout">
+                    <!-- Left: Chat Panel (70%) -->
+                    <div class="agent-chat-panel">
+                        <div class="agent-chat-container">
+                            <!-- Chat Banner -->
+                            <div class="chat-banner">
+                                <div class="chat-banner-left">
+                                    <div class="chat-banner-avatar">
+                                        <svg viewBox="0 0 36 36" fill="none"><line x1="18" y1="18" x2="8" y2="9" stroke="rgba(255,255,255,0.35)" stroke-width="1"/><line x1="18" y1="18" x2="28" y2="9" stroke="rgba(255,255,255,0.35)" stroke-width="1"/><line x1="18" y1="18" x2="8" y2="27" stroke="rgba(255,255,255,0.35)" stroke-width="1"/><line x1="18" y1="18" x2="28" y2="27" stroke="rgba(255,255,255,0.35)" stroke-width="1"/><circle cx="8" cy="9" r="2.5" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/><circle cx="28" cy="9" r="2.5" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/><circle cx="8" cy="27" r="2" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/><circle cx="28" cy="27" r="2" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/><polygon points="18,12.5 22.8,15.3 22.8,20.7 18,23.5 13.2,20.7 13.2,15.3" fill="rgba(255,255,255,0.12)" stroke="white" stroke-width="1.2"/><circle cx="18" cy="18" r="2.5" fill="white" opacity="0.9"/></svg>
+                                    </div>
+                                    <div class="chat-banner-info">
+                                        <span class="chat-banner-name">DAT Agent</span>
+                                        <span class="chat-banner-sub">Autonomous ReAct Agent</span>
+                                    </div>
+                                </div>
+                                <div class="chat-banner-right">
+                                    <span class="chat-banner-status" id="chatBannerStatus">
+                                        <span class="chat-banner-status-dot"></span>
+                                        <span class="chat-banner-status-text">Online</span>
+                                    </span>
+                                    <span class="chat-banner-trust" id="chatBannerTrust">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                        <span id="chatBannerTrustValue">--</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="agent-chat-messages" id="agentChatMessages">
+                                <!-- System welcome message -->
+                                <div class="chat-welcome">
+                                    <div class="chat-welcome-icon">
+                                        <svg viewBox="0 0 36 36" fill="none"><line x1="18" y1="18" x2="8" y2="9" stroke="rgba(255,255,255,0.35)" stroke-width="1"/><line x1="18" y1="18" x2="28" y2="9" stroke="rgba(255,255,255,0.35)" stroke-width="1"/><line x1="18" y1="18" x2="8" y2="27" stroke="rgba(255,255,255,0.35)" stroke-width="1"/><line x1="18" y1="18" x2="28" y2="27" stroke="rgba(255,255,255,0.35)" stroke-width="1"/><circle cx="8" cy="9" r="2.5" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/><circle cx="28" cy="9" r="2.5" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/><circle cx="8" cy="27" r="2" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/><circle cx="28" cy="27" r="2" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/><polygon points="18,12.5 22.8,15.3 22.8,20.7 18,23.5 13.2,20.7 13.2,15.3" fill="rgba(255,255,255,0.12)" stroke="white" stroke-width="1.2"/><circle cx="18" cy="18" r="2.5" fill="white" opacity="0.9"/></svg>
+                                    </div>
+                                    <h3 class="chat-welcome-title">DAT Autonomous Agent</h3>
+                                    <p class="chat-welcome-desc">Every tool call is authorized through your trust score. Higher trust unlocks more capabilities.</p>
+                                    <div class="chat-welcome-hints">
+                                        <div class="chat-hint" onclick="fillPrompt('List the files in the agent workspace')">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                                            List workspace files
+                                        </div>
+                                        <div class="chat-hint" onclick="fillPrompt('Search the web for the latest news about AI agents')">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                            Search the web
+                                        </div>
+                                        <div class="chat-hint" onclick="fillPrompt('Run the whoami command and tell me the current date')">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                                            Execute a shell command
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Chat history and live messages rendered here by JS -->
+                            </div>
+                            <div class="agent-chat-input-area">
+                                <div class="agent-chat-input-wrapper">
+                                    <textarea id="agentChatInput" class="agent-chat-textarea" placeholder="Ask the agent to read files, search the web, run commands..." rows="1"></textarea>
+                                    <span class="agent-chat-shortcut">Enter to send</span>
+                                </div>
+                                <button class="agent-chat-send" id="agentChatSend" title="Send message">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                        <path d="M22 2L11 13"/>
+                                        <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Context Panel (30%) -->
+                    <div class="agent-context-panel">
+                        <!-- Agent Identity Card -->
+                        <div class="context-section context-identity">
+                            <div class="context-identity-inner">
+                                <div class="context-identity-avatar">
+                                    <svg viewBox="0 0 36 36" fill="none"><line x1="18" y1="18" x2="8" y2="9" stroke="rgba(255,255,255,0.35)" stroke-width="1"/><line x1="18" y1="18" x2="28" y2="9" stroke="rgba(255,255,255,0.35)" stroke-width="1"/><line x1="18" y1="18" x2="8" y2="27" stroke="rgba(255,255,255,0.35)" stroke-width="1"/><line x1="18" y1="18" x2="28" y2="27" stroke="rgba(255,255,255,0.35)" stroke-width="1"/><circle cx="8" cy="9" r="2.5" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/><circle cx="28" cy="9" r="2.5" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/><circle cx="8" cy="27" r="2" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/><circle cx="28" cy="27" r="2" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.8"/><polygon points="18,12.5 22.8,15.3 22.8,20.7 18,23.5 13.2,20.7 13.2,15.3" fill="rgba(255,255,255,0.12)" stroke="white" stroke-width="1.2"/><circle cx="18" cy="18" r="2.5" fill="white" opacity="0.9"/></svg>
+                                </div>
+                                <div class="context-identity-info">
+                                    <div class="context-identity-name">DAT Agent</div>
+                                    <div class="context-identity-did" id="contextAgentDid">Loading...</div>
+                                </div>
+                                <div class="context-identity-status" id="contextAgentStatus">
+                                    <span class="ctx-status-dot"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tools Section -->
+                        <div class="context-section">
+                            <div class="context-section-header" onclick="toggleContextSection('tools')">
+                                <span class="context-section-title">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+                                    Tools
+                                    <span class="context-count" id="contextToolCount">0</span>
+                                </span>
+                                <svg class="context-chevron" id="toolsChevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg>
+                            </div>
+                            <div class="context-section-body" id="contextToolsBody">
+                                <div id="contextToolsList">
+                                    <div class="skeleton skeleton-cell w-3-4" style="height:40px;margin-bottom:8px;"></div>
+                                    <div class="skeleton skeleton-cell w-3-4" style="height:40px;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bridge Activity Section (hidden until a bridge is connected) -->
+                        <div class="context-section" id="bridgeActivitySection" style="display: none;">
+                            <div class="context-section-header" onclick="toggleContextSection('bridge')">
+                                <span class="context-section-title">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M2 12h4M18 12h4M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>
+                                    Edge Connector
+                                    <span class="bridge-activity-dot" id="bridgeActivityDot"></span>
+                                </span>
+                                <svg class="context-chevron" id="bridgeChevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg>
+                            </div>
+                            <div class="context-section-body" id="contextBridgeBody">
+                                <div class="bridge-activity-header">
+                                    <span class="bridge-activity-status" id="bridgeActivityStatus">Connecting...</span>
+                                    <a href="#" class="bridge-retry-link" id="bridgeRetryBtn" style="display:none;">Retry</a>
+                                    <button class="bridge-activity-clear-btn" id="bridgeActivityClear" type="button">Clear</button>
+                                    <button class="bridge-activity-url-btn" id="bridgeActivityUpdateUrl" type="button">Update URL</button>
+                                </div>
+                                <div class="bridge-activity-url-editor" id="bridgeUrlEditor" style="display: none;">
+                                    <input type="text" id="bridgeUrlInput" class="bridge-url-input" placeholder="https://your-ngrok-url.ngrok-free.app" />
+                                    <button class="bridge-url-save-btn" id="bridgeUrlSave" type="button">Connect</button>
+                                    <button class="bridge-url-cancel-btn" id="bridgeUrlCancel" type="button">Cancel</button>
+                                </div>
+                                <div class="bridge-activity-log" id="bridgeActivityLog">
+                                    <div class="bridge-activity-empty">Waiting for events...</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- History Section -->
+                        <div class="context-section">
+                            <div class="context-section-header" onclick="toggleContextSection('history')">
+                                <span class="context-section-title">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                    Recent Tasks
+                                    <span class="context-count" id="contextHistoryCount">0</span>
+                                </span>
+                                <svg class="context-chevron" id="historyChevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg>
+                            </div>
+                            <div class="context-section-body" id="contextHistoryBody">
+                                <div id="contextHistoryList">
+                                    <div class="skeleton skeleton-cell w-3-4" style="height:36px;margin-bottom:6px;"></div>
+                                    <div class="skeleton skeleton-cell w-3-4" style="height:36px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /.dashboard-content -->
+        </main>
+    </div>
+
+    <!-- Task Detail Modal (kept for history items) -->
+    <div class="modal-overlay" id="taskDetailModal">
+        <div class="modal" style="max-width:720px;">
+            <div class="modal-header">
+                <h2 id="taskModalTitle">Task Details</h2>
+                <button class="modal-close" onclick="closeTaskModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="taskModalBody">
+                <div class="skeleton skeleton-cell w-3-4" style="height:200px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* ================================================================
+           Agent Framework — Chat UI Styles
+           ================================================================ */
+
+        /* -- Page header compact -- */
+        .page-header { margin-bottom: var(--space-sm) !important; }
+        .page-header h1 { font-size: 1.25rem !important; }
+        .page-header p { font-size: 0.8125rem !important; margin-top: 0 !important; }
+
+        /* -- Summary cards (compact) -- */
+        .agent-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-sm);
+            margin-bottom: var(--space-md);
+        }
+        .agent-summary .summary-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 24px var(--space-md) 12px;
+            border-left: 3px solid;
+            transition: border-color 0.3s, box-shadow 0.2s;
+        }
+        .agent-summary .summary-card:hover {
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        }
+        .agent-summary .summary-card-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+        .agent-summary .summary-card-icon {
+            width: 16px;
+            height: 16px;
+            background: none;
+            border-radius: 0;
+            margin-bottom: 0;
+            color: var(--color-text-tertiary);
+            flex-shrink: 0;
+        }
+        .agent-summary .summary-label {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--color-text-tertiary);
+        }
+        .agent-summary .summary-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text);
+            line-height: 1.15;
+        }
+        .agent-summary .summary-meta {
+            font-size: 0.7rem;
+            color: var(--color-text-tertiary);
+            margin-top: 2px;
+        }
+        .agent-card-status { border-left-color: #22c55e; }
+        .agent-card-status .summary-card-icon { color: #22c55e; }
+        .agent-card-status .summary-value { font-size: 0.8rem; font-family: 'JetBrains Mono', monospace; word-break: break-all; line-height: 1.3; }
+        .agent-card-trust { border-left-color: #6366f1; }
+        .agent-card-trust .summary-card-icon { color: #6366f1; }
+        .trust-score-row { display: flex; align-items: baseline; gap: 4px; }
+        .trust-score-max { font-size: 0.75rem; font-weight: 400; color: var(--color-text-tertiary); }
+        .agent-card-sandbox { border-left-color: #f59e0b; }
+        .agent-card-sandbox .summary-card-icon { color: #f59e0b; }
+        .agent-card-tools { border-left-color: #8b5cf6; }
+        .agent-card-tools .summary-card-icon { color: #8b5cf6; }
+        .agent-card-tools .summary-value { color: #8b5cf6; }
+
+        /* Trust bar */
+        .trust-bar-container {
+            height: 4px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 2px;
+            margin-top: 4px;
+            overflow: hidden;
+        }
+        .trust-bar {
+            height: 100%;
+            border-radius: 2px;
+            transition: width 0.5s ease, background 0.5s ease;
+            width: 0%;
+        }
+        :root.light-theme .trust-bar-container { background: rgba(0,0,0,0.08); }
+
+        /* Sandbox level colors */
+        .sandbox-strict { color: #ef4444; }
+        .sandbox-adaptive { color: #f59e0b; }
+        .sandbox-open { color: #22c55e; }
+
+        /* ================================================================
+           Split Layout
+           ================================================================ */
+        .agent-split-layout {
+            display: flex;
+            gap: var(--space-md);
+            height: calc(100vh - 280px);
+            min-height: 400px;
+        }
+
+        .agent-chat-panel {
+            flex: 7;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .agent-context-panel {
+            flex: 3;
+            min-width: 220px;
+            max-width: 340px;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        /* ================================================================
+           Chat Container
+           ================================================================ */
+        .agent-chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+        }
+        /* Chat Banner */
+        .chat-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px var(--space-md);
+            border-bottom: 1px solid var(--color-border);
+            background: linear-gradient(135deg, rgba(0,212,170,0.06), rgba(0,153,255,0.06));
+            flex-shrink: 0;
+        }
+        .chat-banner-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .chat-banner-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00d4aa, #0099ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .chat-banner-avatar svg {
+            width: 22px;
+            height: 22px;
+        }
+        .chat-banner-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+        .chat-banner-name {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+        .chat-banner-sub {
+            font-size: 0.65rem;
+            color: var(--color-text-tertiary);
+        }
+        .chat-banner-right {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        .chat-banner-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--color-text-tertiary);
+        }
+        .chat-banner-status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #9ca3af;
+        }
+        .chat-banner-status-dot.online {
+            background: #22c55e;
+            box-shadow: 0 0 6px rgba(34,197,94,0.5);
+            animation: statusPulse 2s infinite;
+        }
+        .chat-banner-status-text { white-space: nowrap; }
+        .chat-banner-trust {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 10px;
+            background: rgba(99,102,241,0.1);
+            border: 1px solid rgba(99,102,241,0.2);
+            color: #a5b4fc;
+        }
+        :root.light-theme .chat-banner {
+            background: linear-gradient(135deg, rgba(0,212,170,0.05), rgba(0,153,255,0.05));
+        }
+        :root.light-theme .chat-banner-trust {
+            background: rgba(99,102,241,0.06);
+            color: #6366f1;
+            border-color: rgba(99,102,241,0.15);
+        }
+
+        .agent-chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+        .agent-chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+        .agent-chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .agent-chat-messages::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+        }
+        :root.light-theme .agent-chat-messages::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.1);
+        }
+
+        /* Chat input area */
+        .agent-chat-input-area {
+            display: flex;
+            gap: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            border-top: 1px solid var(--color-border);
+            align-items: flex-end;
+            background: var(--color-surface);
+        }
+        .agent-chat-input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+        .agent-chat-textarea {
+            width: 100%;
+            background: var(--color-bg-tertiary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            color: var(--color-text);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.875rem;
+            padding: 10px 14px;
+            padding-right: 90px;
+            resize: none;
+            min-height: 40px;
+            max-height: 120px;
+            box-sizing: border-box;
+            line-height: 1.4;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .agent-chat-textarea:focus {
+            outline: none;
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.08);
+        }
+        .agent-chat-shortcut {
+            position: absolute;
+            right: 12px;
+            bottom: 10px;
+            font-size: 0.65rem;
+            color: var(--color-text-tertiary);
+            pointer-events: none;
+            opacity: 0.6;
+        }
+        .agent-chat-textarea:focus ~ .agent-chat-shortcut { opacity: 1; }
+        .agent-chat-send {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.1s, opacity 0.15s, box-shadow 0.15s;
+            box-shadow: 0 2px 8px rgba(99,102,241,0.3);
+        }
+        .agent-chat-send:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(99,102,241,0.4);
+        }
+        .agent-chat-send:active {
+            transform: scale(0.95);
+        }
+        .agent-chat-send:disabled {
+            background: var(--color-bg-tertiary);
+            color: var(--color-text-tertiary);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* ================================================================
+           Welcome Message & Hints
+           ================================================================ */
+        .chat-welcome {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: var(--space-xl, 2rem) var(--space-lg);
+            animation: chatFadeIn 0.4s ease;
+        }
+        .chat-welcome-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00d4aa, #0099ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-md);
+        }
+        .chat-welcome-icon svg {
+            width: 38px;
+            height: 38px;
+        }
+        .chat-welcome-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-text);
+            margin: 0 0 6px;
+        }
+        .chat-welcome-desc {
+            font-size: 0.8125rem;
+            color: var(--color-text-secondary);
+            margin: 0 0 var(--space-lg);
+            max-width: 380px;
+            line-height: 1.5;
+        }
+        .chat-welcome-hints {
+            display: flex;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .chat-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: var(--radius-lg);
+            background: rgba(99,102,241,0.06);
+            border: 1px solid rgba(99,102,241,0.15);
+            color: var(--color-text-secondary);
+            font-size: 0.8125rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+        .chat-hint:hover {
+            background: rgba(99,102,241,0.12);
+            border-color: rgba(99,102,241,0.3);
+            color: var(--color-text);
+            transform: translateY(-1px);
+        }
+        .chat-hint svg { color: #818cf8; flex-shrink: 0; }
+
+        /* ================================================================
+           Chat Bubbles
+           ================================================================ */
+        .chat-bubble {
+            display: flex;
+            gap: var(--space-sm);
+            max-width: 90%;
+            animation: chatFadeIn 0.2s ease;
+        }
+        @keyframes chatFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* System message */
+        .chat-bubble.system {
+            align-self: center;
+            max-width: 80%;
+        }
+        .chat-bubble.system .chat-bubble-content {
+            background: rgba(99,102,241,0.08);
+            border: 1px solid rgba(99,102,241,0.15);
+            border-radius: var(--radius-lg);
+            padding: var(--space-sm) var(--space-md);
+            font-size: 0.8125rem;
+            color: var(--color-text-secondary);
+            text-align: center;
+        }
+        .chat-bubble.system .chat-bubble-icon {
+            display: none;
+        }
+
+        /* User message */
+        .chat-bubble.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+        .chat-bubble.user .chat-bubble-content {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: #fff;
+            border-radius: var(--radius-lg) var(--radius-lg) 4px var(--radius-lg);
+            padding: var(--space-sm) var(--space-md);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+        .chat-bubble.user .chat-bubble-icon { display: none; }
+
+        /* Agent message */
+        .chat-bubble.agent {
+            align-self: flex-start;
+        }
+        .chat-bubble-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00d4aa, #0099ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .chat-bubble-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+        .chat-bubble.agent .chat-bubble-content {
+            background: var(--glass-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 4px var(--radius-lg) var(--radius-lg) var(--radius-lg);
+            padding: var(--space-md);
+            min-width: 200px;
+            flex: 1;
+        }
+
+        /* Trust badge in agent bubble header */
+        .chat-trust-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: rgba(99,102,241,0.1);
+            border: 1px solid rgba(99,102,241,0.2);
+            color: #a5b4fc;
+            margin-bottom: var(--space-sm);
+        }
+        .chat-trust-badge svg { width: 10px; height: 10px; }
+
+        /* Step in agent bubble */
+        .chat-step {
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            font-size: 0.8125rem;
+        }
+        .chat-step:last-of-type { border-bottom: none; }
+
+        .chat-step-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            color: var(--color-text-secondary);
+        }
+        .chat-step-header:hover { color: var(--color-text); }
+
+        .chat-step-num {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #818cf8;
+            background: rgba(99,102,241,0.12);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .chat-step-thinking {
+            color: var(--color-text-secondary);
+            font-size: 0.8125rem;
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .chat-step-action-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 500;
+            background: rgba(99,102,241,0.1);
+            color: #818cf8;
+            border: 1px solid rgba(99,102,241,0.2);
+        }
+
+        .chat-step-auth {
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .chat-step-auth.allowed { color: #4ade80; }
+        .chat-step-auth.denied { color: #f87171; }
+
+        /* Expandable observation */
+        .chat-step-detail {
+            display: none;
+            margin-top: 6px;
+            margin-left: 24px;
+            padding: 6px 10px;
+            background: rgba(0,0,0,0.2);
+            border-radius: var(--radius-md);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+            max-height: 150px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .chat-step.expanded .chat-step-detail { display: block; }
+        :root.light-theme .chat-step-detail { background: rgba(0,0,0,0.05); }
+
+        /* Thinking animation */
+        .chat-thinking {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--color-text-tertiary);
+            font-size: 0.8125rem;
+            padding: 4px 0;
+        }
+        .chat-thinking-dots {
+            display: inline-flex;
+            gap: 3px;
+        }
+        .chat-thinking-dots span {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #818cf8;
+            animation: thinkingPulse 1.2s infinite;
+        }
+        .chat-thinking-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .chat-thinking-dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes thinkingPulse {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Final answer */
+        .chat-answer {
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: rgba(34,197,94,0.06);
+            border-left: 3px solid #22c55e;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            color: var(--color-text);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        /* Error in bubble */
+        .chat-error {
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: rgba(239,68,68,0.08);
+            border-left: 3px solid #ef4444;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            font-size: 0.8125rem;
+            color: #f87171;
+        }
+
+        /* Agent bubble footer */
+        .chat-bubble-footer {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin-top: var(--space-sm);
+            padding-top: var(--space-sm);
+            border-top: 1px solid rgba(255,255,255,0.04);
+            font-size: 0.7rem;
+            color: var(--color-text-tertiary);
+        }
+        :root.light-theme .chat-bubble-footer { border-top-color: rgba(0,0,0,0.06); }
+
+        /* ================================================================
+           Context Panel
+           ================================================================ */
+        .context-identity {
+            padding: 0;
+            flex-shrink: 0;
+        }
+        .context-identity-inner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px var(--space-md);
+        }
+        .context-identity-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00d4aa, #0099ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .context-identity-avatar svg {
+            width: 26px;
+            height: 26px;
+        }
+        .context-identity-info { flex: 1; min-width: 0; }
+        .context-identity-name {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+        .context-identity-did {
+            font-size: 0.65rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--color-text-tertiary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .context-identity-status {
+            flex-shrink: 0;
+        }
+        .ctx-status-dot {
+            display: block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #9ca3af;
+        }
+        .ctx-status-dot.online {
+            background: #22c55e;
+            box-shadow: 0 0 6px rgba(34,197,94,0.5);
+            animation: statusPulse 2s infinite;
+        }
+        .ctx-status-dot.offline { background: #ef4444; }
+        @keyframes statusPulse {
+            0%, 100% { box-shadow: 0 0 4px rgba(34,197,94,0.4); }
+            50% { box-shadow: 0 0 10px rgba(34,197,94,0.7); }
+        }
+
+        .context-section {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+        .context-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-sm) var(--space-md);
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.15s;
+        }
+        .context-section-header:hover { background: rgba(255,255,255,0.04); }
+        :root.light-theme .context-section-header:hover { background: rgba(0,0,0,0.03); }
+
+        .context-section-title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+        .context-count {
+            font-size: 0.65rem;
+            font-weight: 700;
+            background: rgba(99,102,241,0.12);
+            color: #a5b4fc;
+            padding: 1px 6px;
+            border-radius: 8px;
+        }
+        .context-chevron {
+            color: var(--color-text-tertiary);
+            transition: transform 0.2s;
+        }
+        .context-section.collapsed .context-chevron { transform: rotate(-90deg); }
+        .context-section.collapsed .context-section-body { display: none; }
+
+        .context-section-body {
+            padding: 0 var(--space-md) var(--space-sm);
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* Bridge Live Activity in context panel */
+        .bridge-activity-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #6b7280;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .bridge-activity-dot.connected {
+            background: #22c55e;
+            box-shadow: 0 0 6px rgba(34, 197, 94, 0.5);
+            animation: bridgePulse 2s ease-in-out infinite;
+        }
+        .bridge-activity-dot.error {
+            background: #ef4444;
+        }
+        @keyframes bridgePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .bridge-activity-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+        .bridge-activity-status {
+            font-size: 0.65rem;
+            color: var(--color-text-tertiary);
+            margin-right: auto;
+        }
+        .bridge-activity-clear-btn,
+        .bridge-activity-url-btn {
+            padding: 1px 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            background: transparent;
+            color: var(--color-text-tertiary);
+            font-size: 0.6rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .bridge-activity-clear-btn:hover { background: rgba(255, 255, 255, 0.05); color: var(--color-text-secondary); }
+        .bridge-retry-link {
+            font-size: 0.6rem;
+            color: #a5b4fc;
+            cursor: pointer;
+            text-decoration: none;
+            margin-left: 4px;
+        }
+        .bridge-retry-link:hover { color: #c7d2fe; text-decoration: underline; }
+        .bridge-activity-url-btn { border-color: rgba(99, 102, 241, 0.3); color: #a5b4fc; }
+        .bridge-activity-url-btn:hover { background: rgba(99, 102, 241, 0.1); color: #c7d2fe; }
+        .bridge-activity-url-editor {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 6px;
+        }
+        .bridge-url-input {
+            flex: 1;
+            padding: 3px 6px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--color-text-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            outline: none;
+            min-width: 0;
+        }
+        .bridge-url-input:focus { border-color: rgba(99, 102, 241, 0.5); box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15); }
+        .bridge-url-save-btn {
+            padding: 3px 8px;
+            border: none;
+            border-radius: 3px;
+            background: #6366f1;
+            color: #fff;
+            font-size: 0.6rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .bridge-url-save-btn:hover { background: #4f46e5; }
+        .bridge-url-cancel-btn {
+            padding: 3px 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            background: transparent;
+            color: var(--color-text-tertiary);
+            font-size: 0.6rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .bridge-url-cancel-btn:hover { background: rgba(255, 255, 255, 0.05); color: var(--color-text-secondary); }
+        .bridge-activity-log {
+            max-height: 180px;
+            overflow-y: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            line-height: 1.5;
+            scrollbar-width: thin;
+        }
+        .bridge-activity-empty {
+            color: var(--color-text-tertiary);
+            font-style: italic;
+            padding: 4px 0;
+            font-size: 0.65rem;
+        }
+        .bridge-activity-entry {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            padding: 1px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+        .bridge-activity-entry:last-child { border-bottom: none; }
+        .bridge-entry-time {
+            color: var(--color-text-tertiary);
+            flex-shrink: 0;
+            font-size: 0.6rem;
+        }
+        .bridge-entry-tool {
+            padding: 0 4px;
+            border-radius: 2px;
+            background: rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+            font-size: 0.6rem;
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+        .bridge-entry-icon { flex-shrink: 0; font-size: 0.65rem; }
+        .bridge-entry-icon.running { color: #f59e0b; }
+        .bridge-entry-icon.success { color: #22c55e; }
+        .bridge-entry-icon.error { color: #ef4444; }
+        .bridge-entry-text {
+            color: var(--color-text-secondary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 0.6rem;
+        }
+        .bridge-entry-duration {
+            color: var(--color-text-tertiary);
+            flex-shrink: 0;
+            font-size: 0.55rem;
+        }
+
+        /* Tool items in context panel */
+        .ctx-server-group {
+            margin-bottom: 8px;
+        }
+        .ctx-server-group:last-child { margin-bottom: 0; }
+        .ctx-server-header {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-tertiary);
+            margin-bottom: 4px;
+            padding: 4px 0 2px;
+        }
+        .ctx-server-header svg { color: #818cf8; }
+        .ctx-tool {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 0 3px 18px;
+            font-size: 0.75rem;
+        }
+        .ctx-tool-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--color-text);
+        }
+        .ctx-tool-risk {
+            font-size: 0.55rem;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .ctx-tool-risk.low { background: rgba(34,197,94,0.12); color: #4ade80; }
+        .ctx-tool-risk.medium { background: rgba(245,158,11,0.12); color: #fbbf24; }
+        .ctx-tool-risk.high { background: rgba(239,68,68,0.12); color: #f87171; }
+        :root.light-theme .ctx-tool-risk.low { color: #16a34a; }
+        :root.light-theme .ctx-tool-risk.medium { color: #d97706; }
+        :root.light-theme .ctx-tool-risk.high { color: #dc2626; }
+        .ctx-external-badge {
+            font-size: 0.55rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 1px 5px;
+            border-radius: 3px;
+            background: rgba(129,140,248,0.15);
+            color: #818cf8;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+        :root.light-theme .ctx-external-badge { background: rgba(99,102,241,0.12); color: #6366f1; }
+
+        /* LLM Provider badge */
+        .llm-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 4px;
+            letter-spacing: 0.03em;
+        }
+        .llm-badge.byok {
+            background: rgba(34,197,94,0.12);
+            color: #4ade80;
+        }
+        .llm-badge.platform {
+            background: rgba(148,163,184,0.12);
+            color: #94a3b8;
+        }
+        .llm-badge svg { width: 10px; height: 10px; flex-shrink: 0; }
+        :root.light-theme .llm-badge.byok { background: rgba(22,163,74,0.1); color: #16a34a; }
+        :root.light-theme .llm-badge.platform { background: rgba(100,116,139,0.1); color: #64748b; }
+
+        /* Empty state */
+        .ctx-empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 16px 0;
+            color: var(--color-text-tertiary);
+            font-size: 0.75rem;
+        }
+        .ctx-empty-state svg { opacity: 0.4; }
+
+        /* History items in context panel */
+        .ctx-history-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 8px 6px;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: background 0.15s;
+        }
+        .ctx-history-item:last-child { border-bottom: none; }
+        .ctx-history-item:hover { background: rgba(255,255,255,0.04); }
+        :root.light-theme .ctx-history-item { border-bottom-color: rgba(0,0,0,0.06); }
+        :root.light-theme .ctx-history-item:hover { background: rgba(0,0,0,0.03); }
+
+        .ctx-history-status {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+        .ctx-history-status.completed { background: #22c55e; }
+        .ctx-history-status.failed { background: #ef4444; }
+        .ctx-history-status.running { background: #3b82f6; animation: pulse 1.5s infinite; }
+        .ctx-history-status.pending { background: #9ca3af; }
+        .ctx-history-status.cancelled { background: #6b7280; }
+
+        .ctx-history-body {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .ctx-history-goal {
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.3;
+        }
+        .ctx-history-meta {
+            font-size: 0.65rem;
+            color: var(--color-text-tertiary);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* ================================================================
+           Notification toast
+           ================================================================ */
+        .agent-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            font-weight: 500;
+            z-index: 10000;
+            animation: slideUp 0.3s ease;
+            max-width: 400px;
+        }
+        .agent-notification.success { background: rgba(34,197,94,0.9); color: #fff; }
+        .agent-notification.error { background: rgba(239,68,68,0.9); color: #fff; }
+        .agent-notification.info { background: rgba(99,102,241,0.9); color: #fff; }
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* ================================================================
+           Light theme overrides
+           ================================================================ */
+        :root.light-theme .summary-card {
+            background: rgba(255,255,255,0.9);
+            border: 1px solid rgba(0,0,0,0.08);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        :root.light-theme .agent-chat-container {
+            background: rgba(255,255,255,0.95);
+            border-color: rgba(0,0,0,0.1);
+        }
+        :root.light-theme .chat-hint {
+            background: rgba(99,102,241,0.04);
+            border-color: rgba(99,102,241,0.12);
+        }
+        :root.light-theme .chat-hint:hover {
+            background: rgba(99,102,241,0.08);
+        }
+        :root.light-theme .chat-welcome-icon,
+        :root.light-theme .context-identity-avatar {
+            background: linear-gradient(135deg, #00d4aa, #0099ff);
+        }
+        :root.light-theme .chat-bubble.agent .chat-bubble-content {
+            background: rgba(255,255,255,0.9);
+            border-color: rgba(0,0,0,0.08);
+        }
+        :root.light-theme .agent-chat-textarea {
+            background: rgba(255,255,255,0.9);
+            border-color: rgba(0,0,0,0.12);
+        }
+        :root.light-theme .chat-trust-badge {
+            background: rgba(99,102,241,0.06);
+            color: #6366f1;
+            border-color: rgba(99,102,241,0.15);
+        }
+        :root.light-theme .chat-step { border-bottom-color: rgba(0,0,0,0.06); }
+        :root.light-theme .chat-step-num { color: #6366f1; }
+        :root.light-theme .chat-step-action-badge { color: #6366f1; background: rgba(99,102,241,0.06); border-color: rgba(99,102,241,0.15); }
+        :root.light-theme .chat-step-auth.allowed { color: #16a34a; }
+        :root.light-theme .chat-step-auth.denied { color: #dc2626; }
+        :root.light-theme .chat-answer { background: rgba(34,197,94,0.04); }
+        :root.light-theme .chat-error { background: rgba(239,68,68,0.04); }
+        :root.light-theme .context-section {
+            background: rgba(255,255,255,0.9);
+            border-color: rgba(0,0,0,0.08);
+        }
+        :root.light-theme .context-count {
+            background: rgba(99,102,241,0.08);
+            color: #6366f1;
+        }
+        :root.light-theme .bridge-activity-clear-btn,
+        :root.light-theme .bridge-url-cancel-btn { border-color: rgba(0,0,0,0.12); color: #64748b; }
+        :root.light-theme .bridge-activity-clear-btn:hover,
+        :root.light-theme .bridge-url-cancel-btn:hover { background: #f1f5f9; color: #334155; }
+        :root.light-theme .bridge-activity-url-btn { border-color: rgba(99,102,241,0.25); color: #4f46e5; }
+        :root.light-theme .bridge-activity-url-btn:hover { background: rgba(99,102,241,0.06); }
+        :root.light-theme .bridge-url-input { border-color: rgba(0,0,0,0.15); background: #fff; color: #1e293b; }
+        :root.light-theme .bridge-url-input:focus { border-color: #6366f1; }
+        :root.light-theme .bridge-entry-tool { background: rgba(99,102,241,0.1); color: #4f46e5; }
+        :root.light-theme .bridge-activity-entry { border-color: rgba(0,0,0,0.04); }
+
+        /* Step timeline for modal (kept for detail view) */
+        .step-timeline { position: relative; padding-left: 24px; }
+        .step-timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: rgba(99,102,241,0.2); }
+        .step-item { position: relative; margin-bottom: var(--space-lg); padding-bottom: var(--space-md); border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .step-item:last-child { border-bottom: none; margin-bottom: 0; }
+        .step-number { position: absolute; left: -24px; top: 0; width: 18px; height: 18px; border-radius: 50%; background: rgba(99,102,241,0.2); border: 2px solid #6366f1; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 700; color: #a5b4fc; z-index: 1; }
+        .step-item.step-complete .step-number { background: rgba(34,197,94,0.2); border-color: #22c55e; color: #4ade80; }
+        .step-section { margin-bottom: var(--space-sm); }
+        .step-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-tertiary); margin-bottom: 2px; }
+        .step-thought { font-size: 0.8125rem; color: var(--color-text-secondary); line-height: 1.5; background: rgba(255,255,255,0.03); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-md); border-left: 3px solid rgba(99,102,241,0.3); }
+        :root.light-theme .step-thought { background: rgba(0,0,0,0.03); }
+        .step-action { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-md); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 500; background: rgba(99,102,241,0.1); color: #818cf8; border: 1px solid rgba(99,102,241,0.25); }
+        .step-auth { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 500; margin-left: var(--space-sm); }
+        .step-auth.allowed { color: #4ade80; }
+        .step-auth.denied { color: #f87171; }
+        .step-observation { font-size: 0.8125rem; color: var(--color-text-secondary); line-height: 1.5; background: rgba(0,0,0,0.2); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-md); font-family: 'JetBrains Mono', monospace; max-height: 200px; overflow-y: auto; white-space: pre-wrap; word-break: break-word; }
+        :root.light-theme .step-observation { background: rgba(0,0,0,0.05); }
+        .step-answer { font-size: 0.875rem; color: var(--color-text); line-height: 1.5; background: rgba(34,197,94,0.08); padding: var(--space-md); border-radius: var(--radius-md); border-left: 3px solid #22c55e; }
+        .step-duration { font-size: 0.7rem; color: var(--color-text-tertiary); font-family: 'JetBrains Mono', monospace; margin-top: var(--space-xs); }
+        .task-result-section { margin-top: var(--space-lg); padding: var(--space-md); border-radius: var(--radius-md); }
+        .task-result-section.success { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.2); }
+        .task-result-section.error { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.2); }
+        .task-result-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-sm); }
+        .task-result-section.success .task-result-label { color: #4ade80; }
+        .task-result-section.error .task-result-label { color: #f87171; }
+        .task-result-content { font-size: 0.875rem; color: var(--color-text); line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+        .task-meta-row { display: flex; gap: var(--space-lg); flex-wrap: wrap; margin-bottom: var(--space-lg); padding-bottom: var(--space-md); border-bottom: 1px solid var(--color-border); }
+        .task-meta-item { display: flex; flex-direction: column; gap: 2px; }
+        .task-meta-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-tertiary); }
+        .task-meta-value { font-size: 0.8125rem; color: var(--color-text); font-weight: 500; }
+        .task-goal-text { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.5; margin-bottom: var(--space-md); }
+        .task-status { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+        .task-status-dot { width: 6px; height: 6px; border-radius: 50%; }
+        .task-status.pending { background: rgba(156,163,175,0.15); color: #9ca3af; }
+        .task-status.pending .task-status-dot { background: #9ca3af; }
+        .task-status.running { background: rgba(59,130,246,0.15); color: #60a5fa; }
+        .task-status.running .task-status-dot { background: #3b82f6; animation: pulse 1.5s infinite; }
+        .task-status.completed { background: rgba(34,197,94,0.15); color: #4ade80; }
+        .task-status.completed .task-status-dot { background: #22c55e; }
+        .task-status.failed { background: rgba(239,68,68,0.15); color: #f87171; }
+        .task-status.failed .task-status-dot { background: #ef4444; }
+        .task-status.cancelled { background: rgba(107,114,128,0.15); color: #6b7280; }
+        .task-status.cancelled .task-status-dot { background: #6b7280; }
+        :root.light-theme .task-status.pending { color: #6b7280; }
+        :root.light-theme .task-status.running { color: #2563eb; }
+        :root.light-theme .task-status.completed { color: #16a34a; }
+        :root.light-theme .task-status.failed { color: #dc2626; }
+        :root.light-theme .step-item { border-bottom-color: rgba(0,0,0,0.08); }
+        :root.light-theme .step-number { color: #6366f1; }
+        :root.light-theme .step-item.step-complete .step-number { color: #16a34a; }
+        :root.light-theme .step-auth.allowed { color: #16a34a; }
+        :root.light-theme .step-auth.denied { color: #dc2626; }
+        :root.light-theme .step-action { color: #6366f1; }
+        :root.light-theme .task-result-section.success .task-result-label { color: #16a34a; }
+        :root.light-theme .task-result-section.error .task-result-label { color: #dc2626; }
+
+        /* ================================================================
+           Approval Cards
+           ================================================================ */
+        .approval-card {
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid rgba(245,158,11,0.4);
+            background: rgba(245,158,11,0.08);
+            padding: 12px;
+            animation: fadeInUp 0.3s ease;
+        }
+        .approval-card.approved {
+            border-color: rgba(34,197,94,0.4);
+            background: rgba(34,197,94,0.08);
+        }
+        .approval-card.rejected {
+            border-color: rgba(239,68,68,0.4);
+            background: rgba(239,68,68,0.08);
+        }
+        .approval-card-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            color: #f59e0b;
+        }
+        .approval-card.approved .approval-card-header { color: #22c55e; }
+        .approval-card.rejected .approval-card-header { color: #ef4444; }
+        .approval-card-title {
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .approval-card-risk {
+            margin-left: auto;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        .approval-card-risk.low { background: rgba(34,197,94,0.15); color: #22c55e; }
+        .approval-card-risk.medium { background: rgba(245,158,11,0.15); color: #f59e0b; }
+        .approval-card-risk.high { background: rgba(239,68,68,0.15); color: #f87171; }
+        .approval-card-risk.critical { background: rgba(239,68,68,0.25); color: #ef4444; }
+        .approval-card-body {
+            font-size: 0.75rem;
+            color: var(--color-text-secondary, rgba(255,255,255,0.7));
+            margin-bottom: 10px;
+        }
+        .approval-card-tool {
+            margin-bottom: 4px;
+            color: var(--color-text, #fff);
+        }
+        .approval-card-reason {
+            margin-bottom: 6px;
+            font-style: italic;
+            opacity: 0.85;
+        }
+        .approval-card-args code {
+            display: block;
+            font-size: 0.65rem;
+            background: rgba(0,0,0,0.2);
+            padding: 6px 8px;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 80px;
+            overflow-y: auto;
+            color: var(--color-text-tertiary, rgba(255,255,255,0.5));
+        }
+        .approval-card-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .approval-btn {
+            flex: 1;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .approval-btn.approve {
+            background: rgba(34,197,94,0.2);
+            color: #22c55e;
+            border: 1px solid rgba(34,197,94,0.3);
+        }
+        .approval-btn.approve:hover:not(:disabled) {
+            background: rgba(34,197,94,0.35);
+        }
+        .approval-btn.reject {
+            background: rgba(239,68,68,0.2);
+            color: #f87171;
+            border: 1px solid rgba(239,68,68,0.3);
+        }
+        .approval-btn.reject:hover:not(:disabled) {
+            background: rgba(239,68,68,0.35);
+        }
+        .approval-btn:disabled {
+            cursor: not-allowed;
+        }
+        .approval-result {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+        .approval-result.approved {
+            color: #22c55e;
+            background: rgba(34,197,94,0.15);
+        }
+        .approval-result.rejected {
+            color: #f87171;
+            background: rgba(239,68,68,0.15);
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Light theme overrides for approval cards */
+        :root.light-theme .approval-card { border-color: rgba(217,119,6,0.3); background: rgba(245,158,11,0.06); }
+        :root.light-theme .approval-card.approved { border-color: rgba(22,163,74,0.3); background: rgba(34,197,94,0.06); }
+        :root.light-theme .approval-card.rejected { border-color: rgba(220,38,38,0.3); background: rgba(239,68,68,0.06); }
+        :root.light-theme .approval-card-header { color: #d97706; }
+        :root.light-theme .approval-card.approved .approval-card-header { color: #16a34a; }
+        :root.light-theme .approval-card.rejected .approval-card-header { color: #dc2626; }
+        :root.light-theme .approval-card-body { color: #4b5563; }
+        :root.light-theme .approval-card-tool { color: #111827; }
+        :root.light-theme .approval-card-args code { background: rgba(0,0,0,0.05); color: #6b7280; }
+        :root.light-theme .approval-btn.approve { background: rgba(22,163,74,0.1); color: #16a34a; border-color: rgba(22,163,74,0.2); }
+        :root.light-theme .approval-btn.approve:hover:not(:disabled) { background: rgba(22,163,74,0.2); }
+        :root.light-theme .approval-btn.reject { background: rgba(220,38,38,0.1); color: #dc2626; border-color: rgba(220,38,38,0.2); }
+        :root.light-theme .approval-btn.reject:hover:not(:disabled) { background: rgba(220,38,38,0.2); }
+
+        /* ================================================================
+           Responsive
+           ================================================================ */
+        @media (max-width: 1024px) {
+            .agent-split-layout { flex-direction: column; height: auto; }
+            .agent-context-panel { max-width: none; flex-direction: row; gap: var(--space-sm); }
+            .context-section { flex: 1; }
+            .agent-chat-panel { min-height: 500px; }
+        }
+        @media (max-width: 768px) {
+            .agent-summary { grid-template-columns: repeat(2, 1fr); }
+            .agent-context-panel { flex-direction: column; }
+        }
+        @media (max-width: 480px) {
+            .agent-summary { grid-template-columns: 1fr; }
+        }
+    </style>
+
+    <script src="../js/dashboard-modal.js?v=1"></script>
+    <script src="../js/dashboard-theme.js?v=1"></script>
+    <script src="../js/dashboard-sidebar.js?v=1"></script>
+    <script src="../js/dashboard-search.js?v=1"></script>
+    <script src="../js/dashboard-charts.js?v=4"></script>
+    <script src="../js/api.js?v=24"></script>
+    <script src="../js/dashboard.js?v=19"></script>
+    <script src="../js/session-timeout.js?v=2"></script>
+    <script src="../js/dashboard-agent.js?v=17"></script>
+</body>
+</html>

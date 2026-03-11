@@ -1,0 +1,112 @@
+// ============================================================================
+// DAT AutoTune Service — Prisma Schema
+// Experiment tracking, parameter snapshots, feature configuration
+// ============================================================================
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================================
+// Experiment — Core optimization run tracking
+// ============================================================================
+
+model Experiment {
+  id              String    @id @default(uuid())
+  featureId       String    @map("feature_id")
+  status          String    @default("pending")
+  description     String    @db.Text
+  orgDid          String?   @map("org_did")
+
+  baselineParams  Json      @map("baseline_params")
+  proposedParams  Json      @map("proposed_params")
+  appliedParams   Json?     @map("applied_params")
+
+  baselineMetrics Json?     @map("baseline_metrics")
+  candidateMetrics Json?    @map("candidate_metrics")
+  improvementPct  Decimal?  @map("improvement_pct") @db.Decimal(8, 4)
+
+  boundViolations Json?     @map("bound_violations")
+  rollbackReason  String?   @map("rollback_reason") @db.Text
+  approvedBy      String?   @map("approved_by")
+  approvedAt      DateTime? @map("approved_at")
+
+  startedAt       DateTime? @map("started_at")
+  evaluatedAt     DateTime? @map("evaluated_at")
+  completedAt     DateTime? @map("completed_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  steps           ExperimentStep[]
+
+  @@index([featureId, status])
+  @@index([orgDid, featureId])
+  @@map("experiments")
+}
+
+// ============================================================================
+// ExperimentStep — Individual parameter perturbation step
+// ============================================================================
+
+model ExperimentStep {
+  id              String    @id @default(uuid())
+  experimentId    String    @map("experiment_id")
+  stepNumber      Int       @map("step_number")
+  action          String
+  paramChanges    Json      @map("param_changes")
+  metricsBefore   Json?     @map("metrics_before")
+  metricsAfter    Json?     @map("metrics_after")
+  accepted        Boolean?
+  reason          String?   @db.Text
+  durationMs      Int?      @map("duration_ms")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  experiment      Experiment @relation(fields: [experimentId], references: [id])
+
+  @@index([experimentId, stepNumber])
+  @@map("experiment_steps")
+}
+
+// ============================================================================
+// ParameterSnapshot — Point-in-time parameter capture
+// ============================================================================
+
+model ParameterSnapshot {
+  id              String    @id @default(uuid())
+  featureId       String    @map("feature_id")
+  orgDid          String?   @map("org_did")
+  parameters      Json
+  metrics         Json?
+  source          String    @default("manual")
+  experimentId    String?   @map("experiment_id")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  @@index([featureId, orgDid, createdAt])
+  @@map("parameter_snapshots")
+}
+
+// ============================================================================
+// FeatureConfig — Per-feature toggle and scheduling
+// ============================================================================
+
+model FeatureConfig {
+  id                   String    @id @default(uuid())
+  featureId            String    @unique @map("feature_id")
+  enabled              Boolean   @default(false)
+  autoApprove          Boolean   @default(false) @map("auto_approve")
+  autoApproveThreshold Decimal   @default(0.02) @map("auto_approve_threshold") @db.Decimal(5, 4)
+  maxStepsPerCycle     Int       @default(10) @map("max_steps_per_cycle")
+  interval             Int       @default(3600)
+  lastRunAt            DateTime? @map("last_run_at")
+  lastRunStatus        String?   @map("last_run_status")
+  metadata             Json      @default("{}")
+  createdAt            DateTime  @default(now()) @map("created_at")
+  updatedAt            DateTime  @updatedAt @map("updated_at")
+
+  @@map("feature_configs")
+}

@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>ERC-8004 Bridge - DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <script src="../js/auth-guard.js?v=4"></script>
+    <link rel="stylesheet" href="../css/style.css?v=2">
+    <link rel="stylesheet" href="../css/dashboard.css?v=21">
+    <link rel="stylesheet" href="../css/dashboard-components.css?v=9">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <a href="/" class="logo">
+                    <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield"><span class="logo-text">DAT Framework</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Overview
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        Dashboard
+                    </a>
+                    <a href="dashboard-analytics" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                        Analytics
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Agents
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-agents" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        My Agents
+                        <span class="nav-badge" id="agents-badge">0</span>
+                    </a>
+                    <a href="dashboard-register" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="16"/>
+                            <line x1="8" y1="12" x2="16" y2="12"/>
+                        </svg>
+                        Register Agent
+                    </a>
+                    <a href="dashboard-investigations" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        Investigations
+                    </a>
+                    <a href="dashboard-approvals" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                        </svg>
+                        Approvals
+                    </a>
+                    <a href="dashboard-agent" class="nav-item" data-platform-admin>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="4" y="4" width="16" height="16" rx="2"/>
+                            <path d="M9 9h6v6H9z"/>
+                            <line x1="9" y1="1" x2="9" y2="4"/>
+                            <line x1="15" y1="1" x2="15" y2="4"/>
+                            <line x1="9" y1="20" x2="9" y2="23"/>
+                            <line x1="15" y1="20" x2="15" y2="23"/>
+                            <line x1="20" y1="9" x2="23" y2="9"/>
+                            <line x1="20" y1="15" x2="23" y2="15"/>
+                            <line x1="1" y1="9" x2="4" y2="9"/>
+                            <line x1="1" y1="15" x2="4" y2="15"/>
+                        </svg>
+                        Agent Framework
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Developer
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-keys" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                        </svg>
+                        API Keys
+                    </a>
+                    <a href="dashboard-webhooks" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/>
+                        </svg>
+                        Webhooks
+                    </a>
+                    <a href="dashboard-audit" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <path d="M14 2v6h6"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <line x1="10" y1="9" x2="8" y2="9"/>
+                        </svg>
+                        Audit Logs
+                    </a>
+                    <a href="dashboard-compliance" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                            <rect x="9" y="3" width="6" height="4" rx="1"/>
+                            <path d="M9 14l2 2 4-4"/>
+                        </svg>
+                        Compliance
+                    </a>
+                    <a href="dashboard-security" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        Security Events
+                    </a>
+                    <a href="dashboard-bridge" class="nav-item active">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 4h12M6 4v16M18 4v16M6 12h12"/>
+                        </svg>
+                        ERC-8004 Bridge
+                    </a>
+                    <a href="dashboard-ml-pipeline" class="nav-item" data-platform-admin>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 20h.01"/>
+                            <path d="M7 20v-4"/>
+                            <path d="M12 20v-8"/>
+                            <path d="M17 20V8"/>
+                            <path d="M22 4v16"/>
+                        </svg>
+                        ML Pipeline
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Settings
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-team" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        Team
+                    </a>
+                    <a href="dashboard-roles" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                        Roles &amp; Permissions
+                    </a>
+                    <a href="dashboard-settings" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+                        </svg>
+                        Settings
+                    </a>
+                    <a href="dashboard-settings#integrations" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                            <line x1="6" y1="6" x2="6.01" y2="6"/>
+                            <line x1="6" y1="18" x2="6.01" y2="18"/>
+                        </svg>
+                        Integrations
+                    </a>
+                    <a href="dashboard-settings#governance" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        Governance
+                    </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-menu">
+                    <div class="user-avatar" id="userAvatar">--</div>
+                    <div class="user-info">
+                        <span class="user-name" id="userName">Loading...</span>
+                        <span class="user-org" id="userOrg">Loading...</span>
+                    </div>
+                    <button class="user-menu-btn" id="userMenuBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Top Bar -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                    <h1>ERC-8004 Bridge</h1>
+                </div>
+                <div class="header-right">
+                    <div class="network-badge">
+                        <span class="network-dot"></span>
+                        Testnet
+                    </div>
+                    <div class="global-search">
+                        <svg class="global-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text" class="global-search-input" id="globalSearchInput" placeholder="Search..." autocomplete="off" />
+                        <span class="global-search-shortcut" id="searchShortcutHint"></span>
+                        <div class="global-search-results" id="globalSearchResults"></div>
+                    </div>
+                    <button class="header-btn" id="themeToggleBtn" title="Toggle theme">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <!-- Page Header (matches Agents page pattern) -->
+                <div class="page-header">
+                    <nav class="breadcrumb">
+                        <a href="/pages/dashboard" class="breadcrumb-link">Dashboard</a>
+                        <span class="breadcrumb-sep">&rsaquo;</span>
+                        <span class="breadcrumb-current">ERC-8004 Bridge</span>
+                    </nav>
+                    <div>
+                        <h1>On-Chain Bridge</h1>
+                        <p>Bridge DAT trust scores to Ethereum ERC-8004 reputation registry</p>
+                    </div>
+                    <div class="bridge-header-actions">
+                        <button class="btn btn-outline" id="refreshBtn" onclick="loadBridgeData(true)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;">
+                                <polyline points="23 4 23 10 17 10"/>
+                                <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/>
+                            </svg>
+                            Refresh
+                        </button>
+                        <button class="btn btn-primary" id="batchSyncBtn" onclick="triggerBatchSync()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;">
+                                <path d="M21 2v6h-6"/>
+                                <path d="M3 12a9 9 0 0115-6.7L21 8"/>
+                                <path d="M3 22v-6h6"/>
+                                <path d="M21 12a9 9 0 01-15 6.7L3 16"/>
+                            </svg>
+                            Batch Sync
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Stat Bars -->
+                <div class="bridge-stat-bars">
+                  <div class="stat-bar">
+                    <div class="stat-bar-item green">
+                      <div class="stat-bar-dot"></div>
+                      <div class="stat-bar-content">
+                        <span class="stat-value" id="ethStatus">--</span>
+                        <span class="stat-label">Ethereum</span>
+                        <span class="stat-bar-meta" id="ethNetwork"></span>
+                      </div>
+                    </div>
+                    <div class="stat-bar-item blue">
+                      <div class="stat-bar-dot"></div>
+                      <div class="stat-bar-content">
+                        <span class="stat-value" id="totalMappings">--</span>
+                        <span class="stat-label">Total Mappings</span>
+                        <span class="stat-bar-meta" id="mappingsMeta"></span>
+                      </div>
+                    </div>
+                    <div class="stat-bar-item purple">
+                      <div class="stat-bar-dot"></div>
+                      <div class="stat-bar-content">
+                        <span class="stat-value" id="syncedCount">--</span>
+                        <span class="stat-label">Synced</span>
+                      </div>
+                    </div>
+                    <div class="stat-bar-item orange">
+                      <div class="stat-bar-dot"></div>
+                      <div class="stat-bar-content">
+                        <span class="stat-value" id="gasPrice">--</span>
+                        <span class="stat-label">Gas (Gwei)</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="stat-bar">
+                    <div class="stat-bar-item blue">
+                      <div class="stat-bar-dot"></div>
+                      <div class="stat-bar-content">
+                        <span class="stat-value stat-value-mono" id="gasRegister">--</span>
+                        <span class="stat-label">Register Agent</span>
+                      </div>
+                    </div>
+                    <div class="stat-bar-item blue">
+                      <div class="stat-bar-dot"></div>
+                      <div class="stat-bar-content">
+                        <span class="stat-value stat-value-mono" id="gasUpdate">--</span>
+                        <span class="stat-label">Update Score</span>
+                      </div>
+                    </div>
+                    <div class="stat-bar-item blue">
+                      <div class="stat-bar-dot"></div>
+                      <div class="stat-bar-content">
+                        <span class="stat-value stat-value-mono" id="gasBatch10">--</span>
+                        <span class="stat-label">Batch (10)</span>
+                      </div>
+                    </div>
+                    <div class="stat-bar-item green">
+                      <div class="stat-bar-dot"></div>
+                      <div class="stat-bar-content">
+                        <span class="stat-value stat-value-mono" id="gasWallet">--</span>
+                        <span class="stat-label">Wallet Balance</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tabbed data panels (matches Investigations page pattern) -->
+                <div class="bridge-tabs-layout">
+                    <div class="bridge-tabs">
+                        <button class="bridge-tab active" data-tab="mappings">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+                            Mappings
+                            <span class="bridge-tab-count" id="mappingsTabCount"></span>
+                        </button>
+                        <button class="bridge-tab" data-tab="transactions">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+                            Transactions
+                            <span class="bridge-tab-count" id="txTabCount"></span>
+                        </button>
+                    </div>
+
+                    <div class="bridge-tabs-content">
+                        <!-- Tab: Mappings -->
+                        <div class="bridge-tab-panel active" id="tab-mappings">
+                            <div class="bridge-table-filters">
+                                <div class="filter-group">
+                                    <label>Sync Status</label>
+                                    <select id="mappingStatusFilter" onchange="loadMappings()">
+                                        <option value="">All Statuses</option>
+                                        <option value="pending">Pending</option>
+                                        <option value="synced">Synced</option>
+                                        <option value="failed">Failed</option>
+                                        <option value="paused">Paused</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="audit-table-container">
+                                <table class="audit-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Agent DID</th>
+                                            <th>NFT Token ID</th>
+                                            <th>Sync Status</th>
+                                            <th>Last Score</th>
+                                            <th>Last Synced</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="mappingsTableBody">
+                                        <tr class="skeleton-row"><td><div class="skeleton skeleton-cell w-3-4"></div></td><td><div class="skeleton skeleton-cell w-half"></div></td><td><div class="skeleton skeleton-cell w-1-3"></div></td><td><div class="skeleton skeleton-cell w-1-4"></div></td><td><div class="skeleton skeleton-cell w-half"></div></td><td><div class="skeleton skeleton-cell w-1-4"></div></td></tr>
+                                        <tr class="skeleton-row"><td><div class="skeleton skeleton-cell w-3-4"></div></td><td><div class="skeleton skeleton-cell w-half"></div></td><td><div class="skeleton skeleton-cell w-1-3"></div></td><td><div class="skeleton skeleton-cell w-1-4"></div></td><td><div class="skeleton skeleton-cell w-half"></div></td><td><div class="skeleton skeleton-cell w-1-4"></div></td></tr>
+                                        <tr class="skeleton-row"><td><div class="skeleton skeleton-cell w-3-4"></div></td><td><div class="skeleton skeleton-cell w-half"></div></td><td><div class="skeleton skeleton-cell w-1-3"></div></td><td><div class="skeleton skeleton-cell w-1-4"></div></td><td><div class="skeleton skeleton-cell w-half"></div></td><td><div class="skeleton skeleton-cell w-1-4"></div></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="audit-pagination">
+                                <span class="pagination-info" id="mappingsInfo">Loading mappings...</span>
+                                <div class="pagination-controls" id="mappingsPagination"></div>
+                            </div>
+                        </div>
+
+                        <!-- Tab: Transactions -->
+                        <div class="bridge-tab-panel" id="tab-transactions">
+                            <div class="audit-table-container">
+                                <table class="audit-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Tx Hash</th>
+                                            <th>Type</th>
+                                            <th>Status</th>
+                                            <th>Trust Score</th>
+                                            <th>Gas Used</th>
+                                            <th>Created</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="txTableBody">
+                                        <tr class="skeleton-row"><td><div class="skeleton skeleton-cell w-3-4"></div></td><td><div class="skeleton skeleton-cell w-half"></div></td><td><div class="skeleton skeleton-cell w-1-3"></div></td><td><div class="skeleton skeleton-cell w-1-4"></div></td><td><div class="skeleton skeleton-cell w-1-4"></div></td><td><div class="skeleton skeleton-cell w-half"></div></td></tr>
+                                        <tr class="skeleton-row"><td><div class="skeleton skeleton-cell w-3-4"></div></td><td><div class="skeleton skeleton-cell w-half"></div></td><td><div class="skeleton skeleton-cell w-1-3"></div></td><td><div class="skeleton skeleton-cell w-1-4"></div></td><td><div class="skeleton skeleton-cell w-1-4"></div></td><td><div class="skeleton skeleton-cell w-half"></div></td></tr>
+                                        <tr class="skeleton-row"><td><div class="skeleton skeleton-cell w-3-4"></div></td><td><div class="skeleton skeleton-cell w-half"></div></td><td><div class="skeleton skeleton-cell w-1-3"></div></td><td><div class="skeleton skeleton-cell w-1-4"></div></td><td><div class="skeleton skeleton-cell w-1-4"></div></td><td><div class="skeleton skeleton-cell w-half"></div></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="audit-pagination">
+                                <span class="pagination-info" id="txInfo">Loading transactions...</span>
+                                <div class="pagination-controls" id="txPagination"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /.dashboard-content -->
+        </main>
+    </div>
+
+    <style>
+        /* Bridge-specific styles — shared styles come from dashboard.css + dashboard-components.css */
+
+        /* -- Page header actions -- */
+        .bridge-header-actions {
+            display: flex;
+            gap: var(--space-sm);
+            align-items: center;
+        }
+
+        /* -- Inline filter bar inside card -- */
+        .bridge-table-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            padding: var(--space-md) var(--space-lg);
+            border-bottom: 1px solid var(--color-border);
+            align-items: flex-end;
+        }
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+        .filter-group label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--color-text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .filter-group select {
+            padding: var(--space-sm) var(--space-md);
+            background: var(--color-bg-tertiary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            color: var(--color-text);
+            font-size: 0.875rem;
+            min-width: 160px;
+            cursor: pointer;
+        }
+        .filter-group select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        /* -- Card + Table (copied from audit/security — not in shared CSS) -- */
+        .audit-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+        }
+        .audit-table-container { overflow-x: auto; }
+        .audit-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .audit-table th,
+        .audit-table td {
+            padding: var(--space-md) var(--space-lg);
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .audit-table th {
+            background: var(--color-bg-tertiary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-tertiary);
+        }
+        .audit-table td { font-size: 0.875rem; }
+        .audit-table tbody tr:hover { background: var(--color-bg-tertiary); }
+
+        /* Stat bars use shared styles from dashboard.css (.stat-bar, .stat-bar-item, etc.) */
+        .bridge-stat-bars { display: flex; flex-direction: column; gap: var(--space-md); margin-bottom: var(--space-lg); }
+        .bridge-stat-bars .stat-bar-meta { font-size: 0.6875rem; color: var(--color-text-tertiary); margin-top: 2px; }
+        .bridge-stat-bars .stat-bar-meta a { color: rgba(139,92,246,0.8); text-decoration: none; }
+        .bridge-stat-bars .stat-bar-meta a:hover { text-decoration: underline; }
+        .bridge-stat-bars .stat-value-mono { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; }
+
+        /* -- Ethereum status -- */
+        .eth-configured { color: #22c55e; }
+        .eth-not-configured { color: #facc15; }
+
+        /* -- Tx hash monospace links -- */
+        .tx-hash {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: #818cf8;
+        }
+        .tx-hash a { color: inherit; text-decoration: none; }
+        .tx-hash a:hover { text-decoration: underline; }
+        :root.light-theme .tx-hash, :root.light-theme .tx-hash a { color: #6366f1; }
+
+        /* (gas-grid removed — gas estimates are now inline summary cards) */
+
+        /* -- Sync button (per-row) -- */
+        .bridge-sync-btn {
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border-radius: var(--radius-md, 6px);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            background: rgba(99, 102, 241, 0.08);
+            color: #818cf8;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .bridge-sync-btn:hover {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+        :root.light-theme .bridge-sync-btn {
+            border-color: rgba(99, 102, 241, 0.25);
+            background: rgba(99, 102, 241, 0.05);
+            color: #6366f1;
+        }
+        :root.light-theme .bridge-sync-btn:hover {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        /* -- Pagination -- */
+        .audit-pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md) var(--space-lg);
+            border-top: 1px solid var(--color-border);
+        }
+        .pagination-info {
+            font-size: 0.8125rem;
+            color: var(--color-text-tertiary);
+        }
+        .pagination-controls {
+            display: flex;
+            gap: var(--space-sm);
+        }
+        .pagination-controls .btn.active {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: rgba(99, 102, 241, 0.4);
+            color: #818cf8;
+        }
+
+        /* -- Tabs (matches Investigations page pattern) -- */
+        .bridge-tabs-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .bridge-tabs {
+            display: flex;
+            gap: 4px;
+            padding: 6px 6px 0 6px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            border: 1px solid var(--color-border);
+            border-bottom: none;
+        }
+        .bridge-tabs-content {
+            border: 1px solid var(--color-border);
+            border-top: none;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            background: var(--glass-bg);
+            overflow: hidden;
+        }
+        .bridge-tab {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+            color: var(--color-text-tertiary);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+            position: relative;
+            top: 1px;
+        }
+        .bridge-tab:hover {
+            color: var(--color-text-secondary);
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        .bridge-tab.active {
+            background: linear-gradient(180deg, rgba(99, 102, 241, 0.15) 0%, var(--glass-bg) 100%);
+            color: #a5b4fc;
+            border-color: rgba(99, 102, 241, 0.4);
+            border-top: 2px solid #6366f1;
+            font-weight: 600;
+            z-index: 1;
+            box-shadow: 0 -2px 8px rgba(99, 102, 241, 0.15);
+        }
+        .bridge-tab svg { flex-shrink: 0; }
+        .bridge-tab-count {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 20px; height: 18px; padding: 0 6px;
+            font-size: 0.65rem; font-weight: 700; line-height: 1;
+            border-radius: 9px;
+            background: rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+        .bridge-tab-count:empty { display: none; }
+        .bridge-tab-panel { display: none; }
+        .bridge-tab-panel.active { display: block; }
+
+        :root.light-theme .bridge-tabs { background: rgba(0, 0, 0, 0.06); }
+        :root.light-theme .bridge-tab { background: rgba(0, 0, 0, 0.02); border-color: rgba(0, 0, 0, 0.06); }
+        :root.light-theme .bridge-tab:hover { background: rgba(0, 0, 0, 0.05); border-color: rgba(0, 0, 0, 0.1); }
+        :root.light-theme .bridge-tab.active { background: var(--glass-bg); border-color: var(--color-border); }
+        :root.light-theme .bridge-tab-count { background: rgba(99, 102, 241, 0.1); color: #6366f1; border-color: rgba(99, 102, 241, 0.2); }
+
+        /* -- Refresh spinner -- */
+        #refreshBtn.refreshing svg {
+            animation: spin 0.8s linear infinite;
+        }
+
+        @media (max-width: 768px) {
+            .bridge-header-actions { flex-wrap: wrap; }
+        }
+    </style>
+
+    <script src="../js/dashboard-modal.js?v=1"></script>
+    <script src="../js/dashboard-theme.js?v=1"></script>
+    <script src="../js/dashboard-sidebar.js?v=1"></script>
+    <script src="../js/dashboard-search.js?v=1"></script>
+    <script src="../js/dashboard-charts.js?v=4"></script>
+    <script src="../js/api.js?v=21"></script>
+    <script src="../js/dashboard.js?v=19"></script>
+    <script src="../js/session-timeout.js?v=2"></script>
+    <script src="../js/dashboard-bridge.js?v=11"></script>
+</body>
+</html>

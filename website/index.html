@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DAT Framework by DatOps — the enterprise security perimeter for autonomous AI agents. Egress DLP, LLM cost budgets, trust-gated sandboxing, and omnichannel HITL approvals across Teams, Slack, and Telegram.">
+    <meta name="keywords" content="DAT Framework, DAT Agent, DatOps, AI agents, enterprise security, trust, DLP, LLM cost management, HITL approvals, agent governance, MCP, autonomous agents">
+    <meta property="og:title" content="DAT Framework — Enterprise Security for Autonomous AI Agents | DatOps">
+    <meta property="og:description" content="The enterprise security perimeter for autonomous AI agents. Egress DLP, LLM cost budgets, and omnichannel HITL approvals.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.datops.ai/">
+    <meta property="og:image" content="https://www.datops.ai/images/og-card.png?v=2">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DAT Framework — Enterprise Security for Autonomous AI Agents | DatOps">
+    <meta name="twitter:description" content="The enterprise security perimeter for autonomous AI agents. Egress DLP, LLM cost budgets, and omnichannel HITL approvals.">
+    <meta name="twitter:image" content="https://www.datops.ai/images/og-card.png?v=2">
+    <link rel="canonical" href="https://www.datops.ai/">
+    <title>DAT Framework — Enterprise Security for Autonomous AI Agents | DatOps</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <link rel="stylesheet" href="css/style.css?v=25">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header: Two-layer Okta-style -->
+    <header class="site-header">
+        <!-- Layer 1: Utility Bar -->
+        <div class="utility-bar">
+            <div class="container">
+                <div class="utility-left">
+                    <span class="utility-announcement">
+                        DAT Agent is live — multi-agent fleet across Teams, Slack & Telegram.
+                        <a href="#dat-agent">Learn more &rarr;</a>
+                    </span>
+                </div>
+                <div class="utility-right">
+                    <a href="pages/docs" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Docs
+                    </a>
+                    <a href="/pages/login" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Layer 2: Floating Pill Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-pill">
+                    <a href="/" class="logo">
+                        <img src="images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <ul class="nav-links">
+                        <li class="has-dropdown">
+                            <a href="/#features">Platform</a>
+                            <div class="mega-dropdown cols-3">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Trust &amp; Identity</h4>
+                                        <a href="/pages/features/trust-scoring">Trust Score System</a>
+                                        <a href="/pages/features/decentralized-identity">Decentralized Identity (DID)</a>
+                                        <a href="/pages/features/zk-identity">ZK-Identity Proofs <span class="badge">New</span></a>
+                                        <a href="/pages/features/scoped-authorization">Scoped Authorization</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Security &amp; Compliance</h4>
+                                        <a href="/pages/features/egress-dlp">Egress DLP</a>
+                                        <a href="/pages/features/anomaly-detection">ML Anomaly Detection</a>
+                                        <a href="/pages/features/audit-trail">Audit Trail</a>
+                                        <a href="/pages/features/cognitive-security">Cognitive Security <span class="badge">New</span></a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Agent Runtime</h4>
+                                        <a href="/pages/features/dynamic-scoping">Dynamic Scoping</a>
+                                        <a href="/pages/features/multi-agent-delegation">Multi-Agent Delegation <span class="badge">New</span></a>
+                                        <a href="/pages/features/proactive-monitoring">Proactive Monitoring <span class="badge">New</span></a>
+                                        <a href="/pages/features/skill-builder">Custom Skill Builder <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/#use-cases">Solutions</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Use Cases</h4>
+                                        <a href="/pages/features/personal-ai">Personal AI Assistant</a>
+                                        <a href="/pages/features/financial-agents">Financial Agents</a>
+                                        <a href="/pages/features/healthcare-ai">Healthcare AI</a>
+                                        <a href="/pages/features/enterprise-automation">Enterprise Automation</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Integrations</h4>
+                                        <a href="/pages/features/okta-integration">Okta Integration</a>
+                                        <a href="/pages/features/erc8004-bridge">ERC-8004 Bridge <span class="badge">New</span></a>
+                                        <a href="/pages/features/x402-payments">x402 Payments <span class="badge">New</span></a>
+                                        <a href="/pages/features/mcp-tool-servers">MCP Tool Servers <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/pages/docs">Developers</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Resources</h4>
+                                        <a href="/pages/docs">Documentation</a>
+                                        <a href="/pages/features/taas-api">API Reference (TaaS)</a>
+                                        <a href="/#demos">Live Demos</a>
+                                        <a href="/pages/features/sdk">SDK (JS / Python)</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Open Source</h4>
+                                        <a href="https://github.com/your-org/dat-platform" target="_blank" rel="noopener">GitHub</a>
+                                        <a href="/pages/compare">Compare Platforms</a>
+                                        <a href="/#architecture">Architecture</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="/pages/registry">Trust Registry</a></li>
+                        <li><a href="/pages/enterprise">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="nav-actions">
+                    <a href="/pages/signup" class="btn btn-primary nav-cta">Get Started Free</a>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="grid-pattern"></div>
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>The Enterprise Security Perimeter for <span class="gradient-text">Autonomous AI Agents</span></h1>
+                <p class="hero-subtitle">
+                    Agents are becoming the primary users of software — and they need identities, budgets, and governance.
+                    DAT is the trust infrastructure that makes autonomous AI safe for production.
+                </p>
+                <div class="hero-actions">
+                    <a href="/pages/signup" class="btn btn-primary btn-lg">Get Started Free</a>
+                    <a href="pages/enterprise" class="btn btn-outline btn-lg">Request a Demo</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="video-card">
+                    <div class="video-card-inner">
+                        <div class="video-placeholder">
+                            <button class="video-play-btn" aria-label="Play video">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="video-card-caption">See how DAT intercepts sensitive actions in real time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof / Metrics + Logos -->
+    <section class="social-proof">
+        <div class="container">
+            <div class="social-proof-metrics">
+                <div class="proof-metric">
+                    <span class="proof-metric-value">100%</span>
+                    <span class="proof-metric-label">PII Redacted Before LLM</span>
+                </div>
+                <div class="proof-metric">
+                    <span class="proof-metric-value">$0</span>
+                    <span class="proof-metric-label">LLM Budget Overruns</span>
+                </div>
+                <div class="proof-metric">
+                    <span class="proof-metric-value">&lt;200ms</span>
+                    <span class="proof-metric-label">Trust Gate Latency</span>
+                </div>
+                <div class="proof-metric">
+                    <span class="proof-metric-value">4</span>
+                    <span class="proof-metric-label">Enterprise Channels</span>
+                </div>
+            </div>
+            <div class="integration-orbit">
+                <!-- Central DAT logo -->
+                <div class="orbit-center">
+                    <img src="images/dat-logo-white.svg" alt="DAT Framework" class="orbit-center-logo">
+                </div>
+
+                <!-- Messaging channels (larger icons) -->
+                <div class="orbit-icon orbit-icon--telegram">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+                    <span class="orbit-icon-label">Telegram</span>
+                </div>
+                <div class="orbit-icon orbit-icon--slack">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.528 2.528 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>
+                    <span class="orbit-icon-label">Slack</span>
+                </div>
+                <div class="orbit-icon orbit-icon--teams">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.4 24H0V12.6h11.4V24zM24 24H12.6V12.6H24V24zM11.4 11.4H0V0h11.4v11.4zM24 11.4H12.6V0H24v11.4z"/></svg>
+                    <span class="orbit-icon-label">Teams</span>
+                </div>
+                <div class="orbit-icon orbit-icon--whatsapp">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    <span class="orbit-icon-label">WhatsApp</span>
+                </div>
+
+                <!-- Protocol / enterprise icons (smaller) -->
+                <div class="orbit-icon orbit-icon--w3c">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18L20 9v6l-8 4-8-4V9l8-4.82z"/></svg>
+                    <span class="orbit-icon-label">W3C DID</span>
+                </div>
+                <div class="orbit-icon orbit-icon--erc8004">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><circle cx="6" cy="6" r="1" fill="currentColor"/><circle cx="6" cy="18" r="1" fill="currentColor"/></svg>
+                    <span class="orbit-icon-label">ERC-8004</span>
+                </div>
+                <div class="orbit-icon orbit-icon--ethereum">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 17.97L4.58 13.62 11.943 24l7.37-10.38-7.372 4.35h.003zM12.056 0L4.69 12.223l7.365 4.354 7.365-4.35L12.056 0z"/></svg>
+                    <span class="orbit-icon-label">Ethereum</span>
+                </div>
+                <div class="orbit-icon orbit-icon--okta">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                    <span class="orbit-icon-label">Okta</span>
+                </div>
+                <div class="orbit-icon orbit-icon--claude">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.827 3.52h3.603L24 20.48h-3.603l-6.57-16.96zm-7.257 0h3.603L16.743 20.48h-3.603L6.57 3.52zM0 20.48h3.603l3.57-9.2L5.42 7.14 0 20.48z"/></svg>
+                    <span class="orbit-icon-label">Claude</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enterprise Pillars -->
+    <section class="enterprise-pillars" id="pillars">
+        <div class="container">
+            <div class="section-header">
+                <h2>Enterprise-Grade Agent Governance</h2>
+                <p>Four pillars that make agentic AI production-ready</p>
+            </div>
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <div class="pillar-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                    </div>
+                    <h3>Egress DLP</h3>
+                    <p>7-category PII scanner with Luhn checksum validation. Redact or block sensitive data before it reaches the LLM or leaves through tool outputs.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20"/><path d="M6 16h4"/><path d="M14 16h4"/></svg>
+                    </div>
+                    <h3>LLM Cost Budgets</h3>
+                    <p>Per-org and per-agent daily/monthly spend limits with hard enforcement. Multi-channel alerts via Teams, Slack, and Telegram when thresholds are hit.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+                    </div>
+                    <h3>Trust-Gated Sandbox</h3>
+                    <p>Three-tier sandbox that expands agent capabilities as trust is earned. New agents start restricted; proven agents unlock network access and approvals.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </div>
+                    <h3>Omnichannel HITL</h3>
+                    <p>Multi-signature human approvals with role-based policies. Approve or deny sensitive actions directly from Teams, Slack, or Telegram with one tap.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">The Challenge</span>
+                <h2>Autonomous Agents Need Guardrails</h2>
+                <p>Agents are sending emails, browsing the web, spending money, and hiring other agents. The agentic economy needs infrastructure — not just guardrails.</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <h3>Unchecked Autonomy</h3>
+                    <p>Agents act on your behalf without earning trust first. No behavioral track record, no accountability.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3>Blind Delegation</h3>
+                    <p>You hand tasks to agents with no reputation history. Reliable or malicious? No way to tell.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0110 0v4"/>
+                        </svg>
+                    </div>
+                    <h3>All-or-Nothing Access</h3>
+                    <p>Traditional security kills agents at the first sign of risk. No graduated response, no safe fallback.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="8" cy="8" r="4"/>
+                            <circle cx="16" cy="16" r="4"/>
+                            <path d="M11.5 11.5l1 1"/>
+                        </svg>
+                    </div>
+                    <h3>No Agent Economy Infrastructure</h3>
+                    <p>Agents can't discover, negotiate with, or pay each other. No marketplace, no reputation system, no micropayments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry Momentum Section -->
+    <section class="industry-momentum-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Industry Momentum</span>
+                <h2>The Industry Is Catching Up to What We've Built</h2>
+                <p>The biggest names in enterprise software agree: scaling agents in the enterprise requires massive new infrastructure — identity, governance, economics, and API-first design. DAT shipped it.</p>
+            </div>
+            <div class="momentum-grid">
+                <div class="momentum-card">
+                    <div class="momentum-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                    </div>
+                    <h3>Agent Identity</h3>
+                    <p class="momentum-industry">The industry says agents need unique identities to operate as first-class software actors.</p>
+                    <div class="momentum-dat">
+                        <span class="momentum-badge">DAT: Shipped</span>
+                        <p>W3C DID identities, Ed25519 cryptographic signatures, SIWA wallet binding, and a public Trust Registry with verified agents.</p>
+                    </div>
+                </div>
+                <div class="momentum-card">
+                    <div class="momentum-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20"/><path d="M6 16h4"/><path d="M14 16h4"/></svg>
+                    </div>
+                    <h3>Governance & Budgets</h3>
+                    <p class="momentum-industry">The industry says agents need spending limits, compliance controls, and human oversight before going autonomous.</p>
+                    <div class="momentum-dat">
+                        <span class="momentum-badge">DAT: Shipped</span>
+                        <p>Per-agent LLM cost budgets, egress DLP, multi-sig HITL approvals, compliance reports (SOC2, GDPR, EU AI Act), and SIEM export.</p>
+                    </div>
+                </div>
+                <div class="momentum-card">
+                    <div class="momentum-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
+                    </div>
+                    <h3>Agent-to-Agent Economy</h3>
+                    <p class="momentum-industry">The industry says agents will need to discover, negotiate with, and pay each other — creating a machine-to-machine economy.</p>
+                    <div class="momentum-dat">
+                        <span class="momentum-badge">DAT: Shipped</span>
+                        <p>Agent marketplace with service listings, automated negotiation protocol, trust-gated delegation, x402 micropayments, and Ethereum bridge.</p>
+                    </div>
+                </div>
+                <div class="momentum-card">
+                    <div class="momentum-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    </div>
+                    <h3>API-First Infrastructure</h3>
+                    <p class="momentum-industry">The industry says all software must become API-first as agents become the primary consumers — requiring entirely new infrastructure at scale.</p>
+                    <div class="momentum-dat">
+                        <span class="momentum-badge">DAT: Shipped</span>
+                        <p>TaaS trust query API, SDK for JavaScript &amp; Python, public Trust Registry, self-service key onboarding, and OpenAPI-compatible endpoints across 19 services.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet the DAT Agent Section -->
+    <section id="dat-agent" class="dat-agent-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Living Proof</span>
+                <h2>Meet the <span class="gradient-text">DAT Agent</span></h2>
+                <p>An autonomous personal assistant that earns trust through behavior, not promises. Every action flows through the DAT Framework's trust kernel.</p>
+            </div>
+            <div class="agent-capabilities-grid">
+                <div class="agent-capability-card">
+                    <div class="agent-capability-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </div>
+                    <h3>Email &amp; Calendar</h3>
+                    <p>Read, search, and send emails via Microsoft or Gmail. Create calendar events. All through MCP tools, all trust-gated.</p>
+                </div>
+                <div class="agent-capability-card">
+                    <div class="agent-capability-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+                        </svg>
+                    </div>
+                    <h3>Web &amp; Browser</h3>
+                    <p>Search the web, scrape pages, fill forms, take screenshots. Headless Chromium with SSRF protection and human-in-the-loop approval.</p>
+                </div>
+                <div class="agent-capability-card">
+                    <div class="agent-capability-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 010 7.75"/>
+                        </svg>
+                    </div>
+                    <h3>Multi-Agent Delegation</h3>
+                    <p>Discover other agents and delegate sub-tasks via A2A protocol. Trust attenuates through the chain — delegatees must earn it.</p>
+                </div>
+                <div class="agent-capability-card">
+                    <div class="agent-capability-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 01-3.46 0"/>
+                        </svg>
+                    </div>
+                    <h3>Proactive Monitoring</h3>
+                    <p>Set up autonomous watchers: health checks, web scrape diffs, API polling, inbox monitoring. Push alerts via Telegram, Slack, and Teams.</p>
+                </div>
+                <div class="agent-capability-card">
+                    <div class="agent-capability-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+                        </svg>
+                    </div>
+                    <h3>Compound Skills</h3>
+                    <p>20 built-in deterministic pipelines: apartment search, flight booking, inbox triage, price tracking, trip planning, morning briefs, and more.</p>
+                </div>
+                <div class="agent-capability-card">
+                    <div class="agent-capability-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3>Custom Skill Builder</h3>
+                    <p>Agent creates its own tools at runtime via JSON pipeline definitions. QuickJS WASM sandbox, 6-layer security, HITL approval with full code visibility.</p>
+                </div>
+            </div>
+            <div class="agent-trust-kernel">
+                <div class="trust-kernel-flow">
+                    <span class="kernel-step">Trust Score</span>
+                    <span class="kernel-arrow">&rarr;</span>
+                    <span class="kernel-step">Sandbox Level</span>
+                    <span class="kernel-arrow">&rarr;</span>
+                    <span class="kernel-step">OPA Policy</span>
+                    <span class="kernel-arrow">&rarr;</span>
+                    <span class="kernel-step">Authorize</span>
+                </div>
+                <p class="trust-kernel-desc">Every tool call flows through this pipeline. Trust drops mid-task? Available tools shrink instantly.</p>
+            </div>
+            <div class="agent-cta">
+                <a href="https://t.me/DatOpsAIBot" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" style="margin-right:8px;"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+                    Try on Telegram
+                </a>
+                <a href="/pages/login" class="btn btn-outline btn-lg">Open Dashboard</a>
+                <span class="agent-cta-also" style="display:block;text-align:center;margin-top:12px;color:rgba(255,255,255,0.5);font-size:14px;">Also available on Slack and Microsoft Teams</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Features</span>
+                <h2>The Complete Trust Infrastructure</h2>
+                <p>From identity to authorization to behavioral ML — the DAT Framework provides every layer an autonomous agent needs.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon gradient-bg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <h3>Decentralized Identity (DID)</h3>
+                    <p>Each agent gets a unique, cryptographically verifiable identity using the did:dat method. Built on W3C DID Core standard with full method specification.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        </svg>
+                    </div>
+                    <h3>Real-time Reputation</h3>
+                    <p>Dynamic trust scores with multi-layered anti-gaming protections including rate limiting, behavioral analysis, and fraud detection.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3>Scoped Authorization</h3>
+                    <p>Fine-grained control over what agents can do, with spending limits and time constraints.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <path d="M14 2v6h6"/>
+                            <path d="M12 18v-6M9 15l3 3 3-3"/>
+                        </svg>
+                    </div>
+                    <h3>Audit Trail</h3>
+                    <p>Immutable, tamper-evident logs of all agent actions for compliance and debugging.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+                            <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>
+                        </svg>
+                    </div>
+                    <h3>ML Anomaly Detection</h3>
+                    <p>AI-powered detection of suspicious agent behavior using ensemble learning.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon gradient-bg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="9" r="5"/>
+                            <path d="M9 14a5 5 0 015-5"/>
+                            <circle cx="19" cy="9" r="3"/>
+                            <path d="M19 12v2a2 2 0 01-2 2h-2"/>
+                            <path d="M3 21v-2a4 4 0 014-4h4"/>
+                            <path d="M16 19l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3>Human vs AI Detection</h3>
+                    <p>ML-powered behavioral analysis to identify whether activity originates from humans or AI agents.</p>
+                </div>
+                <div class="feature-card hidden-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                            <path d="M8 21h8M12 17v4"/>
+                        </svg>
+                    </div>
+                    <h3>Agent Cards</h3>
+                    <p>Standardized agent profiles compatible with A2A and MCP protocols.</p>
+                </div>
+                <div class="feature-card hidden-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M12 8v4M12 16h.01"/>
+                        </svg>
+                    </div>
+                    <h3>ZK-Identity Proofs</h3>
+                    <p>Zero-knowledge proofs let agents prove identity attributes without revealing sensitive data. Privacy-preserving verification.</p>
+                    <span class="feature-badge">New</span>
+                </div>
+                <div class="feature-card hidden-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                            <path d="M6 6h.01M6 18h.01"/>
+                        </svg>
+                    </div>
+                    <h3>TEE Attestation</h3>
+                    <p>Trusted Execution Environment attestation proves agents run in secure, tamper-proof hardware enclaves.</p>
+                </div>
+                <div class="feature-card hidden-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M16 8l-8 8M8 8l8 8"/>
+                        </svg>
+                    </div>
+                    <h3>Decentralized Verifier Network</h3>
+                    <p>Multi-node verification consensus eliminates single points of failure. Distributed trust anchors.</p>
+                </div>
+                <div class="feature-card hidden-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+                        </svg>
+                    </div>
+                    <h3>Economic Security</h3>
+                    <p>Escrow deposits and slashing penalties create financial accountability for agent behavior. Skin in the game.</p>
+                </div>
+                <div class="feature-card hidden-card">
+                    <div class="feature-icon gradient-bg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                            <path d="M1 10h22"/>
+                            <path d="M12 4v16"/>
+                            <circle cx="7" cy="15" r="1.5"/>
+                            <circle cx="17" cy="15" r="1.5"/>
+                            <path d="M7 15h10" stroke-dasharray="2 2"/>
+                        </svg>
+                    </div>
+                    <h3>On-Chain Reputation (ERC-8004)</h3>
+                    <p>Bridge trust scores to Ethereum via ERC-8004 reputation registry. Permanent, verifiable on-chain reputation for AI agents.</p>
+                    <span class="feature-badge">New</span>
+                </div>
+                <div class="feature-card hidden-card">
+                    <div class="feature-icon gradient-bg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                            <path d="M8 21h8M12 17v4"/>
+                            <path d="M7 8h2M7 11h4"/>
+                            <circle cx="17" cy="10" r="2"/>
+                        </svg>
+                    </div>
+                    <h3>MCP Tool Servers</h3>
+                    <p>11 built-in MCP servers: filesystem, shell, web, HTTP, email, browser, delegation, memory, compound skills, skill builder, and credentials. Plus Connected Apps for external servers.</p>
+                    <span class="feature-badge">New</span>
+                </div>
+                <div class="feature-card hidden-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7v10l10 5 10-5V7L12 2z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 2v7M12 15v7"/>
+                        </svg>
+                    </div>
+                    <h3>Semantic Memory (RAG)</h3>
+                    <p>Long-term vector memory backed by pgvector. Agents remember past conversations and auto-index task results for semantic recall.</p>
+                    <span class="feature-badge">New</span>
+                </div>
+                <div class="feature-card hidden-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 010 7.75"/>
+                        </svg>
+                    </div>
+                    <h3>Multi-Agent Delegation</h3>
+                    <p>A2A protocol with trust attenuation. Agents discover peers, delegate sub-tasks, and aggregate results — all trust-gated.</p>
+                    <span class="feature-badge">New</span>
+                </div>
+                <div class="feature-card hidden-card">
+                    <div class="feature-icon gradient-bg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 01-3.46 0"/>
+                            <line x1="12" y1="2" x2="12" y2="5"/>
+                        </svg>
+                    </div>
+                    <h3>Proactive Monitoring</h3>
+                    <p>Autonomous watchers: health checks, web scrape diffs, API polling, inbox monitoring. Push alerts to Telegram, Slack, and Teams.</p>
+                    <span class="feature-badge">New</span>
+                </div>
+            </div>
+            <div class="features-show-more">
+                <button id="featuresToggle">
+                    Show all 16 features
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Scoping Section - Key Differentiator -->
+    <section id="dynamic-scoping" class="dynamic-scoping-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Key Differentiator</span>
+                <h2>We Don't Kill Agents. We Right-Size Them.</h2>
+                <p>Traditional security products block everything when risk rises. DAT uses Dynamic Scoping to keep your agents running safely with reduced capabilities.</p>
+            </div>
+            <div class="scoping-comparison">
+                <div class="comparison-card traditional">
+                    <div class="comparison-header">
+                        <div class="comparison-icon-wrap traditional">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+                        </div>
+                        <div>
+                            <h3>Traditional Security</h3>
+                            <span class="comparison-subtitle">Binary kill switch</span>
+                        </div>
+                    </div>
+                    <div class="comparison-flow">
+                        <div class="flow-step">
+                            <div class="step-icon-wrap neutral">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+                            </div>
+                            <span class="step-label">Risk Detected</span>
+                        </div>
+                        <div class="flow-arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </div>
+                        <div class="flow-step danger">
+                            <div class="step-icon-wrap danger">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18.36 6.64A9 9 0 015.64 18.36M5.64 5.64A9 9 0 0118.36 18.36"/><path d="M12 2v4M12 18v4"/></svg>
+                            </div>
+                            <span class="step-label">Agent Sandboxed</span>
+                        </div>
+                        <div class="flow-arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </div>
+                        <div class="flow-step danger">
+                            <div class="step-icon-wrap danger">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+                            </div>
+                            <span class="step-label">Business Stops</span>
+                        </div>
+                    </div>
+                    <div class="comparison-result negative">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2M9 9h.01M15 9h.01"/></svg>
+                        <span>Lost revenue, frustrated users, manual intervention required</span>
+                    </div>
+                </div>
+                <div class="comparison-card dat">
+                    <div class="comparison-header">
+                        <div class="comparison-icon-wrap dat">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                        </div>
+                        <div>
+                            <h3>DAT Dynamic Scoping</h3>
+                            <span class="comparison-subtitle">Graduated response</span>
+                        </div>
+                    </div>
+                    <div class="comparison-flow">
+                        <div class="flow-step">
+                            <div class="step-icon-wrap neutral">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+                            </div>
+                            <span class="step-label">Risk Detected</span>
+                        </div>
+                        <div class="flow-arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </div>
+                        <div class="flow-step warning">
+                            <div class="step-icon-wrap warning">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                            </div>
+                            <span class="step-label">Quarantine</span>
+                        </div>
+                        <div class="flow-arrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </div>
+                        <div class="flow-step success">
+                            <div class="step-icon-wrap success">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+                            </div>
+                            <span class="step-label">Business Continues</span>
+                        </div>
+                    </div>
+                    <div class="comparison-result positive">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 9V5a3 3 0 00-6 0v1"/><path d="M18 8H5a2 2 0 00-2 2v9a2 2 0 002 2h13a2 2 0 002-2v-9a2 2 0 00-2-2z"/><circle cx="11.5" cy="15" r="1.5"/></svg>
+                        <span>Reduced capabilities, safe operations, automatic recovery</span>
+                    </div>
+                </div>
+            </div>
+            <div class="scoping-levels">
+                <h4>Three-Tier Response System</h4>
+                <div class="levels-grid">
+                    <div class="level-card green">
+                        <div class="level-header">
+                            <span class="level-score">High Trust — OPEN</span>
+                            <span class="level-status">Full Access</span>
+                        </div>
+                        <p>All tools available. Email, browser interactions, skill building, delegation — all enabled with HITL approval on high-risk actions.</p>
+                    </div>
+                    <div class="level-card yellow">
+                        <div class="level-header">
+                            <span class="level-score">Moderate Trust — ADAPTIVE</span>
+                            <span class="level-status">Restricted</span>
+                        </div>
+                        <p>Read-only web, search, shell, memory. High-risk actions blocked (email send, browser clicks, skill building).</p>
+                    </div>
+                    <div class="level-card red">
+                        <div class="level-header">
+                            <span class="level-score">New/Low Trust — STRICT</span>
+                            <span class="level-status">Sandboxed</span>
+                        </div>
+                        <p>Limited tool access. Reduced iteration budget. No network, no shell, no delegation.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="scoping-cta">
+                <a href="demos/financial-poc/" class="btn btn-primary">See It In Action</a>
+                <a href="pages/docs#dynamic-scoping" class="btn btn-outline">Read Documentation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Human vs AI Detection Showcase -->
+    <section class="ai-detection-section">
+        <div class="container">
+            <div class="ai-detection-content">
+                <div class="ai-detection-info">
+                    <span class="section-label">New Feature</span>
+                    <h2>Human vs AI Activity Detection</h2>
+                    <p>Our ML-powered classifier analyzes behavioral patterns to determine whether activity originates from a human or an AI agent with high confidence.</p>
+
+                    <div class="detection-signals">
+                        <div class="signal-group">
+                            <h4>Human Indicators</h4>
+                            <ul>
+                                <li><span class="signal human">✓</span> Variable timing patterns</li>
+                                <li><span class="signal human">✓</span> Typos and corrections</li>
+                                <li><span class="signal human">✓</span> Thinking pauses</li>
+                                <li><span class="signal human">✓</span> Exploration & backtracking</li>
+                            </ul>
+                        </div>
+                        <div class="signal-group">
+                            <h4>AI Indicators</h4>
+                            <ul>
+                                <li><span class="signal ai">⚡</span> Consistent response times</li>
+                                <li><span class="signal ai">⚡</span> High action velocity</li>
+                                <li><span class="signal ai">⚡</span> Repeated sequences</li>
+                                <li><span class="signal ai">⚡</span> 24/7 activity patterns</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <a href="pages/docs#human-ai-detection" class="btn btn-primary">Learn More</a>
+                </div>
+                <div class="ai-detection-demo">
+                    <div class="demo-card">
+                        <div class="demo-header">
+                            <span class="demo-label">Live Classification</span>
+                            <span class="demo-status online">Active</span>
+                        </div>
+                        <div class="demo-result human-result">
+                            <div class="result-icon">👤</div>
+                            <div class="result-info">
+                                <span class="result-label">Prediction</span>
+                                <span class="result-value">Human</span>
+                            </div>
+                            <div class="result-confidence">
+                                <span class="confidence-label">Confidence</span>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" style="width: 82%"></div>
+                                </div>
+                                <span class="confidence-value">82%</span>
+                            </div>
+                        </div>
+                        <div class="demo-signals">
+                            <div class="demo-signal positive">
+                                <span>Timing Variance</span>
+                                <span class="signal-strength">Strong</span>
+                            </div>
+                            <div class="demo-signal positive">
+                                <span>Typos Detected</span>
+                                <span class="signal-strength">Strong</span>
+                            </div>
+                            <div class="demo-signal positive">
+                                <span>Thinking Pauses</span>
+                                <span class="signal-strength">Moderate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">How It Works</span>
+                <h2>Simple Integration, Powerful Results</h2>
+                <p>Get your agents verified and trusted in minutes, not months.</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Register Your Agent</h3>
+                        <p>Create a unique DID for your agent with cryptographic keys. Define capabilities, compliance status, and metadata.</p>
+                        <div class="step-code">
+                            <code>POST /api/v1/agents</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Get Verified</h3>
+                        <p>Submit attestations and complete verification levels from basic to maximum security for enterprise use.</p>
+                        <div class="step-code">
+                            <code>POST /api/v1/verify/:did</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Build Trust</h3>
+                        <p>Your agent's reputation grows with successful interactions. Trust signals are recorded and scores update in real-time.</p>
+                        <div class="step-code">
+                            <code>GET /api/v1/reputation/:did</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h3>Authorize Actions</h3>
+                        <p>Users grant scoped permissions to your agent. Actions are validated, logged, and auditable.</p>
+                        <div class="step-code">
+                            <code>POST /api/v1/authorize</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TaaS API Section -->
+    <section class="taas-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Trust as a Service</span>
+                <h2>Query Agent Trust Scores via <span class="gradient-text">API</span></h2>
+                <p>A public REST API that lets any platform check an agent's trust score in real-time. Like a credit bureau for AI agents.</p>
+            </div>
+            <div class="taas-content">
+                <div class="taas-info">
+                    <div class="taas-features">
+                        <div class="taas-feature">
+                            <div class="taas-feature-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                    <path d="M9 12l2 2 4-4"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Single &amp; Batch Lookups</h4>
+                                <p>Query one agent or up to 100 at once. Get trust score, 5-pillar breakdown, badges, and investigation state.</p>
+                            </div>
+                        </div>
+                        <div class="taas-feature">
+                            <div class="taas-feature-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                    <path d="M7 11V7a5 5 0 0110 0v4"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>API Key Authentication</h4>
+                                <p>SHA-256 hashed keys with per-key rate limiting and monthly quotas. Four tiers from free to enterprise.</p>
+                            </div>
+                        </div>
+                        <div class="taas-feature">
+                            <div class="taas-feature-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Quick Trust Verification</h4>
+                                <p>Boolean trust check with configurable threshold. Instantly decide if an agent is trusted enough for your use case.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="taas-tiers">
+                        <div class="taas-tier">
+                            <span class="tier-name">Free</span>
+                            <span class="tier-quota">1K/mo</span>
+                        </div>
+                        <div class="taas-tier">
+                            <span class="tier-name">Starter</span>
+                            <span class="tier-quota">10K/mo</span>
+                        </div>
+                        <div class="taas-tier">
+                            <span class="tier-name">Pro</span>
+                            <span class="tier-quota">100K/mo</span>
+                        </div>
+                        <div class="taas-tier">
+                            <span class="tier-name">Enterprise</span>
+                            <span class="tier-quota">Unlimited</span>
+                        </div>
+                    </div>
+                    <div class="taas-actions">
+                        <a href="pages/docs#api-taas" class="btn btn-primary">View API Docs</a>
+                        <a href="pages/pricing" class="btn btn-outline">See Pricing</a>
+                    </div>
+                </div>
+                <div class="taas-demo">
+                    <div class="code-window">
+                        <div class="code-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="code-title">trust-query.sh</span>
+                        </div>
+                        <pre class="code-content"><code><span class="comment"># Query an agent's trust score</span>
+curl https://www.datops.ai/api/v1/public/trust/did:dat:mainnet:agent_abc123 \
+  -H <span class="string">"X-TaaS-API-Key: taas_your_key_here"</span>
+
+<span class="comment"># Response</span>
+{
+  <span class="string">"agentDid"</span>: <span class="string">"did:dat:mainnet:agent_abc123"</span>,
+  <span class="string">"trustScore"</span>: <span class="number">78.5</span>,
+  <span class="string">"pillars"</span>: {
+    <span class="string">"reliability"</span>: <span class="number">82.0</span>,
+    <span class="string">"performance"</span>: <span class="number">75.0</span>,
+    <span class="string">"compliance"</span>: <span class="number">70.0</span>,
+    <span class="string">"security"</span>: <span class="number">80.0</span>
+  },
+  <span class="string">"totalInteractions"</span>: <span class="number">1250</span>
+}
+
+<span class="comment"># Quick trust check</span>
+curl <span class="string">".../verify?threshold=70"</span> \
+  -H <span class="string">"X-TaaS-API-Key: taas_your_key_here"</span>
+
+<span class="comment"># → { "trusted": true, "trustScore": 78.5 }</span></code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="architecture-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Architecture</span>
+                <h2>Built for Scale and Security</h2>
+                <p>A microservices architecture designed for high availability and horizontal scaling.</p>
+            </div>
+            <div class="architecture-diagram">
+                <div class="arch-layer">
+                    <div class="layer-label">API Gateway</div>
+                    <div class="arch-boxes">
+                        <div class="arch-box">Nginx</div>
+                        <div class="arch-box">Rate Limiting</div>
+                        <div class="arch-box">SSL/TLS</div>
+                        <div class="arch-box">OPA Policies</div>
+                    </div>
+                </div>
+                <div class="arch-connector"></div>
+                <div class="arch-layer">
+                    <div class="layer-label">Core Services</div>
+                    <div class="arch-boxes">
+                        <div class="arch-box highlight">Identity</div>
+                        <div class="arch-box highlight">Authorization</div>
+                        <div class="arch-box highlight">Binding</div>
+                        <div class="arch-box highlight">Reputation</div>
+                    </div>
+                </div>
+                <div class="arch-connector"></div>
+                <div class="arch-layer">
+                    <div class="layer-label">Agent Runtime</div>
+                    <div class="arch-boxes">
+                        <div class="arch-box highlight">DAT Agent</div>
+                        <div class="arch-box highlight">MCP Servers (11)</div>
+                        <div class="arch-box highlight">Email MCP</div>
+                        <div class="arch-box highlight">Compound Skills (20)</div>
+                    </div>
+                </div>
+                <div class="arch-connector"></div>
+                <div class="arch-layer">
+                    <div class="layer-label">Advanced Security</div>
+                    <div class="arch-boxes">
+                        <div class="arch-box highlight">Verifier (DVN)</div>
+                        <div class="arch-box highlight">ZK-Identity</div>
+                        <div class="arch-box highlight">TEE Attestation</div>
+                        <div class="arch-box highlight">Escrow/Slashing</div>
+                    </div>
+                </div>
+                <div class="arch-connector"></div>
+                <div class="arch-layer">
+                    <div class="layer-label">Supporting Services</div>
+                    <div class="arch-boxes">
+                        <div class="arch-box">Gateway</div>
+                        <div class="arch-box">Monitoring</div>
+                        <div class="arch-box">Anomaly Detection</div>
+                        <div class="arch-box highlight">ERC-8004 Bridge</div>
+                        <div class="arch-box highlight">Telegram</div>
+                        <div class="arch-box highlight">Slack</div>
+                        <div class="arch-box highlight">Teams</div>
+                    </div>
+                </div>
+                <div class="arch-connector"></div>
+                <div class="arch-layer">
+                    <div class="layer-label">Data Layer</div>
+                    <div class="arch-boxes">
+                        <div class="arch-box">PostgreSQL + pgvector</div>
+                        <div class="arch-box">Redis</div>
+                        <div class="arch-box">TimescaleDB</div>
+                        <div class="arch-box">S3/MinIO</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section id="use-cases" class="use-cases-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Use Cases</span>
+                <h2>Powering the Agent Economy</h2>
+                <p>From AI assistants to autonomous trading bots, DAT provides the trust layer.</p>
+            </div>
+            <div class="use-cases-grid">
+                <div class="use-case-card">
+                    <div class="use-case-icon bot-icon">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="32" y1="32" x2="14" y2="14" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"/>
+                            <line x1="32" y1="32" x2="50" y2="14" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"/>
+                            <line x1="32" y1="32" x2="14" y2="50" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"/>
+                            <line x1="32" y1="32" x2="50" y2="50" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"/>
+                            <line x1="32" y1="32" x2="8" y2="32" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"/>
+                            <line x1="32" y1="32" x2="56" y2="32" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"/>
+                            <circle cx="14" cy="14" r="4" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+                            <circle cx="50" cy="14" r="4" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+                            <circle cx="14" cy="50" r="3.5" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+                            <circle cx="50" cy="50" r="3.5" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+                            <circle cx="8" cy="32" r="3" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+                            <circle cx="56" cy="32" r="3" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+                            <polygon points="32,23 39.8,27.5 39.8,36.5 32,41 24.2,36.5 24.2,27.5" fill="rgba(255,255,255,0.12)" stroke="white" stroke-width="1.5"/>
+                            <circle cx="32" cy="32" r="4" fill="white" opacity="0.9"/>
+                        </svg>
+                    </div>
+                    <h3>Personal AI Assistant</h3>
+                    <p>Your DAT Agent reads email, books flights, monitors the web, and delegates tasks — all governed by earned trust. Try it via Telegram, Slack, Teams, or the dashboard.</p>
+                </div>
+                <div class="use-case-card">
+                    <div class="use-case-icon">💰</div>
+                    <h3>Financial Agents</h3>
+                    <p>Manage spending limits, transaction authorization, and compliance for agents handling financial operations.</p>
+                </div>
+                <div class="use-case-card">
+                    <div class="use-case-icon">🔗</div>
+                    <h3>Multi-Agent Systems</h3>
+                    <p>Enable secure agent-to-agent communication with verified identities and trust scores.</p>
+                </div>
+                <div class="use-case-card">
+                    <div class="use-case-icon">🏢</div>
+                    <h3>Enterprise Automation</h3>
+                    <p>Deploy internal agents with proper governance, audit trails, and compliance reporting.</p>
+                </div>
+                <div class="use-case-card">
+                    <div class="use-case-icon">🛒</div>
+                    <h3>E-commerce Agents</h3>
+                    <p>Let customers trust agents that shop, negotiate, and transact on their behalf.</p>
+                </div>
+                <div class="use-case-card">
+                    <div class="use-case-icon">⚕️</div>
+                    <h3>Healthcare AI</h3>
+                    <p>Ensure HIPAA compliance and proper authorization for AI agents accessing medical data.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Demos Section -->
+    <section id="demos" class="live-demos-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">See It In Action</span>
+                <h2>Interactive Demos</h2>
+                <p>Experience how DAT protects real-world systems with trust-based access control.</p>
+            </div>
+            <div class="live-demos-grid">
+                <a href="demos/sandbox/" class="live-demo-card sandbox">
+                    <div class="live-demo-icon">&#x1f512;</div>
+                    <div class="live-demo-content">
+                        <h3>Sandbox Simulator <span style="background:#6366f1;color:white;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700;margin-left:8px;">NEW</span></h3>
+                        <p>Watch AI agent sandbox permissions change dynamically based on real-time trust scores. Create agents, trigger events, observe trust adaptation.</p>
+                        <div class="live-demo-tags">
+                            <span>Trust-Adaptive</span>
+                            <span>Dynamic Boundaries</span>
+                            <span>Live Scoring</span>
+                        </div>
+                        <span class="live-demo-cta">
+                            Launch Simulator
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+                <a href="javascript:void(0)" id="chatbotDemoLink" class="live-demo-card chatbot">
+                    <div class="live-demo-icon" style="overflow:hidden;display:flex;align-items:center;justify-content:center;">
+                        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:48px;height:48px;">
+                            <line x1="30" y1="30" x2="14" y2="16" stroke="rgba(0,212,170,0.4)" stroke-width="1.2"/>
+                            <line x1="30" y1="30" x2="46" y2="16" stroke="rgba(0,212,170,0.4)" stroke-width="1.2"/>
+                            <line x1="30" y1="30" x2="14" y2="44" stroke="rgba(0,153,255,0.4)" stroke-width="1.2"/>
+                            <line x1="30" y1="30" x2="46" y2="44" stroke="rgba(0,153,255,0.4)" stroke-width="1.2"/>
+                            <line x1="30" y1="30" x2="8" y2="30" stroke="rgba(0,212,170,0.35)" stroke-width="1.2"/>
+                            <line x1="30" y1="30" x2="52" y2="30" stroke="rgba(0,153,255,0.35)" stroke-width="1.2"/>
+                            <circle cx="14" cy="16" r="3.5" fill="rgba(0,212,170,0.15)" stroke="rgba(0,212,170,0.6)" stroke-width="1"/>
+                            <circle cx="46" cy="16" r="3.5" fill="rgba(0,153,255,0.15)" stroke="rgba(0,153,255,0.6)" stroke-width="1"/>
+                            <circle cx="14" cy="44" r="3" fill="rgba(0,212,170,0.12)" stroke="rgba(0,212,170,0.5)" stroke-width="1"/>
+                            <circle cx="46" cy="44" r="3" fill="rgba(0,153,255,0.12)" stroke="rgba(0,153,255,0.5)" stroke-width="1"/>
+                            <circle cx="8" cy="30" r="2.5" fill="rgba(0,212,170,0.1)" stroke="rgba(0,212,170,0.4)" stroke-width="1"/>
+                            <circle cx="52" cy="30" r="2.5" fill="rgba(0,153,255,0.1)" stroke="rgba(0,153,255,0.4)" stroke-width="1"/>
+                            <polygon points="30,21 37.8,25.5 37.8,34.5 30,39 22.2,34.5 22.2,25.5" fill="rgba(0,212,170,0.1)" stroke="#00d4aa" stroke-width="1.5"/>
+                            <circle cx="30" cy="30" r="4" fill="#00d4aa" opacity="0.85"/>
+                        </svg>
+                    </div>
+                    <div class="live-demo-content">
+                        <h3>Live AI Chatbot <span style="background:#00d4aa;color:#0d1117;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700;margin-left:8px;">LIVE</span></h3>
+                        <p>Chat with a real DAT-secured AI agent running on this page. Watch its trust score change in real-time with every interaction.</p>
+                        <div class="live-demo-tags">
+                            <span>Live Trust Score</span>
+                            <span>Real Agent DID</span>
+                            <span>Organic Trust Building</span>
+                        </div>
+                        <span class="live-demo-cta">
+                            Try It Now — Click the bot icon
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+                <a href="demos/healthcare-poc/" class="live-demo-card healthcare">
+                    <div class="live-demo-icon">🏥</div>
+                    <div class="live-demo-content">
+                        <h3>Healthcare Demo</h3>
+                        <p>See how DAT protects patient health records (PHI) by verifying AI agent trust scores before granting access.</p>
+                        <div class="live-demo-tags">
+                            <span>HIPAA Ready</span>
+                            <span>Trust Thresholds</span>
+                            <span>Audit Logging</span>
+                        </div>
+                        <span class="live-demo-cta">
+                            Launch Demo
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+                <a href="demos/financial-poc/" class="live-demo-card financial">
+                    <div class="live-demo-icon">🏦</div>
+                    <div class="live-demo-content">
+                        <h3>Financial Demo</h3>
+                        <p>Watch DAT enforce risk-based trust requirements for AI trading agents with tiered access control.</p>
+                        <div class="live-demo-tags">
+                            <span>Risk-Based Auth</span>
+                            <span>Real-time Trading</span>
+                            <span>SOC2 Ready</span>
+                        </div>
+                        <span class="live-demo-cta">
+                            Launch Demo
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+            </div>
+                <a href="demos/governance/" class="live-demo-card governance">
+                    <div class="live-demo-icon">&#x2696;&#xFE0F;</div>
+                    <div class="live-demo-content">
+                        <h3>Governance Simulator</h3>
+                        <p>Explore enterprise governance: freeze agents, shadow score during investigation, exonerate with patience bonus, manage escrow bonds.</p>
+                        <div class="live-demo-tags">
+                            <span>Agent Lifecycle</span>
+                            <span>Investigation</span>
+                            <span>Exoneration</span>
+                        </div>
+                        <span class="live-demo-cta">
+                            Launch Simulator
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+                <a href="/pages/login" class="live-demo-card agent-chat">
+                    <div class="live-demo-icon">&#x1F4AC;</div>
+                    <div class="live-demo-content">
+                        <h3>DAT Agent Chat <span style="background:#6366f1;color:white;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700;margin-left:8px;">LIVE</span></h3>
+                        <p>Watch the DAT Agent reason, act, and use MCP tools in real-time. See trust scores gate every tool call through the ReAct loop.</p>
+                        <div class="live-demo-tags">
+                            <span>ReAct Loop</span>
+                            <span>MCP Tools</span>
+                            <span>Trust-Gated</span>
+                        </div>
+                        <span class="live-demo-cta">
+                            Sign In to Try
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+            </div>
+            <div class="live-demos-note">
+                <span class="note-icon">✨</span>
+                <span>These demos use <strong>real agents</strong> registered in the DAT network with live trust scores.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compliance & Enterprise Ready Section -->
+    <section id="compliance" class="compliance-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Enterprise Ready</span>
+                <h2>Built for Regulated Industries</h2>
+                <p>DAT is designed from the ground up to meet the most stringent compliance requirements.</p>
+            </div>
+            <div class="compliance-grid">
+                <div class="compliance-card">
+                    <div class="compliance-icon">🇪🇺</div>
+                    <h3>EU AI Act</h3>
+                    <p>Ready for August 2026 enforcement. Full conformity assessments and documentation.</p>
+                    <span class="compliance-status ready">Ready</span>
+                </div>
+                <div class="compliance-card">
+                    <div class="compliance-icon">🔒</div>
+                    <h3>SOC2 Type II</h3>
+                    <p>Enterprise-grade security controls with continuous monitoring and audit trails.</p>
+                    <span class="compliance-status ready">Ready</span>
+                </div>
+                <div class="compliance-card">
+                    <div class="compliance-icon">🏥</div>
+                    <h3>HIPAA</h3>
+                    <p>Healthcare-ready with PHI protection, access controls, and audit logging.</p>
+                    <span class="compliance-status ready">Ready</span>
+                </div>
+                <div class="compliance-card">
+                    <div class="compliance-icon">🌍</div>
+                    <h3>GDPR</h3>
+                    <p>Privacy-first design with data minimization and right to erasure support.</p>
+                    <span class="compliance-status ready">Ready</span>
+                </div>
+                <div class="compliance-card">
+                    <div class="compliance-icon">🇺🇸</div>
+                    <h3>US State Laws</h3>
+                    <p>Colorado AI Act and Texas RAIGA compliant with impact assessments.</p>
+                    <span class="compliance-status ready">Ready</span>
+                </div>
+                <div class="compliance-card">
+                    <div class="compliance-icon">📜</div>
+                    <h3>Audit Trail</h3>
+                    <p>Immutable, hash-chain verified logs for legal defensibility.</p>
+                    <span class="compliance-status ready">Ready</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enterprise CTA Section -->
+    <section id="enterprise" class="enterprise-cta-section">
+        <div class="container">
+            <div class="enterprise-cta-content">
+                <div class="enterprise-cta-info">
+                    <span class="section-label">For Enterprise</span>
+                    <h2>The Underwriter of the Agentic Economy</h2>
+                    <p>When agents become the primary users of your software, you need infrastructure — not just API keys. DAT provides the identity, trust, and economic layer that makes the agent economy safe.</p>
+                    <ul class="enterprise-benefits">
+                        <li>
+                            <span class="benefit-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6v6c0 5.25 3.4 10.15 8 11.25C16.6 22.15 20 17.25 20 12V6l-8-4z" fill="#6366f1" opacity="0.9"/><polyline points="9,12.5 11,14.5 15,10" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+                            <span><strong>Risk Mitigation:</strong> Dynamic Scoping prevents catastrophic failures</span>
+                        </li>
+                        <li>
+                            <span class="benefit-icon">📊</span>
+                            <span><strong>Verifiable Accountability:</strong> Legally defensible audit trails</span>
+                        </li>
+                        <li>
+                            <span class="benefit-icon">⚡</span>
+                            <span><strong>Business Continuity:</strong> Agents keep running safely under risk</span>
+                        </li>
+                        <li>
+                            <span class="benefit-icon">🔐</span>
+                            <span><strong>Compliance Ready:</strong> EU AI Act, SOC2, HIPAA out of the box</span>
+                        </li>
+                    </ul>
+                    <div class="enterprise-actions">
+                        <a href="pages/enterprise" class="btn btn-primary btn-lg">Request Enterprise Pilot</a>
+                        <a href="pages/enterprise#contact" class="btn btn-outline btn-lg">Talk to Sales</a>
+                    </div>
+                </div>
+                <div class="enterprise-stats">
+                    <div class="enterprise-stat">
+                        <span class="stat-value">90-Day</span>
+                        <span class="stat-label">Free Pilot Program</span>
+                    </div>
+                    <div class="enterprise-stat">
+                        <span class="stat-value">Enterprise</span>
+                        <span class="stat-label">Production Ready</span>
+                    </div>
+                    <div class="enterprise-stat">
+                        <span class="stat-value">Dedicated</span>
+                        <span class="stat-label">Solutions Architect</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="get-started" class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Deploy Autonomous AI Agents You Can Trust?</h2>
+                <p>Join the growing ecosystem of developers building the future of autonomous AI with verified identities and earned trust.</p>
+                <div class="cta-actions">
+                    <a href="pages/docs" class="btn btn-primary btn-lg">Read the Docs</a>
+                    <a href="https://github.com/your-org/dat-platform" class="btn btn-outline btn-lg">Star on GitHub</a>
+                </div>
+                <div class="cta-code">
+                    <code>npm install @datops/dat-sdk</code>
+                    <button class="copy-btn" id="ctaCopyBtn">Copy</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <img src="images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <p>The enterprise security perimeter for autonomous AI agents. A DatOps product.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/your-org/dat-platform" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://x.com/DatOpsAI" aria-label="X">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#dynamic-scoping">Dynamic Scoping</a></li>
+                        <li><a href="pages/docs">Documentation</a></li>
+                        <li><a href="pages/compare">Compare</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Developers</h4>
+                    <ul>
+                        <li><a href="pages/docs">Documentation</a></li>
+                        <li><a href="#demos">Live Demos</a></li>
+                        <li><a href="https://github.com/your-org/dat-platform">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="pages/about">About</a></li>
+                        <li><a href="pages/blog">Blog</a></li>
+                        <li><a href="pages/careers">Careers</a></li>
+                        <li><a href="pages/enterprise#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DatOps, Inc. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="pages/privacy">Privacy Policy</a>
+                    <a href="pages/terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js?v=9"></script>
+
+    <!-- DAT Chatbot Widget -->
+    <script src="demos/chatbot-poc/chatbot-widget.js?v=7" defer></script>
+</body>
+</html>

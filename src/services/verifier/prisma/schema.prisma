@@ -1,0 +1,160 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// DVN Verifier node
+model Verifier {
+  id                  String    @id @default(uuid())
+  did                 String    @unique
+  name                String
+  description         String?
+
+  operatorOrgDid      String    @map("operator_org_did")
+  publicKey           String    @map("public_key")
+  endpoint            String
+
+  // Bond reference (via Escrow service)
+  bondId              String?   @map("bond_id")
+
+  // Staking
+  stakedAmount        Decimal   @default(0) @map("staked_amount") @db.Decimal(18, 4)
+  stakeCurrency       String    @default("DAT_CREDIT") @map("stake_currency")
+
+  // Status
+  status              String    @default("pending") // pending, active, suspended, deregistered
+  activatedAt         DateTime? @map("activated_at")
+  suspendedAt         DateTime? @map("suspended_at")
+  suspendReason       String?   @map("suspend_reason")
+
+  // Trust & performance
+  trustScore          Decimal   @default(50) @map("trust_score") @db.Decimal(5, 2)
+  totalVotes          Int       @default(0) @map("total_votes")
+  consensusVotes      Int       @default(0) @map("consensus_votes")
+  dissensusVotes      Int       @default(0) @map("dissensus_votes")
+  slashCount          Int       @default(0) @map("slash_count")
+
+  // Weight in consensus
+  weight              Decimal   @default(1.0) @db.Decimal(10, 4)
+
+  // Capabilities
+  specializations     String[]
+  maxConcurrentRounds Int       @default(5) @map("max_concurrent_rounds")
+
+  createdAt           DateTime  @default(now()) @map("created_at")
+  updatedAt           DateTime  @updatedAt @map("updated_at")
+
+  votes               VerificationVote[]
+  assignments         RoundAssignment[]
+
+  @@index([status])
+  @@index([operatorOrgDid])
+  @@map("verifiers")
+}
+
+// Verification round for agent verification
+model VerificationRound {
+  id                String    @id @default(uuid())
+  agentDid          String    @map("agent_did")
+  requestedLevel    String    @map("requested_level") // basic, standard, enhanced, maximum
+  requesterDid      String    @map("requester_did")
+
+  // Consensus parameters
+  threshold         Decimal   @default(0.67) @db.Decimal(5, 4)
+  minVerifiers      Int       @default(3) @map("min_verifiers")
+  maxVerifiers      Int       @default(7) @map("max_verifiers")
+
+  // Status
+  status            String    @default("submitted") // submitted, assigned, voting, tallying, approved, rejected, expired, timed_out
+  assignedAt        DateTime? @map("assigned_at")
+  votingStartedAt   DateTime? @map("voting_started_at")
+  votingDeadline    DateTime? @map("voting_deadline")
+  completedAt       DateTime? @map("completed_at")
+
+  // Tally
+  approvalWeight    Decimal   @default(0) @map("approval_weight") @db.Decimal(10, 4)
+  rejectionWeight   Decimal   @default(0) @map("rejection_weight") @db.Decimal(10, 4)
+  totalWeight       Decimal   @default(0) @map("total_weight") @db.Decimal(10, 4)
+  finalDecision     String?   @map("final_decision") // approved, rejected, expired, timed_out
+
+  // Additional data
+  attestations      Json?
+  metadata          Json?
+
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  votes             VerificationVote[]
+  assignments       RoundAssignment[]
+
+  @@index([agentDid])
+  @@index([status])
+  @@index([votingDeadline])
+  @@map("verification_rounds")
+}
+
+// Assignment of verifier to a round
+model RoundAssignment {
+  id              String    @id @default(uuid())
+  roundId         String    @map("round_id")
+  verifierDid     String    @map("verifier_did")
+
+  assignedAt      DateTime  @default(now()) @map("assigned_at")
+  acknowledgedAt  DateTime? @map("acknowledged_at")
+
+  // Status
+  status          String    @default("assigned") // assigned, accepted, declined, timed_out
+
+  round           VerificationRound @relation(fields: [roundId], references: [id])
+  verifier        Verifier          @relation(fields: [verifierDid], references: [did])
+
+  @@unique([roundId, verifierDid])
+  @@index([roundId])
+  @@index([verifierDid])
+  @@map("round_assignments")
+}
+
+// Verifier vote on a verification round
+model VerificationVote {
+  id                  String    @id @default(uuid())
+  roundId             String    @map("round_id")
+  verifierDid         String    @map("verifier_did")
+
+  // Vote
+  decision            String    // approve, reject, abstain
+  weight              Decimal   @db.Decimal(10, 4)
+  reasoning           String?
+  evidence            Json?
+  signature           String
+
+  // Post-tally
+  alignedWithConsensus Boolean? @map("aligned_with_consensus")
+  slashed             Boolean   @default(false)
+  slashReason         String?   @map("slash_reason")
+
+  createdAt           DateTime  @default(now()) @map("created_at")
+
+  round               VerificationRound @relation(fields: [roundId], references: [id])
+  verifier            Verifier          @relation(fields: [verifierDid], references: [did])
+
+  @@unique([roundId, verifierDid])
+  @@index([roundId])
+  @@index([verifierDid])
+  @@map("verification_votes")
+}
+
+// Key-value configuration for the DVN
+model DVNConfig {
+  id          String    @id @default(uuid())
+  key         String    @unique
+  value       Json
+  description String?
+  updatedBy   String?   @map("updated_by")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  @@map("dvn_config")
+}
