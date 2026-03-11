@@ -1,0 +1,30 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">DatOps Enterprise Icon Dark</title>
+  <desc id="desc">Enterprise Cloud Circuit icon for dark backgrounds with muted blue accents.</desc>
+  <defs>
+    <linearGradient id="bg" x1="48" y1="48" x2="464" y2="464" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B122F"/>
+      <stop offset="1" stop-color="#131D45"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="160" y1="140" x2="352" y2="356" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A9B7EC"/>
+      <stop offset="1" stop-color="#7388DA"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="166" y1="352" x2="346" y2="352" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#98A9E8"/>
+      <stop offset="1" stop-color="#6A80D7"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="48" y="48" width="416" height="416" rx="96" fill="url(#bg)"/>
+
+  <path d="M176 328H336C365 328 388 305 388 276C388 252 373 232 350 226C344 187 309 156 268 156C228 156 194 186 187 224C161 227 140 249 140 276C140 305 163 328 192 328H176Z" stroke="url(#ink)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <circle cx="256" cy="252" r="24" fill="#8EA1E8"/>
+  <path d="M256 252L209 292M256 252L303 292M256 252L256 203" stroke="#C2CDF3" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="209" cy="292" r="10" fill="#ACBCEB"/>
+  <circle cx="303" cy="292" r="10" fill="#ACBCEB"/>
+  <circle cx="256" cy="203" r="10" fill="#ACBCEB"/>
+
+  <path d="M166 352C194 337 224 328 256 328C288 328 318 337 346 352" stroke="url(#arc)" stroke-width="18" stroke-linecap="round"/>
+</svg>

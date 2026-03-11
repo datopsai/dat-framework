@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>x402 Payments | DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <link rel="stylesheet" href="../../css/style.css?v=24">
+    <link rel="stylesheet" href="../../css/feature-pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header: Two-layer Okta-style -->
+    <header class="site-header">
+        <!-- Layer 1: Utility Bar -->
+        <div class="utility-bar">
+            <div class="container">
+                <div class="utility-left">
+                    <span class="utility-announcement">
+                        DAT Agent is live — multi-agent fleet across Teams, Slack & Telegram.
+                        <a href="/#dat-agent">Learn more &rarr;</a>
+                    </span>
+                </div>
+                <div class="utility-right">
+                    <a href="/pages/docs" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Docs
+                    </a>
+                    <a href="/pages/login" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Layer 2: Floating Pill Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-pill">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <ul class="nav-links">
+                        <li class="has-dropdown">
+                            <a href="/#features">Platform</a>
+                            <div class="mega-dropdown cols-3">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Trust &amp; Identity</h4>
+                                        <a href="/pages/features/trust-scoring">Trust Score System</a>
+                                        <a href="/pages/features/decentralized-identity">Decentralized Identity (DID)</a>
+                                        <a href="/pages/features/zk-identity">ZK-Identity Proofs <span class="badge">New</span></a>
+                                        <a href="/pages/features/scoped-authorization">Scoped Authorization</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Security &amp; Compliance</h4>
+                                        <a href="/pages/features/egress-dlp">Egress DLP</a>
+                                        <a href="/pages/features/anomaly-detection">ML Anomaly Detection</a>
+                                        <a href="/pages/features/audit-trail">Audit Trail</a>
+                                        <a href="/pages/features/cognitive-security">Cognitive Security <span class="badge">New</span></a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Agent Runtime</h4>
+                                        <a href="/pages/features/dynamic-scoping">Dynamic Scoping</a>
+                                        <a href="/pages/features/multi-agent-delegation">Multi-Agent Delegation <span class="badge">New</span></a>
+                                        <a href="/pages/features/proactive-monitoring">Proactive Monitoring <span class="badge">New</span></a>
+                                        <a href="/pages/features/skill-builder">Custom Skill Builder <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/#use-cases">Solutions</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Use Cases</h4>
+                                        <a href="/pages/features/personal-ai">Personal AI Assistant</a>
+                                        <a href="/pages/features/financial-agents">Financial Agents</a>
+                                        <a href="/pages/features/healthcare-ai">Healthcare AI</a>
+                                        <a href="/pages/features/enterprise-automation">Enterprise Automation</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Integrations</h4>
+                                        <a href="/pages/features/okta-integration">Okta Integration</a>
+                                        <a href="/pages/features/erc8004-bridge">ERC-8004 Bridge <span class="badge">New</span></a>
+                                        <a href="/pages/features/x402-payments">x402 Payments <span class="badge">New</span></a>
+                                        <a href="/pages/features/mcp-tool-servers">MCP Tool Servers <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/pages/docs">Developers</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Resources</h4>
+                                        <a href="/pages/docs">Documentation</a>
+                                        <a href="/pages/features/taas-api">API Reference (TaaS)</a>
+                                        <a href="/#demos">Live Demos</a>
+                                        <a href="/pages/features/sdk">SDK (JS / Python)</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Open Source</h4>
+                                        <a href="https://github.com/scloud57185/dat-framework" target="_blank" rel="noopener">GitHub</a>
+                                        <a href="/pages/compare">Compare Platforms</a>
+                                        <a href="/#architecture">Architecture</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="/pages/registry">Trust Registry</a></li>
+                        <li><a href="/pages/enterprise">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="nav-actions">
+                    <a href="/pages/signup" class="btn btn-primary nav-cta">Get Started Free</a>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Feature Hero -->
+    <section class="feature-hero">
+        <div class="hero-bg">
+            <div class="grid-pattern"></div>
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+        </div>
+        <div class="container">
+            <div class="feature-breadcrumb">
+                <a href="/">Home</a>
+                <span class="separator">&#9656;</span>
+                <a href="/#use-cases">Solutions</a>
+                <span class="separator">&#9656;</span>
+                <span>x402 Payments</span>
+            </div>
+            <div class="feature-hero-content">
+                <span class="section-label">Integrations</span>
+                <h1>x402 Trust-Gated <span class="gradient-text">Payments</span></h1>
+                <p class="feature-subtitle">
+                    Pay-per-request access to trust queries via USDC stablecoins. Higher trust means
+                    lower prices. The economic incentive layer for agent trust&mdash;where good behavior
+                    literally pays for itself.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: Trust-to-Pricing Tiers -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Trust Earns Discounts</h2>
+                <p>Five pricing tiers turn behavioral trust into direct economic value. The most trusted agents pay nothing.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>The First Protocol Where Trust Has a Price Tag</h3>
+                    <p>
+                        Traditional API pricing treats every caller the same. DAT's x402 integration
+                        creates a direct economic link between how an agent behaves and what it pays.
+                        Agents with stellar trust records access the same endpoints for free that
+                        low-trust agents pay $0.05 per request for. The incentive is unmistakable:
+                        earn trust, save money.
+                    </p>
+                    <ul>
+                        <li><strong>Trust 85-100: Free</strong> &mdash; Top-tier agents have proven themselves. No payment required</li>
+                        <li><strong>Trust 70-84: $0.001</strong> &mdash; Established agents pay a fraction of a cent per query</li>
+                        <li><strong>Trust 50-69: $0.005</strong> &mdash; Mid-range agents pay modestly for access</li>
+                        <li><strong>Trust 30-49: $0.01</strong> &mdash; Low-trust agents pay a premium while they build their reputation</li>
+                        <li><strong>Trust 0-29: $0.05</strong> &mdash; Untrusted agents pay the highest rate&mdash;or earn their way to lower tiers</li>
+                    </ul>
+                    <p>
+                        Dual access mode means enterprises with API keys bypass payment entirely,
+                        while anonymous agents use USDC stablecoins via the Coinbase facilitator.
+                        Both paths feed into the same trust pipeline.
+                    </p>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>Trust-to-Pricing Tiers
+==============================
+
+Trust Score | Price/Request | Access
+------------|--------------|--------
+  85 - 100  |    FREE      | Full
+  70 - 84   |   $0.001     | Full
+  50 - 69   |   $0.005     | Full
+  30 - 49   |   $0.010     | Full
+   0 - 29   |   $0.050     | Full
+
+Dual Access Model:
+  Option A: API Key (bypass payment)
+    X-TaaS-API-Key: dat_key_...
+    -> No payment required
+    -> Rate limited by tier
+
+  Option B: x402 Payment (USDC)
+    402 Payment Required
+    -> Include payment header
+    -> Coinbase facilitator verifies
+    -> Trust score determines price
+
+Economic Incentive:
+  Agent at trust 45 pays $0.01/req
+  After earning trust to 85:
+    $0.01 -> $0.00 (FREE)
+    1000 queries/month saved: $10
+  Good behavior pays for itself</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Spend Aggregation -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Spend Visibility Across Your Fleet</h2>
+                <p>Per-agent, per-org spend dashboards with configurable threshold alerts across four channels.</p>
+            </div>
+            <div class="feature-grid reversed">
+                <div class="feature-text">
+                    <h3>Know Exactly What Your Agents Spend</h3>
+                    <p>
+                        Every payment flows through real-time aggregation counters that break down
+                        spending by agent, organization, day, and month. Top-spender rankings surface
+                        outliers. Configurable thresholds trigger alerts before budgets are exceeded.
+                        Finance teams get the visibility they need without slowing down agent operations.
+                    </p>
+                    <ul>
+                        <li><strong>Daily + Monthly Breakdowns</strong> &mdash; Per-agent and per-org spend tracked at both granularities</li>
+                        <li><strong>Top Spender Rankings</strong> &mdash; Identify which agents consume the most resources, with 7-day and 30-day views</li>
+                        <li><strong>Configurable Thresholds</strong> &mdash; Set agent daily, org daily, and org monthly spend limits</li>
+                        <li><strong>Multi-Channel Alerts</strong> &mdash; Threshold breaches notify via Telegram, Slack, Teams, and SIEM webhooks</li>
+                        <li><strong>1-Hour Alert Cooldown</strong> &mdash; Prevent alert fatigue with per-type cooldown periods</li>
+                    </ul>
+                    <p>
+                        The spend dashboard integrates directly into the admin console, with sparkline
+                        charts for daily trends, a top-spenders table, and a threshold configuration card
+                        that saves without page reload.
+                    </p>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>Spend Aggregation
+==============================
+
+Redis Counters (real-time):
+  dat:x402:daily:agent:{did}:{date}
+  dat:x402:daily:org:{oid}:{date}
+  dat:x402:monthly:org:{oid}:{month}
+  dat:x402:org:{oid} (HSET lifetime)
+
+Threshold Config:
+{
+  "enabled": true,
+  "agentDailyLimit": 5.00,
+  "orgDailyLimit": 50.00,
+  "orgMonthlyLimit": 500.00,
+  "alertChannels": {
+    "telegram": true,
+    "slack": true,
+    "teams": true,
+    "siem": true
+  }
+}
+
+Alert Flow:
+  recordPayment() inline check
+  -> threshold breached?
+  -> cooldown expired? (1h per type)
+  -> dispatch via Promise.allSettled()
+  -> Telegram + Slack + Teams + SIEM
+
+Dashboard:
+  Today: $12.45 [sparkline]
+  7-Day: $67.20
+  30-Day: $234.80
+  Alerts: 2 this month</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Payment Pipeline -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Secure Payment Infrastructure</h2>
+                <p>Coinbase facilitator verification, replay protection, and trust signals from every transaction.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>Enterprise-Grade Payment Security</h3>
+                    <p>
+                        The x402 payment pipeline is built with the same security rigor as the rest of
+                        the DAT platform. Payments are verified through the Coinbase facilitator before
+                        any data is returned. Nonce tracking prevents replay attacks. And every successful
+                        payment generates a trust signal that feeds back into the agent's reputation&mdash;creating
+                        a virtuous cycle where spending builds trust.
+                    </p>
+                    <ul>
+                        <li><strong>Coinbase Facilitator</strong> &mdash; Payment verification and settlement through Coinbase's infrastructure</li>
+                        <li><strong>Replay Protection</strong> &mdash; Unique nonce per payment, tracked in Redis with automatic expiry</li>
+                        <li><strong>Trust Signal Loop</strong> &mdash; Successful payments generate action_success signals (source: x402_payment)</li>
+                        <li><strong>Graceful Degradation</strong> &mdash; x402 disabled by default. Enable when the payment infrastructure is ready</li>
+                        <li><strong>30-Day Payment History</strong> &mdash; All payments stored in Redis with per-agent and per-org queryable history</li>
+                    </ul>
+                    <p>
+                        For platform operators, x402 creates a new revenue stream from trust queries.
+                        For agents, it creates an economic incentive to maintain high trust. For the
+                        ecosystem, it establishes trust as a tradeable, quantifiable asset.
+                    </p>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>Payment Flow
+==============================
+
+1. Agent requests trust query
+   GET /gateway/x402/trust/{did}
+
+2. Server checks trust score
+   Score: 62 -> Tier: $0.005
+
+3. Return 402 Payment Required
+   X-Payment-Amount: 0.005
+   X-Payment-Currency: USDC
+   X-Payment-Network: base
+
+4. Agent submits payment
+   X-Payment: {signed_payment}
+   X-Payment-Nonce: {unique_nonce}
+
+5. Verify via Coinbase facilitator
+   POST facilitator/verify
+   -> Valid payment confirmed
+
+6. Return trust data + settle
+   POST facilitator/settle
+   -> USDC transferred
+
+7. Record payment
+   -> Redis daily/monthly counters
+   -> Check spend thresholds
+   -> Dispatch alerts if breached
+
+8. Generate trust signal
+   Type: action_success
+   Source: x402_payment
+   -> Agent's trust improves
+
+Replay Protection:
+  Nonce tracked in Redis
+  Same nonce rejected immediately
+  30-day payment history retained</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="feature-metrics">
+                <div class="metric-card">
+                    <div class="metric-value">5</div>
+                    <div class="metric-label">Price Tiers</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">USDC</div>
+                    <div class="metric-label">Payments</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">4ch</div>
+                    <div class="metric-label">Alert Channels</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">Nonce</div>
+                    <div class="metric-label">Replay Protected</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Features -->
+    <section class="related-features">
+        <div class="container">
+            <h2>Related Features</h2>
+            <div class="related-grid">
+                <a href="/pages/features/erc8004-bridge" class="related-card">
+                    <span class="card-label">Integrations</span>
+                    <h3>ERC-8004 Bridge</h3>
+                    <p>On-chain reputation via ERC-8004 complements off-chain x402 payments. Two layers of trust-based economics for agent ecosystems.</p>
+                </a>
+                <a href="/pages/features/okta-integration" class="related-card">
+                    <span class="card-label">Integrations</span>
+                    <h3>Okta Integration</h3>
+                    <p>Authentication events from Okta improve trust scores, which directly reduce x402 payment costs. Enterprise IAM meets agent economics.</p>
+                </a>
+                <a href="/pages/features/trust-scoring" class="related-card">
+                    <span class="card-label">Trust &amp; Identity</span>
+                    <h3>Trust Score System</h3>
+                    <p>The 5-pillar trust score determines x402 pricing tiers. Better behavior means lower costs&mdash;a direct financial incentive for trustworthiness.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="feature-cta">
+        <div class="container">
+            <h2>Monetize Trust, Incentivize Behavior</h2>
+            <p>Create a marketplace where trust has real economic value. Agents pay less as they prove themselves&mdash;and the best ones pay nothing at all.</p>
+            <div class="cta-actions">
+                <a href="/pages/signup" class="btn btn-primary btn-lg">Get Started Free</a>
+                <a href="/pages/docs" class="btn btn-outline btn-lg">Read the Docs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <p>The identity and trust infrastructure for AI agents. A DatOps product.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/scloud57185/dat-framework" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://x.com/DatOpsAI" aria-label="X">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="/#features">Features</a></li>
+                        <li><a href="/#use-cases">Use Cases</a></li>
+                        <li><a href="/pages/docs">Documentation</a></li>
+                        <li><a href="/pages/pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Developers</h4>
+                    <ul>
+                        <li><a href="/pages/docs#api-agents">API Reference</a></li>
+                        <li><a href="/pages/docs#sdk-javascript">SDK</a></li>
+                        <li><a href="/#demos">Live Demos</a></li>
+                        <li><a href="https://github.com/scloud57185/dat-framework" target="_blank" rel="noopener">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/pages/about">About</a></li>
+                        <li><a href="/pages/blog">Blog</a></li>
+                        <li><a href="/pages/careers">Careers</a></li>
+                        <li><a href="/pages/enterprise#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DatOps, Inc. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="/pages/privacy">Privacy Policy</a>
+                    <a href="/pages/terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=9"></script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaaS API | DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <link rel="stylesheet" href="../../css/style.css?v=24">
+    <link rel="stylesheet" href="../../css/feature-pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header: Two-layer Okta-style -->
+    <header class="site-header">
+        <!-- Layer 1: Utility Bar -->
+        <div class="utility-bar">
+            <div class="container">
+                <div class="utility-left">
+                    <span class="utility-announcement">
+                        DAT Agent is live — multi-agent fleet across Teams, Slack & Telegram.
+                        <a href="/#dat-agent">Learn more &rarr;</a>
+                    </span>
+                </div>
+                <div class="utility-right">
+                    <a href="/pages/docs" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Docs
+                    </a>
+                    <a href="/pages/login" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Layer 2: Floating Pill Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-pill">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <ul class="nav-links">
+                        <li class="has-dropdown">
+                            <a href="/#features">Platform</a>
+                            <div class="mega-dropdown cols-3">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Trust &amp; Identity</h4>
+                                        <a href="/pages/features/trust-scoring">Trust Score System</a>
+                                        <a href="/pages/features/decentralized-identity">Decentralized Identity (DID)</a>
+                                        <a href="/pages/features/zk-identity">ZK-Identity Proofs <span class="badge">New</span></a>
+                                        <a href="/pages/features/scoped-authorization">Scoped Authorization</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Security &amp; Compliance</h4>
+                                        <a href="/pages/features/egress-dlp">Egress DLP</a>
+                                        <a href="/pages/features/anomaly-detection">ML Anomaly Detection</a>
+                                        <a href="/pages/features/audit-trail">Audit Trail</a>
+                                        <a href="/pages/features/cognitive-security">Cognitive Security <span class="badge">New</span></a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Agent Runtime</h4>
+                                        <a href="/pages/features/dynamic-scoping">Dynamic Scoping</a>
+                                        <a href="/pages/features/multi-agent-delegation">Multi-Agent Delegation <span class="badge">New</span></a>
+                                        <a href="/pages/features/proactive-monitoring">Proactive Monitoring <span class="badge">New</span></a>
+                                        <a href="/pages/features/skill-builder">Custom Skill Builder <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/#use-cases">Solutions</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Use Cases</h4>
+                                        <a href="/pages/features/personal-ai">Personal AI Assistant</a>
+                                        <a href="/pages/features/financial-agents">Financial Agents</a>
+                                        <a href="/pages/features/healthcare-ai">Healthcare AI</a>
+                                        <a href="/pages/features/enterprise-automation">Enterprise Automation</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Integrations</h4>
+                                        <a href="/pages/features/okta-integration">Okta Integration</a>
+                                        <a href="/pages/features/erc8004-bridge">ERC-8004 Bridge <span class="badge">New</span></a>
+                                        <a href="/pages/features/x402-payments">x402 Payments <span class="badge">New</span></a>
+                                        <a href="/pages/features/mcp-tool-servers">MCP Tool Servers <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/pages/docs">Developers</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Resources</h4>
+                                        <a href="/pages/docs">Documentation</a>
+                                        <a href="/pages/features/taas-api">API Reference (TaaS)</a>
+                                        <a href="/#demos">Live Demos</a>
+                                        <a href="/pages/features/sdk">SDK (JS / Python)</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Open Source</h4>
+                                        <a href="https://github.com/scloud57185/dat-framework" target="_blank" rel="noopener">GitHub</a>
+                                        <a href="/pages/compare">Compare Platforms</a>
+                                        <a href="/#architecture">Architecture</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="/pages/registry">Trust Registry</a></li>
+                        <li><a href="/pages/enterprise">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="nav-actions">
+                    <a href="/pages/signup" class="btn btn-primary nav-cta">Get Started Free</a>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Feature Hero -->
+    <section class="feature-hero">
+        <div class="hero-bg"><div class="grid-pattern"></div><div class="gradient-orb orb-1"></div><div class="gradient-orb orb-2"></div></div>
+        <div class="container">
+            <nav class="feature-breadcrumb">
+                <a href="/">Home</a><span class="separator">&rsaquo;</span><a href="/pages/docs">Developers</a><span class="separator">&rsaquo;</span><span>TaaS API</span>
+            </nav>
+            <div class="feature-hero-content">
+                <span class="section-label">Resources</span>
+                <h1>Trust as a <span class="gradient-text">Service API</span></h1>
+                <p class="feature-subtitle">Public API for external platforms to query DAT trust scores via API key authentication. Per-key rate limiting, monthly quotas, and tiered pricing from free to enterprise.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="feature-section">
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>5 Public Endpoints</h3>
+                    <p>Query any agent's trust score, get detailed pillar breakdowns, perform batch lookups of up to 100 DIDs, check badges, or do quick boolean trust threshold verification — all with a single API key.</p>
+                    <ul>
+                        <li><strong>GET /trust/:agentDid</strong> — Trust score + 5 pillar summary</li>
+                        <li><strong>GET /trust/:agentDid/pillars</strong> — Detailed breakdown with formula</li>
+                        <li><strong>POST /trust/batch</strong> — Bulk lookup up to 100 DIDs</li>
+                        <li><strong>GET /trust/:agentDid/badges</strong> — Active non-expired badges</li>
+                        <li><strong>GET /trust/:agentDid/verify</strong> — Quick boolean threshold check</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>// Single trust query
+GET /api/v1/public/trust/did:dat:testnet:agent_...
+X-TaaS-API-Key: taas_key_abc123...
+
+{
+  "trustScore": 77.43,
+  "pillars": {
+    "reliability": 82.1,
+    "performance": 75.3,
+    "compliance": 71.8,
+    "security": 68.5,
+    "reportingFidelity": 65.2
+  },
+  "investigationState": "active",
+  "activityTier": "active"
+}
+
+// Quick verification
+GET /trust/:did/verify?threshold=70
+→ { "meetsThreshold": true }</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <div class="feature-grid reversed">
+                <div class="feature-text">
+                    <h3>Tiered Quotas &amp; Rate Limiting</h3>
+                    <p>Four API tiers from free to enterprise. Per-key per-second rate limiting via Redis INCR prevents burst abuse, while monthly quotas enforce fair usage across all consumers.</p>
+                    <ul>
+                        <li><strong>Free</strong> — 1,000 req/month, 5 req/second</li>
+                        <li><strong>Starter</strong> — 10,000 req/month, 20 req/second</li>
+                        <li><strong>Pro</strong> — 100,000 req/month, 50 req/second</li>
+                        <li><strong>Enterprise</strong> — Unlimited requests, 200 req/second</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>// API key authentication flow
+Request → X-TaaS-API-Key header
+  → SHA-256 hash
+  → Redis cache lookup (5-min TTL)
+  → Prisma fallback if cache miss
+  → Per-key rate limit check
+    (Redis INCR, 1s TTL)
+  → Monthly quota check
+    (Redis INCR, per-month key)
+  → Process request
+
+// Admin key management
+POST /admin/keys     → create (returns plaintext once)
+GET  /admin/keys     → list all keys
+PATCH /admin/keys/:id → update tier/enabled
+DELETE /admin/keys/:id → revoke
+GET  /admin/usage    → aggregate stats</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>Batch Operations &amp; Integration</h3>
+                    <p>The batch endpoint accepts up to 100 DIDs in a single request, returning trust scores for all agents in parallel. Designed for platforms that need to evaluate agent fleets or marketplace listings in bulk.</p>
+                    <ul>
+                        <li>Batch lookup of up to 100 DIDs per request</li>
+                        <li>SHA-256 hashed API keys — plaintext never stored</li>
+                        <li>Redis-cached key lookups for sub-millisecond auth</li>
+                        <li>Dashboard admin console for key management and usage stats</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>// Batch trust lookup
+POST /api/v1/public/trust/batch
+X-TaaS-API-Key: taas_key_abc123...
+{
+  "dids": [
+    "did:dat:testnet:agent_1fb5d...",
+    "did:dat:testnet:agent_f1881...",
+    "did:dat:testnet:agent_df1ef..."
+  ]
+}
+
+→ {
+  "results": [
+    { "did": "..._1fb5d", "trustScore": 77.4 },
+    { "did": "..._f1881", "trustScore": 65.0 },
+    { "did": "..._df1ef", "trustScore": 65.0 }
+  ],
+  "found": 3,
+  "notFound": 0
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <div class="feature-metrics">
+            <div class="metric-card"><div class="metric-value">5</div><div class="metric-label">Public Endpoints</div></div>
+            <div class="metric-card"><div class="metric-value">4</div><div class="metric-label">API Tiers</div></div>
+            <div class="metric-card"><div class="metric-value">100</div><div class="metric-label">Batch DIDs</div></div>
+            <div class="metric-card"><div class="metric-value">&lt;1ms</div><div class="metric-label">Auth Latency</div></div>
+        </div>
+    </div>
+
+    <section class="related-features">
+        <div class="container">
+            <h2>Related Features</h2>
+            <div class="related-grid">
+                <a href="/pages/features/sdk" class="related-card"><span class="card-label">Resources</span><h3>SDK (JS / Python)</h3><p>Official SDKs for agent registration, trust queries, DID operations, and bridge integration.</p></a>
+                <a href="/pages/features/trust-scoring" class="related-card"><span class="card-label">Trust &amp; Identity</span><h3>Trust Score System</h3><p>5-pillar behavioral trust with anti-farming, signal decay, and diminishing returns.</p></a>
+                <a href="/pages/features/x402-payments" class="related-card"><span class="card-label">Integrations</span><h3>x402 Payments</h3><p>Trust-gated micropayments for pay-per-request trust queries via USDC.</p></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-cta">
+        <div class="container">
+            <h2>Integrate Trust Into Your Platform</h2>
+            <p>Query agent trust scores from any application with a simple API key.</p>
+            <div class="cta-actions">
+                <a href="/pages/signup" class="btn btn-primary btn-lg">Get Started Free</a>
+                <a href="/pages/docs#api-agents" class="btn btn-outline btn-lg">API Documentation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <p>The identity and trust infrastructure for AI agents. A DatOps product.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/scloud57185/dat-framework" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://x.com/DatOpsAI" aria-label="X">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="/#features">Features</a></li>
+                        <li><a href="/#use-cases">Use Cases</a></li>
+                        <li><a href="/pages/docs">Documentation</a></li>
+                        <li><a href="/pages/pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Developers</h4>
+                    <ul>
+                        <li><a href="/pages/docs#api-agents">API Reference</a></li>
+                        <li><a href="/pages/docs#sdk-javascript">SDK</a></li>
+                        <li><a href="/#demos">Live Demos</a></li>
+                        <li><a href="https://github.com/scloud57185/dat-framework" target="_blank" rel="noopener">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/pages/about">About</a></li>
+                        <li><a href="/pages/blog">Blog</a></li>
+                        <li><a href="/pages/careers">Careers</a></li>
+                        <li><a href="/pages/enterprise#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DatOps, Inc. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="/pages/privacy">Privacy Policy</a>
+                    <a href="/pages/terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=9"></script>
+</body>
+</html>

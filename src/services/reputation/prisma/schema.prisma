@@ -1,0 +1,308 @@
+// ============================================================================
+// DAT Reputation Service - Prisma Schema
+// ============================================================================
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================================
+// Reputation Score Model
+// ============================================================================
+
+model ReputationScore {
+  id                String   @id @default(uuid())
+  agentDid          String   @unique @map("agent_did")
+
+  // Overall Trust Score (0-100)
+  trustScore        Decimal  @map("trust_score") @db.Decimal(5, 2)
+
+  // Component Scores
+  reliabilityScore  Decimal  @map("reliability_score") @db.Decimal(5, 2)
+  performanceScore  Decimal  @map("performance_score") @db.Decimal(5, 2)
+  complianceScore   Decimal  @map("compliance_score") @db.Decimal(5, 2)
+  securityScore     Decimal  @map("security_score") @db.Decimal(5, 2)
+  reportingFidelityScore Decimal @default(50) @map("reporting_fidelity_score") @db.Decimal(5, 2)
+
+  // Interaction Statistics
+  totalInteractions BigInt   @default(0) @map("total_interactions")
+  successfulActions BigInt   @default(0) @map("successful_actions")
+  failedActions     BigInt   @default(0) @map("failed_actions")
+  blockedActions    BigInt   @default(0) @map("blocked_actions")
+
+  // Performance Metrics
+  avgResponseTime   Int?     @map("avg_response_time_ms")
+  p95ResponseTime   Int?     @map("p95_response_time_ms")
+  uptime            Decimal? @map("uptime_percentage") @db.Decimal(5, 2)
+
+  // Trust Signals
+  fraudIncidents    Int      @default(0) @map("fraud_incidents")
+  violations        Int      @default(0)
+  warnings          Int      @default(0)
+
+  // Positive Signals
+  verifiedBy        String[] @map("verified_by")
+  certifications    String[]
+  endorsements      Int      @default(0)
+
+  // Investigation State
+  investigationState String   @default("active") @map("investigation_state")
+  // States: active (normal), investigating (under review), frozen (no score changes), blacklisted (permanent block)
+
+  // Shadow Scoring (used during freeze to track what scores would be if agent weren't frozen)
+  shadowReliability  Decimal?  @map("shadow_reliability") @db.Decimal(5, 2)
+  shadowPerformance  Decimal?  @map("shadow_performance") @db.Decimal(5, 2)
+  shadowCompliance   Decimal?  @map("shadow_compliance") @db.Decimal(5, 2)
+  shadowSecurity     Decimal?  @map("shadow_security") @db.Decimal(5, 2)
+  shadowReportingFidelity Decimal? @map("shadow_reporting_fidelity") @db.Decimal(5, 2)
+  preFreezeScores    Json?     @map("pre_freeze_scores")  // Snapshot: { trustScore, reliability, performance, compliance, security, reportingFidelity }
+  frozenAt           DateTime? @map("frozen_at")
+
+  // Oracle Verification
+  oracleVerificationStatus  String?   @map("oracle_verification_status")  // null, pending, verified, failed
+  lastOracleVerifiedAt      DateTime? @map("last_oracle_verified_at")
+
+  // Activity Watchdog
+  activityTier          String    @default("active") @map("activity_tier")  // active, warning, penalized, dormant
+  lastHeartbeat         DateTime? @map("last_heartbeat")
+  silencePenaltyApplied DateTime? @map("silence_penalty_applied")
+  expectedActivityDays  Int       @default(7) @map("expected_activity_days")
+
+  // Timestamps
+  firstSeen         DateTime @default(now()) @map("first_seen")
+  lastActivity      DateTime @default(now()) @map("last_activity")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  history           ReputationHistory[]
+  signals           TrustSignal[]
+  crossPlatform     CrossPlatformScore[]
+  oracleVerifications OracleVerification[]
+
+  @@map("reputation_scores")
+}
+
+// ============================================================================
+// Reputation History (Time-series)
+// ============================================================================
+
+model ReputationHistory {
+  id              String   @id @default(uuid())
+  agentDid        String   @map("agent_did")
+
+  trustScore      Decimal  @map("trust_score") @db.Decimal(5, 2)
+  reliabilityScore Decimal @map("reliability_score") @db.Decimal(5, 2)
+  performanceScore Decimal @map("performance_score") @db.Decimal(5, 2)
+  complianceScore Decimal  @map("compliance_score") @db.Decimal(5, 2)
+  securityScore   Decimal  @map("security_score") @db.Decimal(5, 2)
+  reportingFidelityScore Decimal @map("reporting_fidelity_score") @db.Decimal(5, 2)
+
+  period          String   // hourly, daily, weekly, monthly
+  periodStart     DateTime @map("period_start")
+  periodEnd       DateTime @map("period_end")
+
+  // Metrics for this period
+  interactions    Int
+  successRate     Decimal  @map("success_rate") @db.Decimal(5, 2)
+  avgResponseTime Int?     @map("avg_response_time_ms")
+
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  reputation      ReputationScore @relation(fields: [agentDid], references: [agentDid])
+
+  @@index([agentDid, periodStart])
+  @@map("reputation_history")
+}
+
+// ============================================================================
+// Trust Signals
+// ============================================================================
+
+model TrustSignal {
+  id          String   @id @default(uuid())
+  agentDid    String   @map("agent_did")
+
+  type        String   // positive, negative, neutral
+  category    String   // verification, performance, compliance, security, fraud
+  source      String   // system, user_report, third_party, automated
+
+  signal      String   // Signal identifier
+  description String?
+  weight      Decimal  @db.Decimal(5, 2) // Impact on score (-1 to 1)
+
+  metadata    Json?
+  evidence    String?  // URL or reference to supporting evidence
+
+  expiresAt   DateTime? @map("expires_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  // Cryptographic audit signature (Ed25519)
+  signature     String?  @db.Text          // "hex_sig:unix_ms:hex_nonce"
+  signedPayload String?  @map("signed_payload") @db.Text  // base64 canonical JSON
+  signerDid     String?  @map("signer_did")               // "did:dat:service:reputation"
+
+  reputation  ReputationScore @relation(fields: [agentDid], references: [agentDid])
+
+  @@index([agentDid, type])
+  @@index([category])
+  @@map("trust_signals")
+}
+
+// ============================================================================
+// Cross-Platform Reputation
+// ============================================================================
+
+model CrossPlatformScore {
+  id          String   @id @default(uuid())
+  agentDid    String   @map("agent_did")
+
+  platform    String   // Platform identifier
+  platformDid String?  @map("platform_did") // Agent's ID on that platform
+
+  trustScore  Decimal  @map("trust_score") @db.Decimal(5, 2)
+  interactions BigInt
+  successRate Decimal  @map("success_rate") @db.Decimal(5, 2)
+
+  verified    Boolean  @default(false)
+  verifiedAt  DateTime? @map("verified_at")
+
+  lastSynced  DateTime @map("last_synced")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  reputation  ReputationScore @relation(fields: [agentDid], references: [agentDid])
+
+  @@unique([agentDid, platform])
+  @@map("cross_platform_scores")
+}
+
+// ============================================================================
+// Reputation Badges & Achievements
+// ============================================================================
+
+model Badge {
+  id          String   @id @default(uuid())
+  agentDid    String   @map("agent_did")
+
+  badgeType   String   @map("badge_type")
+  name        String
+  description String?
+  tier        String?  // bronze, silver, gold, platinum
+
+  earnedAt    DateTime @default(now()) @map("earned_at")
+  expiresAt   DateTime? @map("expires_at")
+
+  criteria    Json?    // Criteria that was met to earn badge
+
+  @@index([agentDid])
+  @@map("badges")
+}
+
+// ============================================================================
+// Reputation Disputes
+// ============================================================================
+
+model ReputationDispute {
+  id          String   @id @default(uuid())
+  agentDid    String   @map("agent_did")
+
+  signalId    String?  @map("signal_id") // Related trust signal
+
+  reason      String
+  evidence    String?
+  status      String   @default("open") // open, reviewing, resolved, rejected
+
+  resolution  String?
+  resolvedBy  String?  @map("resolved_by")
+  resolvedAt  DateTime? @map("resolved_at")
+
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([agentDid, status])
+  @@map("reputation_disputes")
+}
+
+// ============================================================================
+// Oracle Verification (Human-in-the-Loop for Top Agents)
+// ============================================================================
+
+model OracleVerification {
+  id                       String    @id @default(uuid())
+  agentDid                 String    @map("agent_did")
+
+  // Verifier info
+  verifierDid              String    @map("verifier_did")
+  verifierName             String?   @map("verifier_name")
+
+  // Verification details
+  status                   String    @default("pending") // pending, in_progress, passed, failed, expired
+  verificationLevel        String    @default("standard") @map("verification_level") // standard, enhanced
+
+  // Scores at time of verification
+  trustScoreAtVerification Decimal   @map("trust_score_at_verification") @db.Decimal(5, 2)
+  rankAtVerification       Int       @map("rank_at_verification")
+
+  // Verification results
+  findings                 String?
+  evidence                 String?
+  riskFlags                Json?     @map("risk_flags")
+
+  // Lifecycle
+  assignedAt               DateTime  @default(now()) @map("assigned_at")
+  startedAt                DateTime? @map("started_at")
+  completedAt              DateTime? @map("completed_at")
+  expiresAt                DateTime  @map("expires_at")
+
+  createdAt                DateTime  @default(now()) @map("created_at")
+  updatedAt                DateTime  @updatedAt @map("updated_at")
+
+  reputation               ReputationScore @relation(fields: [agentDid], references: [agentDid])
+
+  @@index([agentDid, status])
+  @@index([verifierDid])
+  @@index([status])
+  @@map("oracle_verifications")
+}
+
+// ============================================================================
+// TaaS (Trust as a Service) API Keys
+// External platforms authenticate with these keys to query trust scores.
+// ============================================================================
+
+model TaaSApiKey {
+  id                String    @id @default(uuid())
+
+  // Owner
+  organizationDid   String?   @map("organization_did")
+  ownerEmail        String    @map("owner_email")
+  ownerName         String    @map("owner_name")
+
+  // Key (stored as SHA-256 hash, first 8 chars stored for display)
+  keyHash           String    @unique @map("key_hash")
+  keyPrefix         String    @map("key_prefix")
+
+  // Quota
+  tier              String    @default("free")  // free, starter, pro, enterprise
+  monthlyQuota      Int       @map("monthly_quota")
+  ratePerSecond     Int       @default(10) @map("rate_per_second")
+
+  // Usage
+  currentMonthUsage Int       @default(0) @map("current_month_usage")
+  usageResetAt      DateTime  @map("usage_reset_at")
+
+  // Status
+  enabled           Boolean   @default(true)
+  lastUsedAt        DateTime? @map("last_used_at")
+
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  @@index([keyHash])
+  @@index([organizationDid])
+  @@map("taas_api_keys")
+}

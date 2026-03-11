@@ -1,0 +1,24 @@
+{
+  "name": "@dat/chatbot-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DAT Platform - Secured AI Chatbot Service",
+  "scripts": {
+    "build": "tsc --skipLibCheck",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "cors": "^2.8.5",
+    "axios": "^1.6.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/cors": "^2.8.17",
+    "@types/uuid": "^9.0.7",
+    "tsx": "^4.0.0",
+    "typescript": "^5.3.0"
+  }
+}

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Okta Integration | DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <link rel="stylesheet" href="../../css/style.css?v=24">
+    <link rel="stylesheet" href="../../css/feature-pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header: Two-layer Okta-style -->
+    <header class="site-header">
+        <!-- Layer 1: Utility Bar -->
+        <div class="utility-bar">
+            <div class="container">
+                <div class="utility-left">
+                    <span class="utility-announcement">
+                        DAT Agent is live — multi-agent fleet across Teams, Slack & Telegram.
+                        <a href="/#dat-agent">Learn more &rarr;</a>
+                    </span>
+                </div>
+                <div class="utility-right">
+                    <a href="/pages/docs" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Docs
+                    </a>
+                    <a href="/pages/login" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Layer 2: Floating Pill Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-pill">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <ul class="nav-links">
+                        <li class="has-dropdown">
+                            <a href="/#features">Platform</a>
+                            <div class="mega-dropdown cols-3">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Trust &amp; Identity</h4>
+                                        <a href="/pages/features/trust-scoring">Trust Score System</a>
+                                        <a href="/pages/features/decentralized-identity">Decentralized Identity (DID)</a>
+                                        <a href="/pages/features/zk-identity">ZK-Identity Proofs <span class="badge">New</span></a>
+                                        <a href="/pages/features/scoped-authorization">Scoped Authorization</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Security &amp; Compliance</h4>
+                                        <a href="/pages/features/egress-dlp">Egress DLP</a>
+                                        <a href="/pages/features/anomaly-detection">ML Anomaly Detection</a>
+                                        <a href="/pages/features/audit-trail">Audit Trail</a>
+                                        <a href="/pages/features/cognitive-security">Cognitive Security <span class="badge">New</span></a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Agent Runtime</h4>
+                                        <a href="/pages/features/dynamic-scoping">Dynamic Scoping</a>
+                                        <a href="/pages/features/multi-agent-delegation">Multi-Agent Delegation <span class="badge">New</span></a>
+                                        <a href="/pages/features/proactive-monitoring">Proactive Monitoring <span class="badge">New</span></a>
+                                        <a href="/pages/features/skill-builder">Custom Skill Builder <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/#use-cases">Solutions</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Use Cases</h4>
+                                        <a href="/pages/features/personal-ai">Personal AI Assistant</a>
+                                        <a href="/pages/features/financial-agents">Financial Agents</a>
+                                        <a href="/pages/features/healthcare-ai">Healthcare AI</a>
+                                        <a href="/pages/features/enterprise-automation">Enterprise Automation</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Integrations</h4>
+                                        <a href="/pages/features/okta-integration">Okta Integration</a>
+                                        <a href="/pages/features/erc8004-bridge">ERC-8004 Bridge <span class="badge">New</span></a>
+                                        <a href="/pages/features/x402-payments">x402 Payments <span class="badge">New</span></a>
+                                        <a href="/pages/features/mcp-tool-servers">MCP Tool Servers <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/pages/docs">Developers</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Resources</h4>
+                                        <a href="/pages/docs">Documentation</a>
+                                        <a href="/pages/features/taas-api">API Reference (TaaS)</a>
+                                        <a href="/#demos">Live Demos</a>
+                                        <a href="/pages/features/sdk">SDK (JS / Python)</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Open Source</h4>
+                                        <a href="https://github.com/scloud57185/dat-framework" target="_blank" rel="noopener">GitHub</a>
+                                        <a href="/pages/compare">Compare Platforms</a>
+                                        <a href="/#architecture">Architecture</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="/pages/registry">Trust Registry</a></li>
+                        <li><a href="/pages/enterprise">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="nav-actions">
+                    <a href="/pages/signup" class="btn btn-primary nav-cta">Get Started Free</a>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Feature Hero -->
+    <section class="feature-hero">
+        <div class="hero-bg">
+            <div class="grid-pattern"></div>
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+        </div>
+        <div class="container">
+            <div class="feature-breadcrumb">
+                <a href="/">Home</a>
+                <span class="separator">&#9656;</span>
+                <a href="/#use-cases">Solutions</a>
+                <span class="separator">&#9656;</span>
+                <span>Okta Integration</span>
+            </div>
+            <div class="feature-hero-content">
+                <span class="section-label">Integrations</span>
+                <h1>Okta <span class="gradient-text">Trust Integration</span></h1>
+                <p class="feature-subtitle">
+                    Map Okta System Log events to DAT trust signals. Query trust scores for policy
+                    decisions. Bridge enterprise IAM with behavioral trust&mdash;so your identity
+                    provider knows not just who an agent is, but how it behaves.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: Event Hook Receiver -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Your Okta Events, Our Trust Signals</h2>
+                <p>Nine Okta System Log event types automatically mapped to DAT's behavioral trust model.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>Identity Events Become Trust Evidence</h3>
+                    <p>
+                        Every time an agent authenticates through Okta&mdash;successful MFA, failed sign-on,
+                        account lockout, threat detection&mdash;DAT captures that event and converts it into
+                        a weighted trust signal. No manual mapping. No custom code. Connect your Okta Event
+                        Hook and trust scores update in real time.
+                    </p>
+                    <ul>
+                        <li><strong>Session Start / MFA / SSO</strong> &mdash; Mapped to success signals. Agents earn trust through proper authentication</li>
+                        <li><strong>Sign-On Failure / Token Revoke</strong> &mdash; Mapped to failure signals. Repeated failures degrade reliability scores</li>
+                        <li><strong>Account Lockout / Unauthorized Access</strong> &mdash; Mapped to violation signals. Compliance and security pillars impacted</li>
+                        <li><strong>Threat Detected</strong> &mdash; Mapped to fraud signals. Triggers immediate investigation with shadow scoring</li>
+                        <li><strong>Lifecycle Deactivate</strong> &mdash; Mapped to blocked signals. Decommissioned agents lose access immediately</li>
+                    </ul>
+                    <p>
+                        Every signal carries full Okta attribution: event type, event ID, severity, outcome,
+                        and actor display name. Your audit trail traces every trust change back to the
+                        exact Okta event that caused it.
+                    </p>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>Okta Event -> DAT Signal Mapping
+==============================
+
+Okta Event           | DAT Signal
+---------------------|----------
+user.session.start   | success
+auth_via_mfa         | success
+sso                  | success
+sign_on.fail         | failure
+token.revoke         | failure
+account.lock         | violation
+unauth_app_access    | violation
+threat.detected      | fraud
+lifecycle.deactivate | blocked
+
+Signal Metadata:
+{
+  source: "third_party",
+  integration: "okta",
+  oktaEventType: "user.session.start",
+  oktaEventId: "tev123abc",
+  oktaSeverity: "INFO",
+  oktaOutcome: "SUCCESS",
+  actorDisplayName: "Agent-7B",
+  pillar: "reliability",
+  timestamp: "2026-03-04T..."
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Trust Query API -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Trust-Informed Policy Decisions</h2>
+                <p>Query DAT trust scores from your Okta workflows to make smarter access control decisions.</p>
+            </div>
+            <div class="feature-grid reversed">
+                <div class="feature-text">
+                    <h3>Four Trust Tiers for Adaptive Access</h3>
+                    <p>
+                        Okta tells you who an agent is. DAT tells you whether to trust it right now.
+                        Query the trust API from your Okta policies to get tier-based recommendations
+                        that translate behavioral trust into actionable access decisions&mdash;from
+                        full access to complete denial.
+                    </p>
+                    <ul>
+                        <li><strong>Allow (85-100)</strong> &mdash; Agent has earned full access. Proceed without additional checks</li>
+                        <li><strong>Monitor (70-84)</strong> &mdash; Agent is trustworthy but watch for anomalies. Log all actions</li>
+                        <li><strong>Step-Up Authentication (50-69)</strong> &mdash; Require additional verification before granting access</li>
+                        <li><strong>Deny (0-49)</strong> &mdash; Trust too low. Block access and alert the security team</li>
+                    </ul>
+                    <p>
+                        Batch queries support up to 100 DIDs in a single request, and Redis-cached DID
+                        mappings ensure sub-millisecond lookups from Okta actor IDs to DAT agent identities.
+                    </p>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>Trust Query API
+==============================
+
+GET /gateway/okta/trust/:agentDid
+
+Response:
+{
+  "trustScore": 82.4,
+  "tier": "allow_with_monitoring",
+  "recommendation": "monitor",
+  "pillars": {
+    "reliability": 85,
+    "performance": 78,
+    "compliance": 90,
+    "security": 72,
+    "reportingFidelity": 80
+  }
+}
+
+Batch Query (up to 100 DIDs):
+POST /gateway/okta/trust/batch
+{
+  "agentDids": [
+    "did:dat:testnet:agent_abc",
+    "did:dat:testnet:agent_def",
+    ...
+  ]
+}
+
+DID Mapping (Redis):
+  Okta Actor ID <-> DAT Agent DID
+  Bidirectional lookup
+  Sub-millisecond resolution</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Live Pipeline -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Proven in Production</h2>
+                <p>The full pipeline has been verified on a live Okta tenant&mdash;from login event to on-chain reputation.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>From Okta Login to Ethereum in Under 5 Minutes</h3>
+                    <p>
+                        This is not a demo. A real Okta tenant with a verified Event Hook feeds live
+                        authentication events into DAT's trust pipeline. The result: a user logs into
+                        Okta, DAT records the trust signal, recalculates the agent's score, and the
+                        ERC-8004 bridge syncs the updated reputation to the Sepolia blockchain.
+                    </p>
+                    <ul>
+                        <li><strong>Event Hook Verified</strong> &mdash; One-time verification challenge completed on live Okta tenant</li>
+                        <li><strong>4 Events Subscribed</strong> &mdash; MFA factor activated, user sign-in attempt, account unlock, user risk detected</li>
+                        <li><strong>DID Mapping Registered</strong> &mdash; Okta actor ID linked to DAT agent DID in Redis</li>
+                        <li><strong>Full Pipeline Proven</strong> &mdash; Okta login &rarr; gateway &rarr; reputation signal &rarr; trust score &rarr; ERC-8004 bridge &rarr; Sepolia transaction</li>
+                    </ul>
+                    <p>
+                        For enterprises, this means your Okta investment becomes more valuable.
+                        Authentication events that were previously just audit logs now actively shape
+                        your agents' capabilities and on-chain identity.
+                    </p>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>Live Pipeline (Verified)
+==============================
+
+1. User logs into Okta
+   Event: user.session.start
+   Outcome: SUCCESS
+
+2. Okta Event Hook fires
+   POST /gateway/okta/hooks/events
+   Authorization: Bearer {secret}
+
+3. Gateway resolves actor DID
+   Redis: dat:okta:mapping:{id}
+   -> did:dat:testnet:agent_abc
+
+4. Signal forwarded to reputation
+   POST /api/v1/reputation/signal
+   Type: action_success
+   Source: third_party
+   Description: "Okta:
+     user.session.start (SUCCESS)"
+
+5. Trust score recalculated
+   Score: 55.0 -> 59.42
+
+6. ERC-8004 bridge detects change
+   delta >= 5 -> sync triggered
+
+7. Sepolia transaction mined
+   tx: 0xd1d52310...
+   Score on-chain: 5942 (uint256)
+
+Total time: < 5 minutes</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="feature-metrics">
+                <div class="metric-card">
+                    <div class="metric-value">9</div>
+                    <div class="metric-label">Event Types</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">4</div>
+                    <div class="metric-label">Trust Tiers</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">100</div>
+                    <div class="metric-label">Batch DIDs</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">Live</div>
+                    <div class="metric-label">Verified</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Features -->
+    <section class="related-features">
+        <div class="container">
+            <h2>Related Features</h2>
+            <div class="related-grid">
+                <a href="/pages/features/erc8004-bridge" class="related-card">
+                    <span class="card-label">Integrations</span>
+                    <h3>ERC-8004 Bridge</h3>
+                    <p>Trust scores from Okta events sync to Ethereum via the ERC-8004 bridge, giving your agents verifiable on-chain reputation.</p>
+                </a>
+                <a href="/pages/features/x402-payments" class="related-card">
+                    <span class="card-label">Integrations</span>
+                    <h3>x402 Payments</h3>
+                    <p>Trust tiers from Okta integration directly determine pay-per-request pricing. Higher trust from consistent authentication means lower costs.</p>
+                </a>
+                <a href="/pages/features/trust-scoring" class="related-card">
+                    <span class="card-label">Trust &amp; Identity</span>
+                    <h3>Trust Score System</h3>
+                    <p>Okta events feed into DAT's 5-pillar trust model, where they combine with behavioral signals for a complete trust picture.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="feature-cta">
+        <div class="container">
+            <h2>Connect Okta to Behavioral Trust</h2>
+            <p>Your identity provider already knows who your agents are. Now give it the intelligence to know how much to trust them.</p>
+            <div class="cta-actions">
+                <a href="/pages/signup" class="btn btn-primary btn-lg">Get Started Free</a>
+                <a href="/pages/docs" class="btn btn-outline btn-lg">Read the Docs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <p>The identity and trust infrastructure for AI agents. A DatOps product.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/scloud57185/dat-framework" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://x.com/DatOpsAI" aria-label="X">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="/#features">Features</a></li>
+                        <li><a href="/#use-cases">Use Cases</a></li>
+                        <li><a href="/pages/docs">Documentation</a></li>
+                        <li><a href="/pages/pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Developers</h4>
+                    <ul>
+                        <li><a href="/pages/docs#api-agents">API Reference</a></li>
+                        <li><a href="/pages/docs#sdk-javascript">SDK</a></li>
+                        <li><a href="/#demos">Live Demos</a></li>
+                        <li><a href="https://github.com/scloud57185/dat-framework" target="_blank" rel="noopener">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/pages/about">About</a></li>
+                        <li><a href="/pages/blog">Blog</a></li>
+                        <li><a href="/pages/careers">Careers</a></li>
+                        <li><a href="/pages/enterprise#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DatOps, Inc. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="/pages/privacy">Privacy Policy</a>
+                    <a href="/pages/terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=9"></script>
+</body>
+</html>

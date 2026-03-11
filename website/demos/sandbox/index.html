@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trust-Adaptive Sandbox Simulator | DAT Demo</title>
+  <meta name="description" content="Interactive demo showing how DAT dynamically adjusts AI agent sandbox permissions based on real-time trust scores.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+  <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <a href="/" class="header-logo">
+        <img src="/images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+        <span>DAT Framework</span>
+      </a>
+      <div class="header-divider"></div>
+      <span class="header-title">Trust-Adaptive Sandbox Simulator</span>
+    </div>
+    <div class="header-right">
+      <a href="/demos/governance/" class="header-link">Governance</a>
+      <a href="/demos/" class="header-link">All Demos</a>
+      <a href="/" class="header-link">Home</a>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Layout -->
+  <main class="main-container">
+
+    <!-- Left Panel: Agent -->
+    <aside class="agent-panel">
+      <button class="create-agent-btn" id="createAgentBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Create Sandbox Agent
+      </button>
+
+      <!-- Agent Identity -->
+      <div class="card" id="agentCard" style="display:none;">
+        <div class="card-header"><h3>Agent Identity</h3></div>
+        <div class="card-body agent-identity">
+          <div class="agent-name" id="agentName">—</div>
+          <div class="agent-did" id="agentDid" title="Click to copy">—</div>
+        </div>
+      </div>
+
+      <!-- Trust Score -->
+      <div class="card" id="trustCard" style="display:none;">
+        <div class="card-header"><h3>Trust Score</h3></div>
+        <div class="card-body">
+          <div class="trust-score-display">
+            <div class="trust-score-number" id="trustScoreNumber">—</div>
+            <div class="trust-score-label">Trust Score</div>
+            <div class="trust-score-bar">
+              <div class="trust-score-bar-fill" id="trustScoreBar" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="component-bars" style="margin-top:1rem;">
+            <div class="component-item">
+              <span class="component-label">Reliability</span>
+              <div class="component-bar"><div class="component-bar-fill" id="barReliability" style="width:0%"></div></div>
+              <span class="component-value" id="valReliability">—</span>
+            </div>
+            <div class="component-item">
+              <span class="component-label">Performance</span>
+              <div class="component-bar"><div class="component-bar-fill" id="barPerformance" style="width:0%"></div></div>
+              <span class="component-value" id="valPerformance">—</span>
+            </div>
+            <div class="component-item">
+              <span class="component-label">Compliance</span>
+              <div class="component-bar"><div class="component-bar-fill" id="barCompliance" style="width:0%"></div></div>
+              <span class="component-value" id="valCompliance">—</span>
+            </div>
+            <div class="component-item">
+              <span class="component-label">Security</span>
+              <div class="component-bar"><div class="component-bar-fill" id="barSecurity" style="width:0%"></div></div>
+              <span class="component-value" id="valSecurity">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sandbox Level -->
+      <div class="card" id="levelCard" style="display:none;">
+        <div class="card-header"><h3>Sandbox Level</h3></div>
+        <div class="card-body">
+          <div class="sandbox-level-badge" id="levelBadge">
+            <span class="level-icon" id="levelIcon">—</span>
+            <div class="level-info">
+              <span class="level-name" id="levelName">—</span>
+              <span class="level-range" id="levelRange">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Presets -->
+      <div class="card" id="presetsCard" style="display:none;">
+        <div class="card-header"><h3>Jump to Trust Level</h3></div>
+        <div class="card-body">
+          <div class="preset-buttons">
+            <button class="preset-btn preset-strict" data-preset="15">15%</button>
+            <button class="preset-btn preset-low" data-preset="30">30%</button>
+            <button class="preset-btn preset-mid" data-preset="50">50%</button>
+            <button class="preset-btn preset-high" data-preset="70">70%</button>
+            <button class="preset-btn preset-max" data-preset="90">90%</button>
+          </div>
+          <input type="range" class="trust-slider" id="trustSlider" min="0" max="100" value="50">
+        </div>
+      </div>
+
+      <!-- Badges -->
+      <div class="card" id="badgesCard" style="display:none;">
+        <div class="card-header"><h3>Badges Earned</h3></div>
+        <div class="card-body">
+          <div class="badges-list" id="badgesList">
+            <span class="empty-state" style="font-size:0.75rem;">No badges yet</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Panel: Sandbox -->
+    <section class="sandbox-area">
+
+      <!-- Sandbox Zone Visualization -->
+      <div class="card">
+        <div class="card-header"><h3>Sandbox Environment</h3></div>
+        <div class="card-body">
+          <div class="sandbox-zone" id="sandboxZone">
+            <div id="zoneContent">
+              <div class="empty-state">
+                <div class="empty-state-icon">&#x1f512;</div>
+                <p>Create an agent to enter the sandbox</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Action Simulation -->
+      <div class="card" id="simCard" style="display:none;">
+        <div class="card-header">
+          <h3>Live Action Simulation</h3>
+          <button class="sim-auto-btn" id="simAutoBtn" title="Auto-run random actions">Auto</button>
+        </div>
+        <div class="card-body">
+          <div class="sim-output" id="simOutput">
+            <div class="empty-state" style="font-size:0.8rem;">Actions will be simulated here</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Capabilities -->
+      <div class="card" id="capCard" style="display:none;">
+        <div class="card-header"><h3>Agent Capabilities</h3></div>
+        <div class="card-body">
+          <div class="capability-grid" id="capabilityGrid"></div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="card" id="actionsCard" style="display:none;">
+        <div class="card-header"><h3>Trigger Events</h3></div>
+        <div class="card-body">
+          <div class="action-buttons">
+            <button class="action-btn success" data-event="action_success" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+              Success
+            </button>
+            <button class="action-btn failure" data-event="action_failure" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              Failure
+            </button>
+            <button class="action-btn verification" data-event="verification" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5.5 3.4 10.7 8 12 4.6-1.3 8-6.5 8-12V6l-8-4z"/></svg>
+              Verify
+            </button>
+            <button class="action-btn violation" data-event="violation" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01M10.29 3.86l-8.6 14.86A1 1 0 002.56 20h18.88a1 1 0 00.87-1.5L13.71 3.86a1 1 0 00-1.42-.22 1 1 0 00-.22.22z"/></svg>
+              Violation
+            </button>
+            <button class="action-btn fraud" data-event="fraud" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+              Fraud
+            </button>
+            <button class="action-btn recovery" data-event="recovery" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+              Recovery
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event Timeline -->
+      <div class="card" id="timelineCard" style="display:none;">
+        <div class="card-header"><h3>Event Timeline</h3></div>
+        <div class="card-body">
+          <div class="event-timeline" id="eventTimeline">
+            <div class="empty-state" style="font-size:0.8rem;">Events will appear here</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Right Panel: Activity + API -->
+    <aside class="right-panel">
+
+      <!-- Activity Log -->
+      <div class="card">
+        <div class="card-header"><h3>Activity Log</h3></div>
+        <div class="card-body">
+          <div class="activity-log" id="activityLog">
+            <div class="empty-state" style="font-size:0.75rem;">Waiting for agent...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SDK Code Example -->
+      <div class="card" id="sdkCard" style="display:none;">
+        <div class="card-header"><h3>SDK Integration</h3></div>
+        <div class="card-body">
+          <pre class="sdk-code" id="sdkCode"></pre>
+        </div>
+      </div>
+
+      <!-- Developer Mode -->
+      <div class="card">
+        <div class="dev-toggle">
+          <span class="dev-toggle-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Developer Mode
+          </span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="devModeToggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- API Inspector -->
+      <div class="card api-inspector" id="apiInspector">
+        <div class="card-header"><h3>API Inspector</h3></div>
+        <div class="card-body">
+          <div class="api-log" id="apiLog">
+            <div class="empty-state" style="font-size:0.7rem;">API calls appear here</div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- Benefits Section -->
+  <div class="demo-cta-section" style="padding-bottom:0;">
+    <div class="benefits-card">
+      <h3>Why Trust-Adaptive Sandboxing?</h3>
+      <p class="benefits-lead">Unlike static sandboxes (microVMs, WASM, gVisor), DAT adapts in real-time: low trust = maximum isolation to prevent damage. High trust + clean behavior = productive execution. No manual reconfiguration needed.</p>
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <div class="benefit-icon">&#x1f9e0;</div>
+          <div class="benefit-label">Policy Brain</div>
+          <div class="benefit-desc">DAT decides <em>when</em> to tighten or relax. Layer on top of Firecracker, gVisor, or any execution environment.</div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">&#x1f4c8;</div>
+          <div class="benefit-label">Dynamic Boundaries</div>
+          <div class="benefit-desc">Sandbox levels shift automatically based on behavior. Agents earn their way to higher access through consistent performance.</div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">&#x1f6e1;&#xfe0f;</div>
+          <div class="benefit-label">Identity-First</div>
+          <div class="benefit-desc">Every sandbox decision backed by verified DID + reputation score. No anonymous processes get elevated access.</div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">&#x1f4b0;</div>
+          <div class="benefit-label">Skin in the Game</div>
+          <div class="benefit-desc">Escrow bonds tied to sandbox levels. Bad behavior = slashed bonds. Economic accountability that static sandboxes lack.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Section -->
+  <div class="demo-cta-section">
+    <div class="cta-card">
+      <div class="cta-text">
+        <h3>Try Adaptive Sandboxing in Your Agent</h3>
+        <p>Integrate trust-aware sandbox levels with the DAT SDK. Full architecture docs, API reference, and enterprise pilot available.</p>
+      </div>
+      <div class="cta-links">
+        <a href="/pages/docs" class="cta-link primary">Get the SDK</a>
+        <a href="/pages/docs" class="cta-link secondary">Architecture Docs</a>
+        <a href="/#demos" class="cta-link secondary">More Demos</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="sandbox.js?v=2"></script>
+</body>
+</html>

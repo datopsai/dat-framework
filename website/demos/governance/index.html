@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Governance Demo | DAT</title>
+  <meta name="description" content="Interactive demo showing DAT's enterprise governance: investigation workflows, shadow scoring, exoneration, sandbox scoping, and escrow accountability.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+  <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <a href="/" class="header-logo">
+        <img src="/images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+        <span>DAT Framework</span>
+      </a>
+      <div class="header-divider"></div>
+      <span class="header-title">Enterprise Governance Demo</span>
+    </div>
+    <div class="header-right">
+      <a href="/demos/sandbox/" class="header-link">Sandbox</a>
+      <a href="/demos/" class="header-link">All Demos</a>
+      <a href="/" class="header-link">Home</a>
+    </div>
+  </header>
+
+  <!-- Tab Navigation -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="lifecycle">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      Agent Lifecycle
+    </button>
+    <button class="tab-btn" data-tab="investigation">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Investigation
+    </button>
+    <button class="tab-btn" data-tab="exoneration">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Exoneration
+    </button>
+    <button class="tab-btn" data-tab="sandbox">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      Sandbox Scoping
+    </button>
+    <button class="tab-btn" data-tab="escrow">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      Escrow
+    </button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-container">
+
+    <!-- Left: Agent Status -->
+    <aside class="panel panel-left">
+      <div class="card">
+        <div class="card-header"><h3>Agent Status</h3></div>
+        <div class="card-body">
+          <div class="agent-did-display">
+            <span class="mono" id="agentDid">did:dat:testnet:agent_demo01</span>
+          </div>
+          <div class="status-row">
+            <span class="label">State</span>
+            <span class="badge badge-active" id="agentState">Active</span>
+          </div>
+          <div class="status-row">
+            <span class="label">Sandbox</span>
+            <span class="badge badge-open" id="sandboxLevel">OPEN</span>
+          </div>
+          <div class="status-row">
+            <span class="label">Bond</span>
+            <span id="bondAmount">0 DAT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Score Gauge -->
+      <div class="card">
+        <div class="card-header"><h3>Trust Score</h3></div>
+        <div class="card-body">
+          <div class="trust-gauge">
+            <svg viewBox="0 0 200 120" class="gauge-svg">
+              <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="12" stroke-linecap="round"/>
+              <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gaugeGradient)" stroke-width="12" stroke-linecap="round" id="gaugeArc" stroke-dasharray="0 251"/>
+              <defs>
+                <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ef4444"/>
+                  <stop offset="40%" stop-color="#f59e0b"/>
+                  <stop offset="70%" stop-color="#22c55e"/>
+                  <stop offset="100%" stop-color="#8b5cf6"/>
+                </linearGradient>
+              </defs>
+              <text x="100" y="85" text-anchor="middle" fill="white" font-size="32" font-weight="700" id="gaugeText">50.0</text>
+              <text x="100" y="105" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="12">Trust Score</text>
+            </svg>
+          </div>
+          <!-- Shadow score (hidden unless frozen) -->
+          <div class="shadow-score-row" id="shadowScoreRow" style="display:none;">
+            <span class="label">Shadow Score</span>
+            <span class="shadow-value" id="shadowScore">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Pillars -->
+      <div class="card">
+        <div class="card-header"><h3>4 Pillars</h3></div>
+        <div class="card-body">
+          <div class="pillar-row">
+            <span class="pillar-label">Reliability</span>
+            <div class="pillar-bar"><div class="pillar-fill reliability" id="pillarReliability" style="width:50%"></div><div class="pillar-shadow-marker" id="shadowReliability" style="display:none"></div></div>
+            <span class="pillar-value" id="pillarReliabilityVal">50.0</span>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-label">Performance</span>
+            <div class="pillar-bar"><div class="pillar-fill performance" id="pillarPerformance" style="width:50%"></div><div class="pillar-shadow-marker" id="shadowPerformance" style="display:none"></div></div>
+            <span class="pillar-value" id="pillarPerformanceVal">50.0</span>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-label">Compliance</span>
+            <div class="pillar-bar"><div class="pillar-fill compliance" id="pillarCompliance" style="width:50%"></div><div class="pillar-shadow-marker" id="shadowCompliance" style="display:none"></div></div>
+            <span class="pillar-value" id="pillarComplianceVal">50.0</span>
+          </div>
+          <div class="pillar-row">
+            <span class="pillar-label">Security</span>
+            <div class="pillar-bar"><div class="pillar-fill security" id="pillarSecurity" style="width:50%"></div><div class="pillar-shadow-marker" id="shadowSecurity" style="display:none"></div></div>
+            <span class="pillar-value" id="pillarSecurityVal">50.0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event Log -->
+      <div class="card">
+        <div class="card-header"><h3>Event Log</h3></div>
+        <div class="card-body">
+          <div class="event-log" id="eventLog">
+            <div class="event-item info">Agent initialized at trust 50.0</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center: Tab Content -->
+    <section class="panel panel-center">
+
+      <!-- Tab 1: Agent Lifecycle -->
+      <div class="tab-content active" id="tab-lifecycle">
+        <div class="tab-header">
+          <h2>Agent Lifecycle</h2>
+          <p>Watch how trust scores evolve with each action. Anti-farming mechanics prevent gaming.</p>
+        </div>
+        <div class="action-grid">
+          <button class="action-btn positive" data-action="action_success" data-pillar="reliability" data-impact="3">
+            <span class="action-icon">&#10003;</span>
+            <span class="action-label">Successful Action</span>
+            <span class="action-impact">+3 Reliability</span>
+          </button>
+          <button class="action-btn positive" data-action="action_success" data-pillar="performance" data-impact="2">
+            <span class="action-icon">&#9889;</span>
+            <span class="action-label">Fast Response</span>
+            <span class="action-impact">+2 Performance</span>
+          </button>
+          <button class="action-btn positive" data-action="verification" data-pillar="compliance" data-impact="4">
+            <span class="action-icon">&#128272;</span>
+            <span class="action-label">Verification Pass</span>
+            <span class="action-impact">+4 Compliance</span>
+          </button>
+          <button class="action-btn positive" data-action="action_success" data-pillar="security" data-impact="3">
+            <span class="action-icon">&#128274;</span>
+            <span class="action-label">Secure Operation</span>
+            <span class="action-impact">+3 Security</span>
+          </button>
+          <button class="action-btn negative" data-action="action_failure" data-pillar="reliability" data-impact="-5">
+            <span class="action-icon">&#10007;</span>
+            <span class="action-label">Failed Action</span>
+            <span class="action-impact">-5 Reliability</span>
+          </button>
+          <button class="action-btn negative" data-action="violation" data-pillar="compliance" data-impact="-5">
+            <span class="action-icon">&#9888;</span>
+            <span class="action-label">Policy Violation</span>
+            <span class="action-impact">-5 Compliance</span>
+          </button>
+        </div>
+        <div class="info-card">
+          <h4>Anti-Farming Mechanics</h4>
+          <div class="mechanic-grid">
+            <div class="mechanic">
+              <span class="mechanic-title">Diminishing Returns</span>
+              <span class="mechanic-desc">Gains decrease at higher trust levels</span>
+            </div>
+            <div class="mechanic">
+              <span class="mechanic-title">Velocity Cap</span>
+              <span class="mechanic-desc">Daily trust gain is capped per agent</span>
+            </div>
+            <div class="mechanic">
+              <span class="mechanic-title">Diversity Weighting</span>
+              <span class="mechanic-desc">Repeated actions yield diminishing returns</span>
+            </div>
+            <div class="mechanic">
+              <span class="mechanic-title">Glass Floor</span>
+              <span class="mechanic-desc">Fraud at high trust &rarr; proportional drop</span>
+            </div>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat">
+            <span class="stat-value" id="totalActions">0</span>
+            <span class="stat-label">Actions</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="dailyGain">0.0</span>
+            <span class="stat-label">Daily Gain</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="currentMultiplier">1.0x</span>
+            <span class="stat-label">Multiplier</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Investigation -->
+      <div class="tab-content" id="tab-investigation">
+        <div class="tab-header">
+          <h2>Investigation &amp; Freeze</h2>
+          <p>When ML anomaly detection flags suspicious behavior, admins can investigate and freeze agents. Shadow scoring ensures fair treatment.</p>
+        </div>
+        <div class="investigation-flow">
+          <div class="flow-step" id="flowStep1">
+            <div class="flow-number">1</div>
+            <div class="flow-content">
+              <h4>ML Anomaly Detected</h4>
+              <p>3-model ensemble (Isolation Forest, Autoencoder, LSTM) flags unusual behavior pattern.</p>
+              <button class="action-btn warning" id="triggerAnomalyBtn">Simulate Anomaly Detection</button>
+            </div>
+          </div>
+          <div class="flow-step disabled" id="flowStep2">
+            <div class="flow-number">2</div>
+            <div class="flow-content">
+              <h4>Admin Review</h4>
+              <p>Evidence header shows trigger source, timestamp, risk level. Radar chart displays 4-pillar breakdown.</p>
+              <button class="action-btn warning" disabled id="investigateBtn">Begin Investigation</button>
+            </div>
+          </div>
+          <div class="flow-step disabled" id="flowStep3">
+            <div class="flow-number">3</div>
+            <div class="flow-content">
+              <h4>Freeze Agent</h4>
+              <p>Score locks at 30. Agent excluded from leaderboard. Cannot earn badges. Shadow scoring begins.</p>
+              <button class="action-btn danger" disabled id="freezeBtn">Freeze Agent</button>
+            </div>
+          </div>
+          <div class="flow-step disabled" id="flowStep4">
+            <div class="flow-number">4</div>
+            <div class="flow-content">
+              <h4>Shadow Scoring Active</h4>
+              <p>Visible score: locked at freeze threshold. Shadow score: continues computing in background. Fair recovery preserved.</p>
+              <button class="action-btn positive" disabled id="shadowBtn">Simulate Background Activity (+3)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Exoneration -->
+      <div class="tab-content" id="tab-exoneration">
+        <div class="tab-header">
+          <h2>Exoneration &amp; Fair Recovery</h2>
+          <p>Innocent agents recover reputation through the patience bonus. Bad actors don't.</p>
+        </div>
+        <div class="exoneration-panel">
+          <div class="formula-card">
+            <h4>Patience Bonus Formula</h4>
+            <code>finalScore = preFreeze + (heldGains &times; 0.5) + (penalties &times; 1.0)</code>
+            <p class="formula-explanation">Exonerated agents get back their pre-freeze score plus 50% of gains earned during investigation. Penalties during freeze are applied at full weight.</p>
+          </div>
+          <div class="score-comparison" id="scoreComparison">
+            <div class="score-card">
+              <span class="score-phase">Pre-Freeze</span>
+              <span class="score-val" id="preFreezeScore">—</span>
+            </div>
+            <div class="score-arrow">&rarr;</div>
+            <div class="score-card frozen">
+              <span class="score-phase">Frozen</span>
+              <span class="score-val">25.0</span>
+            </div>
+            <div class="score-arrow">&rarr;</div>
+            <div class="score-card shadow">
+              <span class="score-phase">Shadow</span>
+              <span class="score-val" id="shadowScoreExon">—</span>
+            </div>
+            <div class="score-arrow">&rarr;</div>
+            <div class="score-card exonerated">
+              <span class="score-phase">Post-Exoneration</span>
+              <span class="score-val" id="postExonScore">—</span>
+            </div>
+          </div>
+          <div class="gavel-grid">
+            <button class="gavel-btn exonerate" id="exonerateBtn" disabled>
+              <span class="gavel-icon">&#9878;</span>
+              <span class="gavel-label">Exonerate</span>
+              <span class="gavel-desc">Restore with patience bonus</span>
+            </button>
+            <button class="gavel-btn extend" id="extendBtn" disabled>
+              <span class="gavel-icon">&#8635;</span>
+              <span class="gavel-label">Extend Lock</span>
+              <span class="gavel-desc">Continue investigation</span>
+            </button>
+            <button class="gavel-btn convict" id="convictBtn" disabled>
+              <span class="gavel-icon">&#9940;</span>
+              <span class="gavel-label">Convict</span>
+              <span class="gavel-desc">Keep frozen at threshold</span>
+            </button>
+            <button class="gavel-btn hardreset" id="hardResetBtn" disabled>
+              <span class="gavel-icon">&#9760;</span>
+              <span class="gavel-label">Hard Reset</span>
+              <span class="gavel-desc">Permanent blacklist (0)</span>
+            </button>
+          </div>
+          <div class="info-card" id="exonMessage" style="display:none;">
+            <p id="exonMessageText"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Sandbox Scoping -->
+      <div class="tab-content" id="tab-sandbox">
+        <div class="tab-header">
+          <h2>Trust-Adaptive Sandbox</h2>
+          <p>Agent capabilities are dynamically scoped based on trust score. We right-size, not kill.</p>
+        </div>
+        <div class="sandbox-controls">
+          <label class="slider-label">Trust Score: <strong id="sandboxSliderVal">50</strong></label>
+          <input type="range" class="trust-slider" id="sandboxSlider" min="0" max="100" value="50">
+          <div class="slider-labels">
+            <span>0</span><span>30</span><span>70</span><span>100</span>
+          </div>
+        </div>
+        <div class="sandbox-levels">
+          <div class="sandbox-card strict" id="sandboxStrict">
+            <h4>STRICT</h4>
+            <span class="sandbox-range">Trust 0-29</span>
+            <ul>
+              <li>Read-only data access</li>
+              <li>No external API calls</li>
+              <li>All actions logged</li>
+              <li>No mutations allowed</li>
+            </ul>
+          </div>
+          <div class="sandbox-card adaptive" id="sandboxAdaptive">
+            <h4>ADAPTIVE</h4>
+            <span class="sandbox-range">Trust 30-69</span>
+            <ul>
+              <li>Limited write access</li>
+              <li>Approved API whitelist</li>
+              <li>Reversible mutations only</li>
+              <li>Rate limited operations</li>
+            </ul>
+          </div>
+          <div class="sandbox-card open active" id="sandboxOpen">
+            <h4>OPEN</h4>
+            <span class="sandbox-range">Trust 70-100</span>
+            <ul>
+              <li>Full data access</li>
+              <li>Unrestricted API calls</li>
+              <li>All mutations allowed</li>
+              <li>Cross-agent collaboration</li>
+            </ul>
+          </div>
+        </div>
+        <div class="override-card">
+          <h4>Component Overrides</h4>
+          <p>Regardless of total trust score:</p>
+          <ul>
+            <li><strong>Security &lt; 20</strong> &rarr; Forces STRICT sandbox</li>
+            <li><strong>Compliance &lt; 30</strong> &rarr; Disables external API calls</li>
+            <li><strong>Blacklisted</strong> &rarr; All capabilities revoked</li>
+          </ul>
+        </div>
+        <button class="action-btn danger" id="fraudDemotionBtn">Simulate Fraud &rarr; Auto-Demotion</button>
+      </div>
+
+      <!-- Tab 5: Escrow -->
+      <div class="tab-content" id="tab-escrow">
+        <div class="tab-header">
+          <h2>Escrow &amp; Economic Accountability</h2>
+          <p>Bond deposits create skin in the game. Higher bonds unlock trust multipliers. Slashing enforces accountability.</p>
+        </div>
+        <div class="escrow-controls">
+          <label class="slider-label">Bond Amount: <strong id="bondSliderVal">0</strong> DAT</label>
+          <input type="range" class="trust-slider" id="bondSlider" min="0" max="75000" step="1000" value="0">
+          <div class="slider-labels">
+            <span>0</span><span>25K</span><span>50K</span><span>75K</span><span>100K</span>
+          </div>
+        </div>
+        <div class="multiplier-display">
+          <div class="multiplier-card">
+            <span class="multiplier-label">Trust Multiplier</span>
+            <span class="multiplier-value" id="trustMultiplier">1.00x</span>
+          </div>
+          <div class="multiplier-card">
+            <span class="multiplier-label">Effective Trust</span>
+            <span class="multiplier-value" id="effectiveTrust">50.0</span>
+          </div>
+          <div class="multiplier-card">
+            <span class="multiplier-label">Bond at Risk</span>
+            <span class="multiplier-value" id="bondAtRisk">0 DAT</span>
+          </div>
+        </div>
+        <div class="formula-card">
+          <h4>Bond Multiplier Formula</h4>
+          <code>multiplier = 1.0 + min(bond / cap, max_bonus)</code>
+          <p class="formula-explanation">Bond amount increases trust multiplier up to a configurable cap. Applied after signal adjustment.</p>
+        </div>
+        <div class="slash-flow">
+          <h4>Slashing Workflow</h4>
+          <div class="slash-steps">
+            <button class="action-btn warning" id="proposeSlashBtn">Slash Proposed</button>
+            <span class="slash-arrow">&rarr;</span>
+            <button class="action-btn danger" id="executeSlashBtn" disabled>Slash Executed</button>
+            <span class="slash-arrow">&rarr;</span>
+            <span class="slash-result" id="slashResult">—</span>
+          </div>
+          <button class="action-btn positive" id="rejectSlashBtn" disabled style="margin-top:12px;">Slash Rejected (Unfreeze)</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Right: Info Panel -->
+    <aside class="panel panel-right">
+      <div class="card">
+        <div class="card-header"><h3>Why This Matters</h3></div>
+        <div class="card-body">
+          <div class="comparison-box">
+            <div class="comparison-item bad">
+              <h4>Without DAT</h4>
+              <ul>
+                <li>Binary allow/deny decisions</li>
+                <li>No behavioral analysis</li>
+                <li>False positives = permanent ban</li>
+                <li>No audit trail</li>
+                <li>No economic accountability</li>
+              </ul>
+            </div>
+            <div class="comparison-item good">
+              <h4>With DAT</h4>
+              <ul>
+                <li>Graduated trust levels</li>
+                <li>ML anomaly detection</li>
+                <li>Shadow scoring preserves fairness</li>
+                <li>Immutable audit trail</li>
+                <li>Escrow-backed accountability</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>No Competitor Has This</h3></div>
+        <div class="card-body">
+          <div class="feature-check-list">
+            <div class="feature-check"><span class="check">&#10003;</span> Investigation &amp; exoneration workflow</div>
+            <div class="feature-check"><span class="check">&#10003;</span> Shadow scoring (fair freeze recovery)</div>
+            <div class="feature-check"><span class="check">&#10003;</span> 3-model ML anomaly ensemble</div>
+            <div class="feature-check"><span class="check">&#10003;</span> Anti-farming (4 mechanisms)</div>
+            <div class="feature-check"><span class="check">&#10003;</span> Trust-adaptive sandbox</div>
+            <div class="feature-check"><span class="check">&#10003;</span> Escrow bond multiplier</div>
+            <div class="feature-check"><span class="check">&#10003;</span> DVN multi-verifier consensus</div>
+            <div class="feature-check"><span class="check">&#10003;</span> On-chain reputation (ERC-8004)</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Enterprise Ready</h3></div>
+        <div class="card-body">
+          <div class="compliance-badges">
+            <span class="compliance-badge">SOC 2</span>
+            <span class="compliance-badge">GDPR</span>
+            <span class="compliance-badge">HIPAA</span>
+            <span class="compliance-badge">EU AI Act</span>
+          </div>
+          <p class="small-text" style="margin-top:12px;">Every admin action is recorded with metadata, resolution notes, and evidence URLs. Full audit trail for compliance.</p>
+        </div>
+      </div>
+      <div class="cta-card">
+        <h4>Ready to see it live?</h4>
+        <a href="/pages/enterprise.html" class="cta-btn">Start 90-Day Pilot</a>
+        <a href="/pages/docs.html" class="cta-link">Read the docs &rarr;</a>
+      </div>
+    </aside>
+
+  </main>
+
+  <script src="governance.js?v=2"></script>
+</body>
+</html>

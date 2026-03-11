@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAT POC Demos | DatOps</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+  <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      min-height: 100vh;
+      color: #f1f5f9;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .logo-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: white;
+    }
+
+    .logo-text {
+      font-size: 32px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    h1 {
+      font-size: 48px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #f1f5f9, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      color: #94a3b8;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .demos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .demo-card {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      border-radius: 24px;
+      padding: 32px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .demo-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+    }
+
+    .demo-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(99, 102, 241, 0.5);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .demo-card.healthcare {
+      --accent-start: #14b8a6;
+      --accent-end: #06b6d4;
+    }
+
+    .demo-card.financial {
+      --accent-start: #f59e0b;
+      --accent-end: #eab308;
+    }
+
+    .demo-card.showcase {
+      --accent-start: #6366f1;
+      --accent-end: #8b5cf6;
+    }
+
+    .showcase .demo-icon {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+    }
+
+    .showcase h2 {
+      color: #818cf8;
+    }
+
+    .showcase .demo-cta {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+    }
+
+    .demo-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin-bottom: 24px;
+    }
+
+    .healthcare .demo-icon {
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(6, 182, 212, 0.2));
+    }
+
+    .financial .demo-icon {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(234, 179, 8, 0.2));
+    }
+
+    .demo-card h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .healthcare h2 {
+      color: #14b8a6;
+    }
+
+    .financial h2 {
+      color: #f59e0b;
+    }
+
+    .demo-card p {
+      color: #94a3b8;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .demo-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .feature-tag {
+      background: rgba(99, 102, 241, 0.15);
+      color: #a5b4fc;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .demo-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.2s ease;
+    }
+
+    .healthcare .demo-cta {
+      background: linear-gradient(135deg, #14b8a6, #06b6d4);
+      color: white;
+    }
+
+    .financial .demo-cta {
+      background: linear-gradient(135deg, #f59e0b, #eab308);
+      color: #1e293b;
+    }
+
+    .demo-card:hover .demo-cta {
+      transform: translateX(4px);
+    }
+
+    .demo-cta svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .info-section {
+      margin-top: 80px;
+      text-align: center;
+    }
+
+    .info-section h3 {
+      font-size: 24px;
+      margin-bottom: 16px;
+      color: #e2e8f0;
+    }
+
+    .info-section p {
+      color: #94a3b8;
+      max-width: 700px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #6366f1;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: #818cf8;
+    }
+
+    .back-link svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 32px;
+      }
+
+      .demos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .demo-card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield" style="height: 36px;">
+        <span class="logo-text">DAT Framework</span>
+      </div>
+      <h1>Proof of Concept Demos</h1>
+      <p class="subtitle">
+        Experience how DAT (Decentralized Agent Trust) protects sensitive systems
+        by verifying AI agent identities and trust scores in real-time.
+      </p>
+    </header>
+
+    <div class="demos-grid">
+      <!-- Trust-Adaptive Sandbox -->
+      <a href="sandbox/" class="demo-card" style="--accent-start: #6366f1; --accent-end: #22d3ee;">
+        <div class="demo-icon" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(34, 211, 238, 0.2));">&#x1f512;</div>
+        <h2>Trust-Adaptive Sandbox</h2>
+        <p>
+          Watch an AI agent's sandbox permissions change in real-time based on its trust score.
+          Trigger events, observe trust changes, and see sandbox levels shift dynamically.
+        </p>
+        <div class="demo-features">
+          <span class="feature-tag">Dynamic Sandboxing</span>
+          <span class="feature-tag">Real-time Trust</span>
+          <span class="feature-tag">Live Scoring</span>
+          <span class="feature-tag">3 Sandbox Levels</span>
+        </div>
+        <div class="demo-cta" style="background: linear-gradient(135deg, #6366f1, #22d3ee); color: white;">
+          Launch Sandbox Demo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </div>
+      </a>
+
+      <!-- Live AI Chatbot -->
+      <a href="/" class="demo-card chatbot" style="--accent-start: #00d4aa; --accent-end: #0099ff;">
+        <div class="demo-icon" style="background: linear-gradient(135deg, rgba(0, 212, 170, 0.2), rgba(0, 153, 255, 0.2));display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 60 60" fill="none" style="width:48px;height:48px;">
+            <line x1="30" y1="30" x2="14" y2="16" stroke="rgba(0,212,170,0.4)" stroke-width="1.2"/>
+            <line x1="30" y1="30" x2="46" y2="16" stroke="rgba(0,212,170,0.4)" stroke-width="1.2"/>
+            <line x1="30" y1="30" x2="14" y2="44" stroke="rgba(0,153,255,0.4)" stroke-width="1.2"/>
+            <line x1="30" y1="30" x2="46" y2="44" stroke="rgba(0,153,255,0.4)" stroke-width="1.2"/>
+            <circle cx="14" cy="16" r="3.5" fill="rgba(0,212,170,0.15)" stroke="rgba(0,212,170,0.6)" stroke-width="1"/>
+            <circle cx="46" cy="16" r="3.5" fill="rgba(0,153,255,0.15)" stroke="rgba(0,153,255,0.6)" stroke-width="1"/>
+            <circle cx="14" cy="44" r="3" fill="rgba(0,212,170,0.12)" stroke="rgba(0,212,170,0.5)" stroke-width="1"/>
+            <circle cx="46" cy="44" r="3" fill="rgba(0,153,255,0.12)" stroke="rgba(0,153,255,0.5)" stroke-width="1"/>
+            <polygon points="30,21 37.8,25.5 37.8,34.5 30,39 22.2,34.5 22.2,25.5" fill="rgba(0,212,170,0.1)" stroke="#00d4aa" stroke-width="1.5"/>
+            <circle cx="30" cy="30" r="4" fill="#00d4aa" opacity="0.85"/>
+          </svg>
+        </div>
+        <h2 style="color: #00d4aa;">Live AI Chatbot</h2>
+        <p>
+          Chat with a real DAT-secured AI agent running live on the website.
+          The agent has its own DID, verified identity, and real-time trust score
+          that changes organically with every interaction. Click the bot icon on the home page to try it.
+        </p>
+        <div class="demo-features">
+          <span class="feature-tag">Live Agent</span>
+          <span class="feature-tag">Real Trust Score</span>
+          <span class="feature-tag">DID Identity</span>
+          <span class="feature-tag">Auto-Refresh</span>
+        </div>
+        <div class="demo-cta" style="background: linear-gradient(135deg, #00d4aa, #0099ff); color: white;">
+          Go to Home Page
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </div>
+      </a>
+
+      <!-- Animated Showcase -->
+      <a href="dat-showcase/" class="demo-card showcase">
+        <div class="demo-icon">🎬</div>
+        <h2>DAT Animated Showcase</h2>
+        <p>
+          An interactive, animated presentation explaining how DAT solves the AI agent
+          trust problem. Perfect for screen recording or presentations. Auto-play mode
+          available for hands-free demos.
+        </p>
+        <div class="demo-features">
+          <span class="feature-tag">Animated</span>
+          <span class="feature-tag">Interactive</span>
+          <span class="feature-tag">Auto-play</span>
+          <span class="feature-tag">Presentation Ready</span>
+        </div>
+        <div class="demo-cta">
+          Launch Showcase
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </div>
+      </a>
+
+      <!-- Healthcare Demo -->
+      <a href="healthcare-poc/" class="demo-card healthcare">
+        <div class="demo-icon">🏥</div>
+        <h2>Healthcare: Patient Records</h2>
+        <p>
+          See how DAT protects Protected Health Information (PHI) by verifying
+          AI agent trust scores before granting access to sensitive medical records.
+          HIPAA-compliant access control in action.
+        </p>
+        <div class="demo-features">
+          <span class="feature-tag">PHI Protection</span>
+          <span class="feature-tag">Trust Thresholds</span>
+          <span class="feature-tag">Audit Logging</span>
+          <span class="feature-tag">HIPAA Ready</span>
+        </div>
+        <div class="demo-cta">
+          Launch Healthcare Demo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </div>
+      </a>
+
+      <!-- Financial Demo -->
+      <a href="financial-poc/" class="demo-card financial">
+        <div class="demo-icon">🏦</div>
+        <h2>Financial: Trading Platform</h2>
+        <p>
+          Watch DAT enforce risk-based trust requirements for AI trading agents.
+          Higher-value transactions require higher trust scores. Real-time market
+          simulation with tiered access control.
+        </p>
+        <div class="demo-features">
+          <span class="feature-tag">Tiered Access</span>
+          <span class="feature-tag">Risk-Based Auth</span>
+          <span class="feature-tag">Real-time Trading</span>
+          <span class="feature-tag">SOC2 Ready</span>
+        </div>
+        <div class="demo-cta">
+          Launch Financial Demo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </div>
+      </a>
+
+      <!-- Enterprise Governance -->
+      <a href="governance/" class="demo-card" style="--accent-start: #a855f7; --accent-end: #ec4899;">
+        <div class="demo-icon" style="background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(236, 72, 153, 0.2));">&#x2696;</div>
+        <h2 style="color: #a855f7;">Enterprise Governance</h2>
+        <p>
+          Experience the full governance lifecycle: investigation, shadow scoring,
+          exoneration, trust-adaptive sandboxing, and escrow-backed accountability.
+          The controls enterprises need before deploying autonomous AI agents.
+        </p>
+        <div class="demo-features">
+          <span class="feature-tag">Investigation</span>
+          <span class="feature-tag">Shadow Scoring</span>
+          <span class="feature-tag">Exoneration</span>
+          <span class="feature-tag">Escrow</span>
+        </div>
+        <div class="demo-cta" style="background: linear-gradient(135deg, #a855f7, #ec4899); color: white;">
+          Launch Governance Demo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </div>
+      </a>
+    </div>
+
+    <section class="info-section">
+      <h3>What These Demos Show</h3>
+      <p>
+        These proof-of-concept demos illustrate how DAT can be integrated into
+        enterprise systems to provide cryptographic identity verification,
+        real-time trust scoring, and comprehensive audit trails for AI agents
+        operating in regulated industries.
+      </p>
+      <a href="/" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Back to DAT Platform
+      </a>
+    </section>
+  </div>
+</body>
+</html>

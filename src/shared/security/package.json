@@ -1,0 +1,19 @@
+{
+  "name": "@dat/security",
+  "version": "1.0.0",
+  "description": "Shared security utilities for DAT Platform services",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "typescript": "^5.0.0"
+  }
+}

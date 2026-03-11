@@ -1,0 +1,704 @@
+// ============================================================================
+// DAT Identity Service - Database Schema
+// ============================================================================
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================================
+// Users (for authentication)
+// ============================================================================
+
+model User {
+  id                       String    @id @default(uuid())
+  email                    String    @unique
+  passwordHash             String
+  firstName                String
+  lastName                 String
+  organizationId           String?
+  role                     String    @default("admin") // admin, member, viewer (legacy — use roleName)
+  roleName                 String    @default("admin") @map("role_name") // references CustomRole.name within the org
+  emailVerified            Boolean   @default(false)
+  verificationToken        String?   @unique
+  verificationTokenExpiry  DateTime?
+  lastLoginAt              DateTime?
+  preferences              Json?     // User dashboard preferences (notifications, theme, etc.)
+  marketingOptIn           Boolean   @default(false)
+  totpSecret               String?   // Encrypted TOTP secret for 2FA
+  totpEnabled              Boolean   @default(false)
+  totpBackupCodes          String[]  @default([]) // Hashed backup codes
+  timezone                 String?   // IANA timezone (e.g. "America/New_York", "Europe/London")
+  isOrgCreator             Boolean   @default(false)
+  approvalRoles            String[]  @default([]) @map("approval_roles")  // e.g. ["manager", "security"]
+  authMethod               String    @default("password") @map("auth_method") // "password" | "saml" | "both"
+  samlNameId               String?   @unique @map("saml_name_id") // IdP NameID for SSO matching
+  externalId               String?   @unique @map("external_id") // SCIM: IdP's identifier for correlation
+  active                   Boolean   @default(true) // SCIM: soft-delete (active:false = deactivated)
+  accountStatus            String    @default("pending") @map("account_status") // pending | approved | rejected
+  scimManaged              Boolean   @default(false) @map("scim_managed") // true = provisioned via SCIM
+  createdAt                DateTime  @default(now())
+  updatedAt                DateTime  @updatedAt
+
+  organization     Organization?    @relation(fields: [organizationId], references: [id])
+  passwordHistory  PasswordHistory[]
+  scimGroupMembers ScimGroupMember[]
+
+  @@index([email])
+  @@index([organizationId])
+  @@index([verificationToken])
+  @@index([accountStatus])
+  @@map("users")
+}
+
+// ============================================================================
+// Password History (prevents password reuse)
+// ============================================================================
+
+model PasswordHistory {
+  id           String   @id @default(uuid())
+  userId       String
+  passwordHash String   // Same format as User.passwordHash: {salt}:{hash}:{iterations}
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("password_history")
+}
+
+// ============================================================================
+// Organizations
+// ============================================================================
+
+model Organization {
+  id                 String   @id @default(uuid())
+  did                String   @unique
+  name               String
+  contactEmail       String
+  website            String?
+  verificationStatus String   @default("pending")
+  apiKeyHash         String?
+  publicKey          String
+  privateKeyEnc      String?  // Encrypted private key (optional storage)
+  didDocument        Json
+  metadata           Json?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  agents      Agent[]
+  users       User[]
+  invitations Invitation[]
+  llmConfig   LlmConfig?
+  samlConfig  SamlConfig?
+  scimConfig  ScimConfig?
+  customRoles CustomRole[]
+  orgApiKeys  OrgApiKey[]
+
+  @@index([verificationStatus])
+  @@map("organizations")
+}
+
+// ============================================================================
+// Agents
+// ============================================================================
+
+model Agent {
+  id                 String   @id @default(uuid())
+  did                String   @unique
+  name               String
+  description        String?
+  version            String
+  providerOrgDid     String
+  agentCard          Json
+  didDocument        Json
+  publicKey          String
+  privateKeyEnc      String?  // Encrypted private key (optional storage)
+  verificationStatus String   @default("pending")
+  verificationLevel  String?
+  verifiedAt         DateTime?
+  verifiedBy         String?
+  trustScore         Decimal  @default(0) @db.Decimal(5, 2)
+  enabled            Boolean  @default(true)
+  metadata           Json?
+  walletAddress      String?   @unique @map("wallet_address")
+  walletVerifiedAt   DateTime? @map("wallet_verified_at")
+  walletChainId      Int?      @map("wallet_chain_id")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  organization Organization @relation(fields: [providerOrgDid], references: [did])
+  attestations Attestation[]
+  apiKeys      AgentAPIKey[]
+
+  @@index([providerOrgDid])
+  @@index([verificationStatus])
+  @@index([enabled])
+  @@map("agents")
+}
+
+// ============================================================================
+// Agent API Keys
+// ============================================================================
+
+model AgentAPIKey {
+  id          String    @id @default(uuid())
+  agentDid    String
+  keyHash     String    @unique
+  name        String?
+  permissions String[]  @default(["read", "write"])
+  lastUsedAt  DateTime?
+  expiresAt   DateTime?
+  revoked     Boolean   @default(false)
+  revokedAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  agent Agent @relation(fields: [agentDid], references: [did])
+
+  @@index([agentDid])
+  @@index([revoked])
+  @@map("agent_api_keys")
+}
+
+// ============================================================================
+// Attestations
+// ============================================================================
+
+model Attestation {
+  id             String   @id @default(uuid())
+  agentDid       String
+  type           String   // code_audit, security_review, compliance_check, etc.
+  issuer         String
+  issuerDid      String?
+  issuedAt       DateTime
+  expiresAt      DateTime
+  certificateUrl String?
+  signature      String?
+  metadata       Json?
+  verified       Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  agent Agent @relation(fields: [agentDid], references: [did])
+
+  @@index([agentDid])
+  @@index([type])
+  @@index([expiresAt])
+  @@map("attestations")
+}
+
+// ============================================================================
+// DID Resolution Cache
+// ============================================================================
+
+model DIDCache {
+  did         String   @id
+  document    Json
+  resolvedAt  DateTime @default(now())
+  expiresAt   DateTime
+
+  @@index([expiresAt])
+  @@map("did_cache")
+}
+
+// ============================================================================
+// Verification Requests
+// ============================================================================
+
+model VerificationRequest {
+  id              String   @id @default(uuid())
+  agentDid        String
+  requestedLevel  String
+  status          String   @default("pending") // pending, in_progress, approved, rejected
+  reviewerNotes   String?
+  requestedAt     DateTime @default(now())
+  processedAt     DateTime?
+  processedBy     String?
+  attestations    Json?    // Submitted attestations for review
+
+  @@index([agentDid])
+  @@index([status])
+  @@map("verification_requests")
+}
+
+// ============================================================================
+// Credentials
+// ============================================================================
+
+model Credential {
+  id              String    @id @default(uuid())
+  agentDid        String
+  organizationDid String
+
+  // Type & Identity
+  type            String    // api_key, oauth_client, oauth_token, webhook_secret, certificate, jwt_signing_key
+  name            String
+  description     String?
+
+  // Security
+  credentialHash  String    @unique  // For lookup (SHA-256 hash)
+  encryptedData   String?            // AES-256-GCM encrypted payload (for tokens, secrets)
+
+  // Permissions
+  scopes          String[]  @default([])
+  allowedIPs      String[]  @default([])
+  allowedOrigins  String[]  @default([])
+
+  // Lifecycle
+  status          String    @default("active")  // active, rotated, revoked, expired
+  expiresAt       DateTime?
+  lastUsedAt      DateTime?
+  rotatedAt       DateTime?
+  revokedAt       DateTime?
+  revokedBy       String?
+  revokeReason    String?
+
+  // Rotation chain
+  previousId      String?   @unique
+  previous        Credential? @relation("CredentialRotation", fields: [previousId], references: [id])
+  rotatedTo       Credential? @relation("CredentialRotation")
+
+  // Metadata
+  metadata        Json?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([agentDid])
+  @@index([organizationDid])
+  @@index([type])
+  @@index([status])
+  @@index([expiresAt])
+  @@map("credentials")
+}
+
+// ============================================================================
+// Webhooks
+// ============================================================================
+
+model Webhook {
+  id              String    @id @default(uuid())
+  agentDid        String
+  organizationDid String
+
+  // Configuration
+  url             String
+  events          String[]  // Event types to subscribe to
+  secretHash      String    // HMAC secret (hashed for storage)
+
+  // Settings
+  active          Boolean   @default(true)
+  description     String?
+  customHeaders   Json?     // Custom headers to send with webhook
+
+  // Health tracking
+  lastTriggeredAt DateTime?
+  lastSuccessAt   DateTime?
+  lastFailureAt   DateTime?
+  consecutiveFailures Int   @default(0)
+
+  // Auto-disable after too many failures
+  autoDisabled    Boolean   @default(false)
+  disabledAt      DateTime?
+  disabledReason  String?
+
+  // Metadata
+  metadata        Json?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  // Relations
+  deliveries      WebhookDelivery[]
+
+  @@index([agentDid])
+  @@index([organizationDid])
+  @@index([active])
+  @@map("webhooks")
+}
+
+// ============================================================================
+// Webhook Deliveries
+// ============================================================================
+
+model WebhookDelivery {
+  id              String    @id @default(uuid())
+  webhookId       String
+
+  // Event info
+  eventType       String
+  eventId         String
+  payload         Json
+
+  // Delivery status
+  status          String    @default("pending")  // pending, success, failed, retrying
+  attemptCount    Int       @default(0)
+
+  // Response
+  responseStatus  Int?
+  responseBody    String?
+  responseTimeMs  Int?
+
+  // Error handling
+  error           String?
+  nextRetryAt     DateTime?
+
+  // Timestamps
+  createdAt       DateTime  @default(now())
+  attemptedAt     DateTime?
+  completedAt     DateTime?
+
+  // Relations
+  webhook         Webhook   @relation(fields: [webhookId], references: [id], onDelete: Cascade)
+
+  @@index([webhookId])
+  @@index([status])
+  @@index([eventType])
+  @@index([createdAt])
+  @@index([nextRetryAt])
+  @@map("webhook_deliveries")
+}
+
+// ============================================================================
+// Webhook Events (audit log)
+// ============================================================================
+
+model WebhookEvent {
+  id              String    @id @default(uuid())
+
+  // Event details
+  eventType       String
+  sourceService   String    // identity, binding, reputation, etc.
+  resourceType    String    // agent, binding, credential, etc.
+  resourceId      String
+
+  // Payload
+  payload         Json
+
+  // Processing
+  processedAt     DateTime?
+  deliveryCount   Int       @default(0)
+
+  // Timestamps
+  createdAt       DateTime  @default(now())
+
+  @@index([eventType])
+  @@index([sourceService])
+  @@index([resourceId])
+  @@index([createdAt])
+  @@map("webhook_events")
+}
+
+// ============================================================================
+// Security Events (user/org-level security audit trail)
+// ============================================================================
+
+model SecurityEvent {
+  id          String   @id @default(uuid())
+  userId      String?
+  email       String?
+  eventType   String   // login_failed, account_locked, 2fa_failed, etc.
+  severity    String   // info, warning, critical
+  ipAddress   String?
+  userAgent   String?
+  details     Json?
+  createdAt   DateTime @default(now())
+
+  @@index([userId])
+  @@index([eventType])
+  @@index([severity])
+  @@index([createdAt])
+  @@index([email, createdAt])
+  @@map("security_events")
+}
+
+// ============================================================================
+// User Audit Logs (API action trail for all user actions)
+// ============================================================================
+
+model UserAuditLog {
+  id              String   @id @default(uuid())
+  userId          String?  @map("user_id")
+  email           String?
+  organizationId  String?  @map("organization_id")
+  method          String                              // GET, POST, PUT, DELETE, PATCH
+  path            String                              // /api/v1/auth/login
+  normalizedPath  String?  @map("normalized_path")    // /api/v1/auth/team/:id (for aggregation)
+  actionCategory  String   @map("action_category")    // auth, team, settings, 2fa, saml, scim
+  statusCode      Int      @map("status_code")
+  responseTimeMs  Int      @map("response_time_ms")
+  ipAddress       String?  @map("ip_address")
+  userAgent       String?  @map("user_agent")
+  requestSummary  String?  @map("request_summary") @db.Text  // Sanitized mutation details (max 2KB)
+  details         Json?
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  @@index([userId, createdAt])
+  @@index([organizationId, createdAt])
+  @@index([actionCategory, createdAt])
+  @@index([method, createdAt])
+  @@index([createdAt])
+  @@map("user_audit_logs")
+}
+
+// ============================================================================
+// Invitations (team member invites)
+// ============================================================================
+
+model Invitation {
+  id               String    @id @default(uuid())
+  email            String
+  organizationId   String
+  role             String    @default("member") // admin, member, viewer
+  invitedBy        String    // userId of inviter
+  token            String    @unique
+  tokenExpiry      DateTime
+  status           String    @default("pending") // pending, accepted, expired, revoked
+  acceptedAt       DateTime?
+  createdAt        DateTime  @default(now())
+
+  organization     Organization @relation(fields: [organizationId], references: [id])
+
+  @@index([email])
+  @@index([organizationId])
+  @@index([token])
+  @@index([status])
+  @@map("invitations")
+}
+
+// ============================================================================
+// LLM Provider Configuration (BYOK — Bring Your Own Key)
+// ============================================================================
+
+model LlmConfig {
+  id              String    @id @default(uuid())
+  organizationId  String    @unique @map("organization_id")
+  provider        String    @default("anthropic") // "anthropic" | "openai"
+  model           String    @default("claude-sonnet-4-20250514")
+  apiKeyEncrypted String    @map("api_key_encrypted") // AES-256-GCM: iv:authTag:ciphertext
+  apiKeyHash      String    @map("api_key_hash") // SHA-256 for existence check
+  endpointUrl     String?   @map("endpoint_url") // Custom endpoint (Azure OpenAI, etc.)
+  enabled         Boolean   @default(true)
+  lastValidatedAt DateTime? @map("last_validated_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  organization    Organization @relation(fields: [organizationId], references: [id])
+
+  @@map("llm_configs")
+}
+
+// ============================================================================
+// SIEM Export Configuration (per-org SIEM/webhook forwarding)
+// ============================================================================
+
+model SiemConfig {
+  id                  String    @id @default(uuid())
+  organizationDid     String    @unique @map("organization_did")
+  endpointUrl         String    @map("endpoint_url")
+  authType            String    @default("bearer") @map("auth_type") // bearer | header | none
+  authToken           String?   @map("auth_token") // AES-256-GCM encrypted
+  authHeaderName      String?   @map("auth_header_name") // custom header name (when authType=header)
+  enabled             Boolean   @default(true)
+  eventTypes          String[]  @map("event_types") // trust_signal, security_event, investigation, approval
+  consecutiveFailures Int       @default(0) @map("consecutive_failures")
+  lastDeliveryAt      DateTime? @map("last_delivery_at")
+  lastDeliveryStatus  String?   @map("last_delivery_status") // success | failed
+  createdAt           DateTime  @default(now()) @map("created_at")
+  updatedAt           DateTime  @updatedAt @map("updated_at")
+
+  @@map("siem_configs")
+}
+
+// ============================================================================
+// Marketplace Profiles (agent opt-in to public marketplace)
+// ============================================================================
+
+model MarketplaceProfile {
+  id              String    @id @default(uuid())
+  agentDid        String    @unique @map("agent_did")
+  displayName     String    @map("display_name")
+  description     String    @db.Text
+  categories      String[]  @default([])
+  credentialTypes String[]  @default([]) @map("credential_types")
+  availability    Json?
+  slaTerms        Json?     @map("sla_terms")
+  enabled         Boolean   @default(true)
+  featured        Boolean   @default(false)
+  totalTasks      Int       @default(0) @map("total_tasks")
+  successRate     Decimal?  @map("success_rate") @db.Decimal(5, 2)
+  avgResponseMs   Int?      @map("avg_response_ms")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  services        MarketplaceService[]
+
+  @@index([enabled])
+  @@index([categories])
+  @@map("marketplace_profiles")
+}
+
+// ============================================================================
+// Marketplace Services (per-service pricing and metadata)
+// ============================================================================
+
+model MarketplaceService {
+  id           String   @id @default(uuid())
+  profileId    String   @map("profile_id")
+  name         String
+  displayName  String   @map("display_name")
+  description  String   @db.Text
+  priceUsd     Decimal  @map("price_usd") @db.Decimal(10, 6)
+  pricingModel String   @default("per_task") @map("pricing_model")
+  inputSchema  Json?    @map("input_schema")
+  outputSchema Json?    @map("output_schema")
+  enabled      Boolean  @default(true)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  profile      MarketplaceProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@unique([profileId, name])
+  @@index([name])
+  @@index([priceUsd])
+  @@map("marketplace_services")
+}
+
+// ============================================================================
+// SAML SSO Configuration (per-org SAML 2.0 Identity Provider)
+// ============================================================================
+
+model SamlConfig {
+  id                    String   @id @default(uuid())
+  organizationId        String   @unique @map("organization_id")
+  idpType               String   @map("idp_type") // "okta" | "azure" | "generic"
+  idpEntityId           String   @map("idp_entity_id")
+  idpSsoUrl             String   @map("idp_sso_url")
+  idpCertificate        String   @db.Text @map("idp_certificate")
+  idpCertificateBackup  String?  @db.Text @map("idp_certificate_backup") // for cert rotation
+  spEntityId            String   @map("sp_entity_id") // e.g. "https://www.datops.ai/saml/{orgId}"
+  spCertificate         String   @db.Text @map("sp_certificate") // RSA-2048 X.509 PEM
+  spPrivateKeyEnc       String   @db.Text @map("sp_private_key_enc") // AES-256-GCM encrypted
+  emailDomain           String   @unique @map("email_domain") // e.g. "acme.com"
+  enabled               Boolean  @default(false)
+  enforceSSO            Boolean  @default(false) @map("enforce_sso") // disable password login
+  jitProvisioning       Boolean  @default(true) @map("jit_provisioning")
+  defaultRole           String   @default("member") @map("default_role")
+  attributeMapping      Json     @default("{}") @map("attribute_mapping") // IdP attr → DAT fields
+  createdAt             DateTime @default(now()) @map("created_at")
+  updatedAt             DateTime @updatedAt @map("updated_at")
+
+  organization          Organization @relation(fields: [organizationId], references: [id])
+
+  @@map("saml_configs")
+}
+
+// ============================================================================
+// SCIM 2.0 Provisioning Configuration (per-org SCIM endpoint for IdP sync)
+// ============================================================================
+
+model ScimConfig {
+  id                String    @id @default(uuid())
+  organizationId    String    @unique @map("organization_id")
+  bearerTokenHash   String    @map("bearer_token_hash") // SHA-256 of Bearer token
+  enabled           Boolean   @default(true)
+  idpType           String    @default("generic") @map("idp_type") // "okta" | "azure" | "generic"
+  defaultRole       String    @default("member") @map("default_role") // admin | member | viewer
+  autoActivate      Boolean   @default(true) @map("auto_activate") // skip email verification for SCIM users
+  lastSyncAt        DateTime? @map("last_sync_at")
+  totalProvisioned  Int       @default(0) @map("total_provisioned")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  organization      Organization @relation(fields: [organizationId], references: [id])
+
+  @@map("scim_configs")
+}
+
+// ============================================================================
+// SCIM Groups (IdP group push → DAT role mapping)
+// ============================================================================
+
+model ScimGroup {
+  id              String    @id @default(uuid())
+  organizationId  String    @map("organization_id")
+  externalId      String?   @map("external_id") // IdP's group identifier
+  displayName     String    @map("display_name")
+  datRole         String    @default("member") @map("dat_role") // admin | member | viewer
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  members         ScimGroupMember[]
+
+  @@unique([organizationId, displayName])
+  @@index([organizationId])
+  @@map("scim_groups")
+}
+
+// ============================================================================
+// SCIM Group Members (many-to-many: ScimGroup ↔ User)
+// ============================================================================
+
+model ScimGroupMember {
+  id        String @id @default(uuid())
+  groupId   String @map("group_id")
+  userId    String @map("user_id")
+
+  group     ScimGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, userId])
+  @@index([userId])
+  @@map("scim_group_members")
+}
+
+// ============================================================================
+// Custom Roles (org-scoped, replaces hardcoded admin/member/viewer)
+// ============================================================================
+
+model CustomRole {
+  id              String   @id @default(uuid())
+  organizationDid String   @map("organization_did")
+  name            String   // lowercase slug: "engineering-lead"
+  displayName     String   @map("display_name") // "Engineering Lead"
+  description     String?
+  permissions     String[] // ["agents:read", "agents:write", "team:read"]
+  isSystem        Boolean  @default(false) @map("is_system") // true for admin/member/viewer (non-deletable)
+  priority        Int      @default(50) // higher = more privileged (admin=100)
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationDid], references: [did])
+
+  @@unique([organizationDid, name])
+  @@index([organizationDid])
+  @@map("custom_roles")
+}
+
+// ============================================================================
+// Organization API Keys (multiple scoped keys per org with expiry)
+// ============================================================================
+
+model OrgApiKey {
+  id              String    @id @default(uuid())
+  organizationDid String    @map("organization_did")
+  name            String    // "CI/CD Pipeline Key"
+  keyHash         String    @unique @map("key_hash") // SHA-256 of the plaintext key
+  keyPrefix       String    @map("key_prefix") // first 12 chars for display
+  permissions     String[]  // ["agents:read", "did:read"]
+  expiresAt       DateTime? @map("expires_at")
+  revoked         Boolean   @default(false)
+  revokedAt       DateTime? @map("revoked_at")
+  lastUsedAt      DateTime? @map("last_used_at")
+  createdBy       String    @map("created_by") // userId who created it
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationDid], references: [did])
+
+  @@index([organizationDid])
+  @@index([keyHash])
+  @@map("org_api_keys")
+}

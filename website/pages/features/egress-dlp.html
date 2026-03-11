@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egress DLP | DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <link rel="stylesheet" href="../../css/style.css?v=24">
+    <link rel="stylesheet" href="../../css/feature-pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header: Two-layer Okta-style -->
+    <header class="site-header">
+        <!-- Layer 1: Utility Bar -->
+        <div class="utility-bar">
+            <div class="container">
+                <div class="utility-left">
+                    <span class="utility-announcement">
+                        DAT Agent is live — multi-agent fleet across Teams, Slack & Telegram.
+                        <a href="/#dat-agent">Learn more &rarr;</a>
+                    </span>
+                </div>
+                <div class="utility-right">
+                    <a href="/pages/docs" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Docs
+                    </a>
+                    <a href="/pages/login" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Layer 2: Floating Pill Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-pill">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <ul class="nav-links">
+                        <li class="has-dropdown">
+                            <a href="/#features">Platform</a>
+                            <div class="mega-dropdown cols-3">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Trust &amp; Identity</h4>
+                                        <a href="/pages/features/trust-scoring">Trust Score System</a>
+                                        <a href="/pages/features/decentralized-identity">Decentralized Identity (DID)</a>
+                                        <a href="/pages/features/zk-identity">ZK-Identity Proofs <span class="badge">New</span></a>
+                                        <a href="/pages/features/scoped-authorization">Scoped Authorization</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Security &amp; Compliance</h4>
+                                        <a href="/pages/features/egress-dlp">Egress DLP</a>
+                                        <a href="/pages/features/anomaly-detection">ML Anomaly Detection</a>
+                                        <a href="/pages/features/audit-trail">Audit Trail</a>
+                                        <a href="/pages/features/cognitive-security">Cognitive Security <span class="badge">New</span></a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Agent Runtime</h4>
+                                        <a href="/pages/features/dynamic-scoping">Dynamic Scoping</a>
+                                        <a href="/pages/features/multi-agent-delegation">Multi-Agent Delegation <span class="badge">New</span></a>
+                                        <a href="/pages/features/proactive-monitoring">Proactive Monitoring <span class="badge">New</span></a>
+                                        <a href="/pages/features/skill-builder">Custom Skill Builder <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/#use-cases">Solutions</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Use Cases</h4>
+                                        <a href="/pages/features/personal-ai">Personal AI Assistant</a>
+                                        <a href="/pages/features/financial-agents">Financial Agents</a>
+                                        <a href="/pages/features/healthcare-ai">Healthcare AI</a>
+                                        <a href="/pages/features/enterprise-automation">Enterprise Automation</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Integrations</h4>
+                                        <a href="/pages/features/okta-integration">Okta Integration</a>
+                                        <a href="/pages/features/erc8004-bridge">ERC-8004 Bridge <span class="badge">New</span></a>
+                                        <a href="/pages/features/x402-payments">x402 Payments <span class="badge">New</span></a>
+                                        <a href="/pages/features/mcp-tool-servers">MCP Tool Servers <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/pages/docs">Developers</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Resources</h4>
+                                        <a href="/pages/docs">Documentation</a>
+                                        <a href="/pages/features/taas-api">API Reference (TaaS)</a>
+                                        <a href="/#demos">Live Demos</a>
+                                        <a href="/pages/features/sdk">SDK (JS / Python)</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Open Source</h4>
+                                        <a href="https://github.com/scloud57185/dat-framework" target="_blank" rel="noopener">GitHub</a>
+                                        <a href="/pages/compare">Compare Platforms</a>
+                                        <a href="/#architecture">Architecture</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="/pages/registry">Trust Registry</a></li>
+                        <li><a href="/pages/enterprise">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="nav-actions">
+                    <a href="/pages/signup" class="btn btn-primary nav-cta">Get Started Free</a>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Feature Hero -->
+    <section class="feature-hero">
+        <div class="hero-bg">
+            <div class="grid-pattern"></div>
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+        </div>
+        <div class="container">
+            <div class="feature-breadcrumb">
+                <a href="/">Home</a>
+                <span class="separator">&#9656;</span>
+                <a href="/#features">Platform</a>
+                <span class="separator">&#9656;</span>
+                <span>Egress DLP</span>
+            </div>
+            <div class="feature-hero-content">
+                <span class="section-label">Security & Compliance</span>
+                <h1>Data Loss Prevention for <span class="gradient-text">AI Agent Pipelines</span></h1>
+                <p class="feature-subtitle">
+                    AI agents process sensitive data at machine speed. DAT's egress DLP scanner
+                    intercepts PII at four critical points in the agent pipeline, ensuring
+                    social security numbers, credit cards, and API keys never leak into
+                    LLM context, tool outputs, or long-term memory.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: 7-Category PII Scanner -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Seven Categories of PII, Caught in Milliseconds</h2>
+                <p>Purpose-built regex scanner with algorithmic validation where pattern matching alone is not enough.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>Beyond Simple Pattern Matching</h3>
+                    <p>
+                        Most DLP tools rely on regular expressions that produce false positives on every
+                        16-digit number. DAT's scanner combines high-precision regex patterns with
+                        algorithmic validation. Credit card numbers are verified with the Luhn checksum.
+                        API keys are matched against real provider formats. The result is a scanner
+                        that catches real PII without flagging your order confirmation numbers.
+                    </p>
+                    <ul>
+                        <li><strong>SSN</strong> &mdash; US Social Security numbers (XXX-XX-XXXX format)</li>
+                        <li><strong>Credit Card</strong> &mdash; Visa, Mastercard, Amex, Discover with Luhn checksum verification</li>
+                        <li><strong>Email Address</strong> &mdash; Standard email format detection</li>
+                        <li><strong>Phone Number</strong> &mdash; US and international formats</li>
+                        <li><strong>API Key</strong> &mdash; OpenAI, AWS, Stripe, and generic secret key patterns</li>
+                        <li><strong>IP Address</strong> &mdash; IPv4 addresses including internal ranges</li>
+                        <li><strong>Passport</strong> &mdash; US passport number format</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>PII Scanner in Action
+==============================
+
+Input (tool output):
+  "Customer John Smith, SSN
+   123-45-6789, paid with card
+   4532015112830366. Contact
+   at john@acme.com or call
+   (555) 867-5309. Server at
+   10.0.1.42, key sk-proj-abc123"
+
+After DLP scan (redact mode):
+  "Customer John Smith, SSN
+   [SSN_REDACTED], paid with card
+   [CREDIT_CARD_REDACTED]. Contact
+   at [EMAIL_REDACTED] or call
+   [PHONE_REDACTED]. Server at
+   [IP_ADDRESS_REDACTED], key
+   [API_KEY_REDACTED]"
+
+Credit Card Validation:
+  4532015112830366
+  Luhn checksum: VALID
+  -> Redacted
+
+  1234567890123456
+  Luhn checksum: INVALID
+  -> Not flagged (not a real CC)
+
+Scan time: ~0.5ms per 20KB</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Redact vs Block -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Two Modes: Redact or Block</h2>
+                <p>Choose whether to sanitize sensitive data or prevent it from flowing entirely.</p>
+            </div>
+            <div class="feature-grid reversed">
+                <div class="feature-text">
+                    <h3>Proportional Response to Data Risk</h3>
+                    <p>
+                        Not every PII exposure carries the same risk. A customer email address in a
+                        support ticket is different from a credit card number in an LLM prompt. DAT
+                        gives you two enforcement modes so you can match the response to the threat level.
+                    </p>
+                    <ul>
+                        <li><strong>Redact Mode</strong> &mdash; Replaces PII with descriptive tokens like [SSN_REDACTED]. The agent continues working with sanitized data. The LLM never sees the original value</li>
+                        <li><strong>Block Mode</strong> &mdash; Withholds the entire tool output when PII is detected. The agent receives an error and must try a different approach. Zero data exposure</li>
+                        <li><strong>Per-Org Allowlists</strong> &mdash; Known-safe patterns (your company's IP range, a shared inbox address) can be allowlisted so they pass through without triggering the scanner</li>
+                        <li><strong>Per-Category Control</strong> &mdash; Enable or disable individual PII categories per organization. Financial agents may need credit card detection; internal tools may not</li>
+                    </ul>
+                    <p>
+                        Both modes generate SIEM events. Redactions produce severity-4 alerts; blocks produce
+                        severity-7. Your SOC team sees exactly what was caught and where.
+                    </p>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>DLP Policy Configuration
+==============================
+
+Redact Mode:
+  Input:  "SSN is 123-45-6789"
+  Output: "SSN is [SSN_REDACTED]"
+  Agent:  Continues with clean data
+  SIEM:   pii_redacted (severity 4)
+
+Block Mode:
+  Input:  "SSN is 123-45-6789"
+  Output: ERROR - PII detected
+  Agent:  Must retry without PII
+  SIEM:   pii_blocked (severity 7)
+
+Per-Org Policy:
+  {
+    "enabled": true,
+    "mode": "redact",
+    "categories": [
+      "ssn",
+      "credit_card",
+      "api_key",
+      "ip_address",
+      "passport"
+    ],
+    "allowlist": [
+      "10.0.0.0/8",
+      "ops@yourcompany.com"
+    ]
+  }
+
+Allowlisted patterns pass through
+without triggering the scanner.</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: 4 Integration Points -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Four Critical Scan Points</h2>
+                <p>PII is intercepted at every stage of the agent pipeline, not just at the output.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>Defense in Depth for Agent Data Flows</h3>
+                    <p>
+                        A single scan point is a single point of failure. DAT scans data at four
+                        separate stages in the agent execution pipeline. Even if PII enters the system
+                        through a user's task description, it is caught before reaching the LLM. Even if
+                        a tool returns sensitive data, it is caught before being stored in memory.
+                    </p>
+                    <ul>
+                        <li><strong>Inbound Goal</strong> &mdash; The user's task description is scanned before the ReAct loop starts. The LLM sees [SSN_REDACTED], never the real value. This also prevents LLM safety refusals triggered by raw PII</li>
+                        <li><strong>Tool Output</strong> &mdash; Every tool result is scanned before it becomes the LLM's observation. Prevents web scrape results, API responses, or email content from leaking PII into the context window</li>
+                        <li><strong>Conversation Memory</strong> &mdash; Task summaries stored in Redis for cross-task context are scanned before persistence. Follow-up tasks cannot resurface redacted data</li>
+                        <li><strong>RAG Memory</strong> &mdash; Long-term memories stored in pgvector are scanned before embedding. Semantic search cannot retrieve PII that was never stored</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>DLP Scan Points in Agent Pipeline
+==============================
+
+1. INBOUND (Task Goal)
+   User: "Find info on SSN 123-45-6789"
+   LLM sees: "Find info on [SSN_REDACTED]"
+   Why: Prevents LLM safety refusal
+        + never enters context window
+
+2. TOOL OUTPUT (Observation)
+   web_search returns page with CC#
+   Agent sees: [CREDIT_CARD_REDACTED]
+   Why: Scraped data often contains
+        PII from public sources
+
+3. CONVERSATION MEMORY (Redis)
+   Task result stored for follow-ups
+   Stored as: sanitized summary
+   Why: "Send that to my wife" can't
+        resurface redacted data
+
+4. RAG MEMORY (pgvector)
+   Long-term memory auto-indexed
+   Embedded as: clean text
+   Why: Semantic search can't find
+        PII that was never stored
+
+Each scan: ~0.5ms per 20KB
+Total pipeline overhead: &lt;2ms</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="feature-metrics">
+                <div class="metric-card">
+                    <div class="metric-value">7</div>
+                    <div class="metric-label">PII Categories</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">Luhn</div>
+                    <div class="metric-label">CC Checksum</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">4</div>
+                    <div class="metric-label">Scan Points</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">&lt;1ms</div>
+                    <div class="metric-label">Scan Latency</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Features -->
+    <section class="related-features">
+        <div class="container">
+            <h2>Related Features</h2>
+            <div class="related-grid">
+                <a href="/pages/features/cognitive-security" class="related-card">
+                    <span class="card-label">Security & Compliance</span>
+                    <h3>Cognitive Security</h3>
+                    <p>The inbound counterpart to DLP. Detects and neutralizes prompt injection attacks across all agent input vectors before they reach the LLM.</p>
+                </a>
+                <a href="/pages/features/audit-trail" class="related-card">
+                    <span class="card-label">Security & Compliance</span>
+                    <h3>Audit Trail</h3>
+                    <p>Every DLP redaction and block generates a signed, tamper-proof audit record with SIEM webhook export to your existing security stack.</p>
+                </a>
+                <a href="/pages/features/trust-scoring" class="related-card">
+                    <span class="card-label">Trust & Identity</span>
+                    <h3>Trust Score System</h3>
+                    <p>DLP violations feed into the Compliance pillar of the trust score, automatically reducing an agent's capabilities when data handling issues are detected.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="feature-cta">
+        <div class="container">
+            <h2>Ship AI Agents Without Shipping Your Data</h2>
+            <p>Enterprise-grade PII protection for every agent in your fleet. Configurable per-org, enforced automatically.</p>
+            <div class="cta-actions">
+                <a href="/pages/signup" class="btn btn-primary btn-lg">Get Started Free</a>
+                <a href="/pages/docs" class="btn btn-outline btn-lg">Read the Docs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <p>The identity and trust infrastructure for AI agents. A DatOps product.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/scloud57185/dat-framework" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://x.com/DatOpsAI" aria-label="X">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="/#features">Features</a></li>
+                        <li><a href="/#use-cases">Use Cases</a></li>
+                        <li><a href="/pages/docs">Documentation</a></li>
+                        <li><a href="/pages/pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Developers</h4>
+                    <ul>
+                        <li><a href="/pages/docs#api-agents">API Reference</a></li>
+                        <li><a href="/pages/docs#sdk-javascript">SDK</a></li>
+                        <li><a href="/#demos">Live Demos</a></li>
+                        <li><a href="https://github.com/scloud57185/dat-framework" target="_blank" rel="noopener">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/pages/about">About</a></li>
+                        <li><a href="/pages/blog">Blog</a></li>
+                        <li><a href="/pages/careers">Careers</a></li>
+                        <li><a href="/pages/enterprise#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DatOps, Inc. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="/pages/privacy">Privacy Policy</a>
+                    <a href="/pages/terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=9"></script>
+</body>
+</html>

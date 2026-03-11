@@ -1,0 +1,36 @@
+# =============================================================================
+# OpenClaw Agent with DAT Trust Plugin
+# Standalone demo — connects to live DAT platform at datops.ai
+#
+# Usage:
+#   cp .env.example .env        # Add your ANTHROPIC_API_KEY
+#   docker compose build
+#   docker compose up -d
+#   # Open: http://localhost:18789?token=openclaw-dat-demo-token
+# =============================================================================
+
+services:
+  openclaw-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: openclaw-dat-agent
+    ports:
+      - "18789:18789"
+    user: root
+    env_file:
+      - .env
+    environment:
+      - HOME=/home/node
+      - TERM=xterm-256color
+      - OPENCLAW_GATEWAY_TOKEN=${OPENCLAW_GATEWAY_TOKEN:-openclaw-dat-demo-token}
+    volumes:
+      # Persist config + plugin + state across restarts
+      - openclaw-home:/home/node/.openclaw
+      # Workspace for agent file operations
+      - ./workspace:/home/node/.openclaw/workspace
+    init: true
+    restart: unless-stopped
+
+volumes:
+  openclaw-home:

@@ -1,0 +1,67 @@
+# ============================================================================
+# DAT Platform - PostgreSQL Alert Rules
+# Proactive monitoring for database health
+# ============================================================================
+
+groups:
+  - name: postgresql
+    rules:
+      # Alert when total connections exceed 75% of max_connections (200)
+      - alert: PostgresConnectionsHigh
+        expr: sum(pg_stat_activity_count) > 150
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "PostgreSQL connections are high"
+          description: "Total connections ({{ $value }}) exceed 75% of max_connections (200). Consider checking for connection leaks."
+
+      # Alert when connections exceed 90%
+      - alert: PostgresConnectionsCritical
+        expr: sum(pg_stat_activity_count) > 180
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "PostgreSQL connections critically high"
+          description: "Total connections ({{ $value }}) exceed 90% of max_connections (200). Services may fail to connect."
+
+      # Alert when cache hit ratio drops below 95%
+      - alert: PostgresCacheHitLow
+        expr: pg_stat_database_blks_cache_hit_ratio < 0.95
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "PostgreSQL cache hit ratio low for {{ $labels.database }}"
+          description: "Cache hit ratio is {{ $value | humanizePercentage }}. Consider increasing shared_buffers."
+
+      # Alert when deadlocks are detected
+      - alert: PostgresDeadlocks
+        expr: increase(pg_stat_database_transactions_deadlocks[5m]) > 0
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: "PostgreSQL deadlock detected in {{ $labels.database }}"
+          description: "{{ $value }} deadlocks detected in the last 5 minutes."
+
+      # Alert when long-running transactions exceed 60 seconds
+      - alert: PostgresLongTransaction
+        expr: pg_stat_activity_max_tx_duration_max_tx_duration_seconds > 60
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Long-running transaction in {{ $labels.database }}"
+          description: "Transaction running for {{ $value | humanizeDuration }}. Check for stuck queries."
+
+      # Alert when slow queries persist
+      - alert: PostgresSlowQueries
+        expr: pg_slow_queries_count > 5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Multiple slow queries in {{ $labels.database }}"
+          description: "{{ $value }} queries running longer than 5 seconds in {{ $labels.database }}."

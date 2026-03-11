@@ -1,0 +1,1043 @@
+version: '3.8'
+
+# ============================================================================
+# DAT Platform - Docker Compose Configuration
+# Decentralized Agent Trust: The Identity & Trust Layer for AI Agents
+# ============================================================================
+# Application services communicate internally via Docker network.
+# Only nginx is exposed externally (ports 80/443) as the reverse proxy.
+# To debug a specific service directly, add a ports section:
+#   ports:
+#     - "<host-port>:<container-port>"
+
+services:
+  # ==========================================================================
+  # Core Services
+  # ==========================================================================
+
+  identity-service:
+    build:
+      context: .
+      dockerfile: src/services/identity/Dockerfile
+    container_name: dat-identity-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-changeme}@postgres:5432/dat_identity
+      - REDIS_URL=redis://redis:6379
+      - DAT_NETWORK=testnet
+      - API_BASE_URL=http://localhost:3001
+      - LOG_LEVEL=info
+      - CORS_ORIGIN=http://localhost:8080,http://localhost:3000,https://example.com,https://www.example.com,https://api.example.com
+      - VERIFIER_SERVICE_URL=http://verifier-service:3010
+      - ENABLE_DVN=true
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASS=${SMTP_PASS:-}
+      - SMTP_FROM=${SMTP_FROM:-DAT Platform <noreply@example.com>}
+      - APP_URL=${APP_URL:-https://example.com}
+      - ORG_WEBHOOK_URL=http://org-webhook-service:3016
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  binding-service:
+    build:
+      context: .
+      dockerfile: src/services/binding/Dockerfile
+    container_name: dat-binding-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3002
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-changeme}@postgres:5432/dat_binding
+      - REDIS_URL=redis://redis:6379
+      - IDENTITY_SERVICE_URL=http://identity-service:3001
+    depends_on:
+      - postgres
+      - redis
+      - identity-service
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  authorization-service:
+    build:
+      context: .
+      dockerfile: src/services/authorization/Dockerfile
+    container_name: dat-authorization-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3003
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-changeme}@postgres:5432/dat_auth
+      - REDIS_URL=redis://redis:6379
+      - OPA_URL=http://opa:8181
+      - IDENTITY_SERVICE_URL=http://identity-service:3001
+      - BINDING_SERVICE_URL=http://binding-service:3002
+      - MONITORING_SERVICE_URL=http://monitoring-service:3005
+      - ESCROW_SERVICE_URL=http://escrow-service:3013
+      - ENABLE_DVN=true
+      - ENABLE_ZK=true
+      - ENABLE_TEE=true
+      - ENABLE_ESCROW=true
+    depends_on:
+      - postgres
+      - redis
+      - opa
+      - monitoring-service
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  gateway-service:
+    build:
+      context: .
+      dockerfile: src/services/gateway/Dockerfile
+    container_name: dat-gateway-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3004
+      - REDIS_URL=redis://redis:6379
+      - IDENTITY_SERVICE_URL=http://identity-service:3001
+      - AGENT_REGISTRY_URL=http://agent-registry-service:3015
+      - BINDING_SERVICE_URL=http://binding-service:3002
+      - AUTHORIZATION_SERVICE_URL=http://authorization-service:3003
+      - MONITORING_SERVICE_URL=http://monitoring-service:3005
+      - REPUTATION_SERVICE_URL=http://reputation-service:3006
+      - REPUTATION_ADMIN_SECRET=${REPUTATION_ADMIN_SECRET:-}
+      - OKTA_WEBHOOK_SECRET=${OKTA_WEBHOOK_SECRET:-}
+      - OKTA_API_KEY_SECRET=${OKTA_API_KEY_SECRET:-}
+      - OKTA_EVENT_HOOK_ENABLED=${OKTA_EVENT_HOOK_ENABLED:-true}
+      - X402_ENABLED=${X402_ENABLED:-false}
+      - X402_WALLET_ADDRESS=${X402_WALLET_ADDRESS:-}
+      - X402_FACILITATOR_URL=${X402_FACILITATOR_URL:-https://x402.org/facilitator}
+      - X402_NETWORK=${X402_NETWORK:-eip155:84532}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_WEBHOOK_SECRET=${TELEGRAM_WEBHOOK_SECRET:-}
+      - DAT_AGENT_URL=http://dat-agent-service:3018
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      # Slack bot gateway
+      - SLACK_BOT_TOKEN=${SLACK_BOT_TOKEN:-}
+      - SLACK_SIGNING_SECRET=${SLACK_SIGNING_SECRET:-}
+      - SLACK_APP_ID=${SLACK_APP_ID:-}
+      # MS Teams bot gateway
+      - TEAMS_APP_ID=${TEAMS_APP_ID:-}
+      - TEAMS_APP_SECRET=${TEAMS_APP_SECRET:-}
+      - TEAMS_TENANT_ID=${TEAMS_TENANT_ID:-}
+      # WhatsApp bot gateway
+      - WHATSAPP_PHONE_NUMBER_ID=${WHATSAPP_PHONE_NUMBER_ID:-}
+      - WHATSAPP_APP_SECRET=${WHATSAPP_APP_SECRET:-}
+      - WHATSAPP_ACCESS_TOKEN=${WHATSAPP_ACCESS_TOKEN:-}
+      - WHATSAPP_VERIFY_TOKEN=${WHATSAPP_VERIFY_TOKEN:-}
+      # SIEM webhook export (spend alerts)
+      - ORG_WEBHOOK_URL=http://org-webhook-service:3016
+    depends_on:
+      - redis
+      - identity-service
+      - binding-service
+      - authorization-service
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  monitoring-service:
+    build:
+      context: .
+      dockerfile: src/services/monitoring/Dockerfile
+    container_name: dat-monitoring-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3005
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-changeme}@timescaledb:5432/dat_events
+      - REDIS_URL=redis://redis:6379
+      - ANOMALY_DETECTION_URL=http://anomaly-detection-service:3008
+      - AGENT_REGISTRY_URL=http://agent-registry-service:3015
+      - REPUTATION_ADMIN_SECRET=${REPUTATION_ADMIN_SECRET:-}
+    depends_on:
+      - timescaledb
+      - redis
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  reputation-service:
+    build:
+      context: .
+      dockerfile: src/services/reputation/Dockerfile
+    container_name: dat-reputation-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3006
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-changeme}@postgres:5432/dat_reputation
+      - REDIS_URL=redis://redis:6379
+      - IDENTITY_SERVICE_URL=http://identity-service:3001
+      - MONITORING_SERVICE_URL=http://monitoring-service:3005
+      - ANOMALY_DETECTION_URL=http://anomaly-detection-service:3008
+      - ORG_WEBHOOK_URL=http://org-webhook-service:3016
+      # Signed audit records (Ed25519 key encryption at rest)
+      - CREDENTIAL_ENCRYPTION_KEY=${CREDENTIAL_ENCRYPTION_KEY:-}
+      # Data retention — MinIO archive storage
+      - S3_ENDPOINT=http://minio:9000
+      - S3_REGION=us-east-1
+      - S3_ACCESS_KEY=${MINIO_ROOT_USER:-minio}
+      - S3_SECRET_KEY=${MINIO_ROOT_PASSWORD:-changeme}
+      - S3_BUCKET=dat-signal-archive
+      - S3_FORCE_PATH_STYLE=true
+      - SIGNAL_RETENTION_DAYS=90
+    depends_on:
+      - postgres
+      - redis
+      - identity-service
+      - minio
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  graphql-service:
+    build:
+      context: .
+      dockerfile: src/services/graphql/Dockerfile
+    container_name: dat-graphql-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3007
+      - REDIS_URL=redis://redis:6379
+      - IDENTITY_SERVICE_URL=http://identity-service:3001
+      - BINDING_SERVICE_URL=http://binding-service:3002
+      - AUTHORIZATION_SERVICE_URL=http://authorization-service:3003
+      - MONITORING_SERVICE_URL=http://monitoring-service:3005
+      - REPUTATION_SERVICE_URL=http://reputation-service:3006
+      - VERIFIER_SERVICE_URL=http://verifier-service:3010
+      - ZK_SERVICE_URL=http://zk-service:3011
+      - TEE_ATTESTATION_SERVICE_URL=http://tee-attestation-service:3012
+      - ESCROW_SERVICE_URL=http://escrow-service:3013
+      - REPUTATION_ADMIN_SECRET=${REPUTATION_ADMIN_SECRET:-}
+    depends_on:
+      - redis
+      - identity-service
+      - binding-service
+      - authorization-service
+      - monitoring-service
+      - reputation-service
+      - verifier-service
+      - zk-service
+      - tee-attestation-service
+      - escrow-service
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  anomaly-detection-service:
+    build:
+      context: .
+      dockerfile: src/services/anomaly-detection/Dockerfile
+    container_name: dat-anomaly-detection-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3008
+      - REDIS_URL=redis://redis:6379
+      - MONITORING_SERVICE_URL=http://monitoring-service:3005
+      - REPUTATION_ADMIN_SECRET=${REPUTATION_ADMIN_SECRET:-}
+    depends_on:
+      - redis
+      - monitoring-service
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  audit-storage-service:
+    build:
+      context: .
+      dockerfile: src/services/audit-storage/Dockerfile
+    container_name: dat-audit-storage-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3009
+      - REDIS_URL=redis://redis:6379
+      - S3_ENDPOINT=http://minio:9000
+      - S3_REGION=us-east-1
+      - S3_ACCESS_KEY=${MINIO_ROOT_USER:-minio}
+      - S3_SECRET_KEY=${MINIO_ROOT_PASSWORD:-changeme}
+      - S3_BUCKET=dat-audit-logs
+      - S3_FORCE_PATH_STYLE=true
+    depends_on:
+      - redis
+      - minio
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  # ==========================================================================
+  # Phase 4 Services (DVN, ZK, TEE, Escrow)
+  # ==========================================================================
+
+  verifier-service:
+    build:
+      context: .
+      dockerfile: src/services/verifier/Dockerfile
+    container_name: dat-verifier-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3010
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-changeme}@postgres:5432/dat_verifier
+      - REDIS_URL=redis://redis:6379
+      - IDENTITY_SERVICE_URL=http://identity-service:3001
+      - REPUTATION_SERVICE_URL=http://reputation-service:3006
+      - ESCROW_SERVICE_URL=http://escrow-service:3013
+      - ENABLE_DVN=true
+      - DEFAULT_THRESHOLD=0.67
+      - MIN_VERIFIERS=3
+      - MAX_VERIFIERS=7
+      - VOTING_DEADLINE_HOURS=24
+      - ANOMALY_DETECTION_URL=http://anomaly-detection-service:3008
+      - ORACLE_ENABLED=true
+      - ORACLE_CHECK_INTERVAL=30000
+      - ORACLE_PICKUP_DELAY_MS=30000
+      - CREDENTIAL_ENCRYPTION_KEY=${CREDENTIAL_ENCRYPTION_KEY:-default_dev_key_change_in_production}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      identity-service:
+        condition: service_started
+      escrow-service:
+        condition: service_started
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  zk-service:
+    build:
+      context: .
+      dockerfile: src/services/zk/Dockerfile
+    container_name: dat-zk-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3011
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-changeme}@postgres:5432/dat_zk
+      - REDIS_URL=redis://redis:6379
+      - IDENTITY_SERVICE_URL=http://identity-service:3001
+      - BINDING_SERVICE_URL=http://binding-service:3002
+      - REPUTATION_SERVICE_URL=http://reputation-service:3006
+      - S3_ENDPOINT=http://minio:9000
+      - S3_REGION=us-east-1
+      - S3_ACCESS_KEY=${MINIO_ROOT_USER:-minio}
+      - S3_SECRET_KEY=${MINIO_ROOT_PASSWORD:-changeme}
+      - S3_BUCKET=dat-zk-circuits
+      - S3_FORCE_PATH_STYLE=true
+      - ENABLE_ZK=true
+      # Verifiable Credentials
+      - DAT_ORG_DID=did:dat:testnet:org_example_00000000
+      - REPUTATION_ADMIN_SECRET=${REPUTATION_ADMIN_SECRET:-}
+      - AGENT_REGISTRY_URL=http://agent-registry-service:3015
+      - CREDENTIAL_ENCRYPTION_KEY=${CREDENTIAL_ENCRYPTION_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  tee-attestation-service:
+    build:
+      context: .
+      dockerfile: src/services/tee-attestation/Dockerfile
+    container_name: dat-tee-attestation-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3012
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-changeme}@postgres:5432/dat_tee
+      - REDIS_URL=redis://redis:6379
+      - IDENTITY_SERVICE_URL=http://identity-service:3001
+      - REPUTATION_SERVICE_URL=http://reputation-service:3006
+      - VERIFIER_SERVICE_URL=http://verifier-service:3010
+      - S3_ENDPOINT=http://minio:9000
+      - S3_REGION=us-east-1
+      - S3_ACCESS_KEY=${MINIO_ROOT_USER:-minio}
+      - S3_SECRET_KEY=${MINIO_ROOT_PASSWORD:-changeme}
+      - S3_BUCKET=dat-tee-quotes
+      - S3_FORCE_PATH_STYLE=true
+      - ENABLE_TEE=true
+      - INTEL_PCS_API_KEY=
+      - ATTESTATION_INTERVAL_HOURS=24
+      - MAX_ATTESTATION_AGE_HOURS=72
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  escrow-service:
+    build:
+      context: .
+      dockerfile: src/services/escrow/Dockerfile
+    container_name: dat-escrow-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3013
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-changeme}@postgres:5432/dat_escrow
+      - REDIS_URL=redis://redis:6379
+      - IDENTITY_SERVICE_URL=http://identity-service:3001
+      - REPUTATION_SERVICE_URL=http://reputation-service:3006
+      - AUDIT_STORAGE_SERVICE_URL=http://audit-storage-service:3009
+      - VERIFIER_SERVICE_URL=http://verifier-service:3010
+      - REPUTATION_ADMIN_SECRET=${REPUTATION_ADMIN_SECRET:-}
+      - ENABLE_ESCROW=true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  # ==========================================================================
+  # ERC-8004 Bridge Service (Competitive Move 1)
+  # ==========================================================================
+
+  erc8004-bridge-service:
+    build:
+      context: .
+      dockerfile: src/services/erc8004-bridge/Dockerfile
+    container_name: dat-erc8004-bridge-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3017
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-changeme}@postgres:5432/dat_erc8004
+      - REDIS_URL=redis://redis:6379
+      - CORS_ORIGIN=http://localhost:8080,http://localhost:3000,https://example.com,https://www.example.com
+      - REPUTATION_SERVICE_URL=http://reputation-service:3006
+      - REPUTATION_ADMIN_SECRET=${REPUTATION_ADMIN_SECRET:-}
+      - ETHEREUM_RPC_URL=${ETHEREUM_RPC_URL:-}
+      - ETHEREUM_PRIVATE_KEY=${ETHEREUM_PRIVATE_KEY:-}
+      - ERC8004_REGISTRY_ADDRESS=${ERC8004_REGISTRY_ADDRESS:-}
+      - BRIDGE_SYNC_INTERVAL=300000
+      - BRIDGE_BATCH_SIZE=50
+      - BRIDGE_SCORE_THRESHOLD=5
+      - BRIDGE_AUTO_MAP_ENABLED=true
+      - BRIDGE_AUTO_MAP_THRESHOLD=70
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  # ==========================================================================
+  # Chatbot Service (Phase 3 Demo)
+  # ==========================================================================
+
+  chatbot-service:
+    build:
+      context: .
+      dockerfile: src/services/chatbot/Dockerfile
+    container_name: dat-chatbot-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3014
+      - REDIS_URL=redis://redis:6379
+      - IDENTITY_SERVICE_URL=http://identity-service:3001
+      - AGENT_REGISTRY_URL=http://agent-registry-service:3015
+      - BINDING_SERVICE_URL=http://binding-service:3002
+      - AUTHORIZATION_SERVICE_URL=http://authorization-service:3003
+      - MONITORING_SERVICE_URL=http://monitoring-service:3005
+      - REPUTATION_SERVICE_URL=http://reputation-service:3006
+      - ANOMALY_DETECTION_URL=http://anomaly-detection-service:3008
+      - DAT_ORG_DID=did:dat:testnet:org_example_00000000
+      - DAT_NETWORK=testnet
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - CHATBOT_DEFAULT_MODEL=${CHATBOT_DEFAULT_MODEL:-}
+      - REPUTATION_ADMIN_SECRET=${REPUTATION_ADMIN_SECRET:-}
+    depends_on:
+      redis:
+        condition: service_healthy
+      agent-registry-service:
+        condition: service_started
+      authorization-service:
+        condition: service_started
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  # ==========================================================================
+  # DAT Agent Framework (Autonomous ReAct Agent)
+  # ==========================================================================
+
+  dat-agent-service:
+    build:
+      context: .
+      dockerfile: src/services/dat-agent/Dockerfile
+    container_name: dat-agent-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3018
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-changeme}@postgres:5432/dat_agent
+      - REDIS_URL=redis://redis:6379
+      - AGENT_REGISTRY_URL=http://agent-registry-service:3015
+      - AUTHORIZATION_SERVICE_URL=http://authorization-service:3003
+      - REPUTATION_SERVICE_URL=http://reputation-service:3006
+      - MONITORING_SERVICE_URL=http://monitoring-service:3005
+      - ANOMALY_DETECTION_URL=http://anomaly-detection-service:3008
+      - DAT_ORG_DID=did:dat:testnet:org_example_00000000
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      - AGENT_DEFAULT_MODEL=${AGENT_DEFAULT_MODEL:-}
+      - REPUTATION_ADMIN_SECRET=${REPUTATION_ADMIN_SECRET:-}
+      - AGENT_WORKSPACE=/app/agent-workspace
+      # BYOK: identity service for org LLM config lookup
+      - IDENTITY_SERVICE_URL=http://identity-service:3001
+      # Phase 3: Network MCP server configuration
+      - AGENT_BRAVE_SEARCH_API_KEY=${AGENT_BRAVE_SEARCH_API_KEY:-}
+      - AGENT_HTTP_DOMAIN_WHITELIST=${AGENT_HTTP_DOMAIN_WHITELIST:-}
+      - AGENT_SMTP_HOST=${AGENT_SMTP_HOST:-}
+      - AGENT_SMTP_PORT=${AGENT_SMTP_PORT:-587}
+      - AGENT_SMTP_USER=${AGENT_SMTP_USER:-}
+      - AGENT_SMTP_PASS=${AGENT_SMTP_PASS:-}
+      - AGENT_SMTP_FROM=${AGENT_SMTP_FROM:-}
+      - AGENT_EMAIL_API_URL=${AGENT_EMAIL_API_URL:-}
+      # Telegram push alerts (proactive monitoring)
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      # Teams push alerts (token budget alerter)
+      - TEAMS_APP_ID=${TEAMS_APP_ID:-}
+      - TEAMS_APP_SECRET=${TEAMS_APP_SECRET:-}
+      - TEAMS_TENANT_ID=${TEAMS_TENANT_ID:-}
+      # WhatsApp push alerts (token budget alerter)
+      - WHATSAPP_ACCESS_TOKEN=${WHATSAPP_ACCESS_TOKEN:-}
+      - WHATSAPP_PHONE_NUMBER_ID=${WHATSAPP_PHONE_NUMBER_ID:-}
+      # Email inbox monitoring (email_check type)
+      - EMAIL_MCP_SERVICE_SECRET=${EMAIL_MCP_SERVICE_SECRET:-}
+      # Semantic RAG memory (embeddings)
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      # Firecrawl: proxy + stealth fallback for bot-protected sites
+      - FIRECRAWL_API_KEY=${FIRECRAWL_API_KEY:-}
+      # RapidAPI: structured real estate data (Zillow) — replaces web scraping
+      - RAPIDAPI_KEY=${RAPIDAPI_KEY:-}
+      # Fleet orchestration: trust-based auto-approve (replaces hardcoded AGENT_FLEET_DIDS)
+      - AGENT_ROLE=orchestrator
+      - FLEET_TRUST_THRESHOLD=${FLEET_TRUST_THRESHOLD:-50}
+      # Cryptographic identity layer (Ed25519 key encryption at rest)
+      - CREDENTIAL_ENCRYPTION_KEY=${CREDENTIAL_ENCRYPTION_KEY:-}
+      # ZK service for Verifiable Credentials
+      - ZK_SERVICE_URL=http://zk-service:3011
+      # SIEM webhook export (fire-and-forget event forwarding)
+      - ORG_WEBHOOK_URL=http://org-webhook-service:3016
+    volumes:
+      - agent-workspace:/app/agent-workspace
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  # ==========================================================================
+  # DAT Agent Scout — Web Research Specialist (port 3028)
+  # Same image as dat-agent-service, different env vars
+  # ==========================================================================
+
+  dat-agent-web:
+    build:
+      context: .
+      dockerfile: src/services/dat-agent/Dockerfile
+    container_name: dat-agent-web
+    environment:
+      - NODE_ENV=development
+      - PORT=3028
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-changeme}@postgres:5432/dat_agent_web
+      - REDIS_URL=redis://redis:6379
+      - AGENT_REGISTRY_URL=http://agent-registry-service:3015
+      - AUTHORIZATION_SERVICE_URL=http://authorization-service:3003
+      - REPUTATION_SERVICE_URL=http://reputation-service:3006
+      - MONITORING_SERVICE_URL=http://monitoring-service:3005
+      - ANOMALY_DETECTION_URL=http://anomaly-detection-service:3008
+      - DAT_ORG_DID=did:dat:testnet:org_example_00000000
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      - AGENT_DEFAULT_MODEL=${AGENT_DEFAULT_MODEL:-}
+      - REPUTATION_ADMIN_SECRET=${REPUTATION_ADMIN_SECRET:-}
+      - AGENT_WORKSPACE=/app/agent-workspace
+      - IDENTITY_SERVICE_URL=http://identity-service:3001
+      # Instance identity
+      - AGENT_INSTANCE_ID=web
+      - AGENT_NAME=DAT Agent Scout
+      - AGENT_DESCRIPTION=Web research specialist — search, browse, scrape, and analyze web content
+      - AGENT_ENDPOINT_PATH=/api/v1/agent-web
+      - AGENT_ENABLED_SERVERS=filesystem,web,http,browser,memory,delegation
+      - AGENT_ROLE=specialist
+      # Network MCP server configuration
+      - AGENT_BRAVE_SEARCH_API_KEY=${AGENT_BRAVE_SEARCH_API_KEY:-}
+      - AGENT_HTTP_DOMAIN_WHITELIST=${AGENT_HTTP_DOMAIN_WHITELIST:-}
+      # Semantic RAG memory (embeddings)
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      # Firecrawl: proxy + stealth fallback for bot-protected sites
+      - FIRECRAWL_API_KEY=${FIRECRAWL_API_KEY:-}
+      # RapidAPI: structured real estate data (Zillow) — replaces web scraping
+      - RAPIDAPI_KEY=${RAPIDAPI_KEY:-}
+      # Cryptographic identity layer (Ed25519 key encryption at rest)
+      - CREDENTIAL_ENCRYPTION_KEY=${CREDENTIAL_ENCRYPTION_KEY:-}
+    volumes:
+      - agent-workspace-web:/app/agent-workspace
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  # ==========================================================================
+  # DAT Agent Herald — Communications Specialist (port 3038)
+  # Same image as dat-agent-service, different env vars
+  # ==========================================================================
+
+  dat-agent-comms:
+    build:
+      context: .
+      dockerfile: src/services/dat-agent/Dockerfile
+    container_name: dat-agent-comms
+    environment:
+      - NODE_ENV=development
+      - PORT=3038
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-changeme}@postgres:5432/dat_agent_comms
+      - REDIS_URL=redis://redis:6379
+      - AGENT_REGISTRY_URL=http://agent-registry-service:3015
+      - AUTHORIZATION_SERVICE_URL=http://authorization-service:3003
+      - REPUTATION_SERVICE_URL=http://reputation-service:3006
+      - MONITORING_SERVICE_URL=http://monitoring-service:3005
+      - ANOMALY_DETECTION_URL=http://anomaly-detection-service:3008
+      - DAT_ORG_DID=did:dat:testnet:org_example_00000000
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      - AGENT_DEFAULT_MODEL=${AGENT_DEFAULT_MODEL:-}
+      - REPUTATION_ADMIN_SECRET=${REPUTATION_ADMIN_SECRET:-}
+      - AGENT_WORKSPACE=/app/agent-workspace
+      - IDENTITY_SERVICE_URL=http://identity-service:3001
+      # Instance identity
+      - AGENT_INSTANCE_ID=comms
+      - AGENT_NAME=DAT Agent Herald
+      - AGENT_DESCRIPTION=Communications specialist — email, calendar, messaging, and notifications
+      - AGENT_ENDPOINT_PATH=/api/v1/agent-comms
+      - AGENT_ENABLED_SERVERS=filesystem,email,memory,delegation
+      - AGENT_ROLE=specialist
+      # Email SMTP config
+      - AGENT_SMTP_HOST=${AGENT_SMTP_HOST:-}
+      - AGENT_SMTP_PORT=${AGENT_SMTP_PORT:-587}
+      - AGENT_SMTP_USER=${AGENT_SMTP_USER:-}
+      - AGENT_SMTP_PASS=${AGENT_SMTP_PASS:-}
+      - AGENT_SMTP_FROM=${AGENT_SMTP_FROM:-}
+      - AGENT_EMAIL_API_URL=${AGENT_EMAIL_API_URL:-}
+      - EMAIL_MCP_SERVICE_SECRET=${EMAIL_MCP_SERVICE_SECRET:-}
+      # Semantic RAG memory (embeddings)
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      # Cryptographic identity layer (didResolver private key encryption)
+      - CREDENTIAL_ENCRYPTION_KEY=${CREDENTIAL_ENCRYPTION_KEY:-}
+    volumes:
+      - agent-workspace-comms:/app/agent-workspace
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  # ==========================================================================
+  # Email MCP Service — Universal Email & Calendar (Microsoft, Google, IMAP)
+  # ==========================================================================
+
+  email-mcp-service:
+    build:
+      context: .
+      dockerfile: src/services/email-mcp/Dockerfile
+    container_name: email-mcp-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3019
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-changeme}@postgres:5432/dat_email_mcp
+      - REDIS_URL=redis://redis:6379
+      - CREDENTIAL_ENCRYPTION_KEY=${CREDENTIAL_ENCRYPTION_KEY:-}
+      - REPUTATION_ADMIN_SECRET=${REPUTATION_ADMIN_SECRET:-}
+      - EMAIL_MCP_SERVICE_SECRET=${EMAIL_MCP_SERVICE_SECRET:-}
+      - DAT_AGENT_URL=http://dat-agent-service:3018
+      # Register Connected App with Herald too (so Herald gets calendar tools)
+      - DAT_AGENT_EXTRA_URLS=http://dat-agent-comms:3038
+      # Microsoft OAuth
+      - MICROSOFT_CLIENT_ID=${MICROSOFT_CLIENT_ID:-}
+      - MICROSOFT_CLIENT_SECRET=${MICROSOFT_CLIENT_SECRET:-}
+      - MICROSOFT_TENANT_ID=${MICROSOFT_TENANT_ID:-common}
+      - MICROSOFT_REDIRECT_URI=${MICROSOFT_REDIRECT_URI:-https://www.example.com/api/v1/email/auth/callback/microsoft}
+      # Google OAuth
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET:-}
+      - GOOGLE_REDIRECT_URI=${GOOGLE_REDIRECT_URI:-https://www.example.com/api/v1/email/auth/callback/google}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  # ==========================================================================
+  # Decomposed Identity Services (P3 Architecture)
+  # ==========================================================================
+
+  agent-registry-service:
+    build:
+      context: .
+      dockerfile: src/services/agent-registry/Dockerfile
+    container_name: dat-agent-registry-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3015
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-changeme}@postgres:5432/dat_identity
+      - REDIS_URL=redis://redis:6379
+      - DAT_NETWORK=testnet
+      - LOG_LEVEL=info
+      - CORS_ORIGIN=http://localhost:8080,http://localhost:3000,https://example.com,https://www.example.com,https://api.example.com
+      - CREDENTIAL_ENCRYPTION_KEY=${CREDENTIAL_ENCRYPTION_KEY:-}
+      - API_BASE_URL=${API_BASE_URL:-https://api.example.com}
+      - VERIFIER_SERVICE_URL=http://verifier-service:3010
+      - ENABLE_DVN=${ENABLE_DVN:-false}
+      - COOKIE_SECRET=${COOKIE_SECRET:-CHANGE_THIS_COOKIE_SECRET}
+      - REPUTATION_SERVICE_URL=http://reputation-service:3006
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  org-webhook-service:
+    build:
+      context: .
+      dockerfile: src/services/org-webhook/Dockerfile
+    container_name: dat-org-webhook-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3016
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-changeme}@postgres:5432/dat_identity
+      - REDIS_URL=redis://redis:6379
+      - DAT_NETWORK=testnet
+      - LOG_LEVEL=info
+      - CORS_ORIGIN=http://localhost:8080,http://localhost:3000,https://example.com,https://www.example.com,https://api.example.com
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASS=${SMTP_PASS:-}
+      - SMTP_FROM=${SMTP_FROM:-DAT Platform <noreply@example.com>}
+      - COOKIE_SECRET=${COOKIE_SECRET:-CHANGE_THIS_COOKIE_SECRET}
+      # SIEM webhook export
+      - CREDENTIAL_ENCRYPTION_KEY=${CREDENTIAL_ENCRYPTION_KEY:-}
+      - REPUTATION_ADMIN_SECRET=${REPUTATION_ADMIN_SECRET:-}
+      # Compliance reports (internal HTTP to reputation service)
+      - REPUTATION_SERVICE_URL=http://reputation-service:3006
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  # ==========================================================================
+  # AutoTune Service (Karpathy-inspired parameter optimization)
+  # ==========================================================================
+
+  autotune-service:
+    build:
+      context: .
+      dockerfile: src/services/autotune/Dockerfile
+    container_name: dat-autotune-service
+    environment:
+      - NODE_ENV=development
+      - PORT=3020
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-changeme}@postgres:5432/dat_autotune
+      - REDIS_URL=redis://redis:6379
+      - LOG_LEVEL=info
+      - CORS_ORIGIN=http://localhost:8080,http://localhost:3000,https://example.com,https://www.example.com,https://api.example.com
+      # Target services for metrics collection and parameter overrides
+      - ANOMALY_DETECTION_URL=http://anomaly-detection-service:3008
+      - REPUTATION_SERVICE_URL=http://reputation-service:3006
+      - DAT_AGENT_URL=http://dat-agent-service:3018
+      # SIEM forwarding
+      - ORG_WEBHOOK_URL=http://org-webhook-service:3016
+      - REPUTATION_ADMIN_SECRET=${REPUTATION_ADMIN_SECRET:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  # ==========================================================================
+  # API Gateway / Load Balancer
+  # ==========================================================================
+
+  nginx:
+    image: nginx:alpine
+    container_name: dat-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"
+    volumes:
+      - ./infrastructure/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./infrastructure/nginx/ssl:/etc/nginx/ssl:ro
+      - ./website:/var/www/website:ro
+      - ./logs/nginx:/var/log/nginx
+    depends_on:
+      - identity-service
+      - binding-service
+      - authorization-service
+      - gateway-service
+      - monitoring-service
+      - reputation-service
+      - graphql-service
+      - anomaly-detection-service
+      - audit-storage-service
+      - verifier-service
+      - zk-service
+      - tee-attestation-service
+      - escrow-service
+      - autotune-service
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  # ==========================================================================
+  # Data Stores
+  # ==========================================================================
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: dat-postgres
+    ports:
+      - "5432:5432"
+    entrypoint: ["/usr/local/bin/entrypoint-wrapper.sh", "postgres"]
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-changeme}
+      - POSTGRES_DB=dat_identity
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./infrastructure/postgres/entrypoint-wrapper.sh:/usr/local/bin/entrypoint-wrapper.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  pgbouncer:
+    image: edoburu/pgbouncer:1.22.1-p0
+    container_name: dat-pgbouncer
+    ports:
+      - "6432:6432"
+    environment:
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-changeme}@postgres:5432/dat_identity
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-changeme}
+    volumes:
+      - ./infrastructure/pgbouncer/pgbouncer.ini:/etc/pgbouncer/pgbouncer.ini:ro
+      - ./infrastructure/pgbouncer/userlist.txt:/etc/pgbouncer/userlist.txt:ro
+    entrypoint: ["/bin/sh", "-c", "cp /etc/pgbouncer/userlist.txt /tmp/userlist.txt && sed -i \"s/POSTGRES_PASSWORD_PLACEHOLDER/$${POSTGRES_PASSWORD}/g\" /tmp/userlist.txt && exec pgbouncer /etc/pgbouncer/pgbouncer.ini"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 6432 -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  postgres-exporter:
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.16.0
+    container_name: dat-postgres-exporter
+    ports:
+      - "9187:9187"
+    environment:
+      - DATA_SOURCE_NAME=postgresql://postgres:${POSTGRES_PASSWORD:-changeme}@postgres:5432/postgres?sslmode=disable
+    volumes:
+      - ./infrastructure/postgres_exporter/queries.yaml:/etc/postgres_exporter/queries.yaml:ro
+    command:
+      - '--extend.query-path=/etc/postgres_exporter/queries.yaml'
+      - '--collector.stat_statements'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    container_name: dat-timescaledb
+    ports:
+      - "5433:5432"
+    entrypoint: ["/usr/local/bin/entrypoint-wrapper.sh", "postgres"]
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-changeme}
+      - POSTGRES_DB=dat_events
+    volumes:
+      - timescale_data:/var/lib/postgresql/data
+      - ./infrastructure/postgres/entrypoint-wrapper.sh:/usr/local/bin/entrypoint-wrapper.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: dat-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:latest
+    container_name: dat-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER:-minio}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD:-changeme}
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  # ==========================================================================
+  # Supporting Services
+  # ==========================================================================
+
+  opa:
+    image: openpolicyagent/opa:latest
+    container_name: dat-opa
+    ports:
+      - "8181:8181"
+    command:
+      - "run"
+      - "--server"
+      - "--addr=:8181"
+      - "--log-level=info"
+      - "/policies"
+    volumes:
+      - ./infrastructure/opa/policies:/policies
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  # ==========================================================================
+  # Observability
+  # ==========================================================================
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: dat-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infrastructure/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./infrastructure/prometheus/rules:/etc/prometheus/rules
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: dat-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-changeme}
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./infrastructure/grafana/provisioning:/etc/grafana/provisioning
+    depends_on:
+      - prometheus
+    networks:
+      - dat-network
+    restart: unless-stopped
+
+# ============================================================================
+# Networks
+# ============================================================================
+
+networks:
+  dat-network:
+    driver: bridge
+
+# ============================================================================
+# Volumes
+# ============================================================================
+
+volumes:
+  postgres_data:
+  timescale_data:
+  redis_data:
+  minio_data:
+  prometheus_data:
+  grafana_data:
+  agent-workspace:
+  agent-workspace-web:
+  agent-workspace-comms:

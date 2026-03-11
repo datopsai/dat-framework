@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Verify Email - DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <script src="../js/auth-guard.js?v=4"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css?v=4">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <!-- Left side - Branding -->
+        <div class="auth-branding">
+            <div class="auth-branding-content">
+                <a href="/" class="logo">
+                    <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield"><span class="logo-text">DAT Framework</span>
+                </a>
+                <a href="/" class="back-home-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+                    Back to Home
+                </a>
+                <h1>Almost there!</h1>
+                <p>We need to verify your email to keep your account secure and prevent unauthorized access.</p>
+
+                <div class="auth-features">
+                    <div class="auth-feature">
+                        <div class="auth-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Check Your Inbox</h4>
+                            <p>We sent a 6-digit code to your email</p>
+                        </div>
+                    </div>
+                    <div class="auth-feature">
+                        <div class="auth-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Code Expires in 24 Hours</h4>
+                            <p>Request a new code if yours expires</p>
+                        </div>
+                    </div>
+                    <div class="auth-feature">
+                        <div class="auth-feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Secure Verification</h4>
+                            <p>Protects your account from unauthorized access</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="auth-branding-bg">
+                <div class="grid-pattern"></div>
+                <div class="gradient-orb orb-1"></div>
+            </div>
+        </div>
+
+        <!-- Right side - Verification Form -->
+        <div class="auth-form-container">
+            <div class="auth-form-wrapper">
+                <a href="/" class="back-home-link back-home-mobile">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+                    Back to Home
+                </a>
+                <div class="auth-form-header">
+                    <div class="verify-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary-light)" stroke-width="1.5">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </div>
+                    <h2>Check your email</h2>
+                    <p class="verify-subtitle">We sent a verification code to<br>
+                        <strong id="verificationEmail" class="verify-email-highlight">your email</strong>
+                    </p>
+                </div>
+
+                <form id="verifyEmailForm" class="auth-form">
+                    <div class="form-group">
+                        <label>Enter verification code</label>
+                        <div class="code-inputs">
+                            <input type="text" class="code-input" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="one-time-code" autofocus>
+                            <input type="text" class="code-input" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                            <input type="text" class="code-input" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                            <input type="text" class="code-input" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                            <input type="text" class="code-input" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                            <input type="text" class="code-input" maxlength="1" inputmode="numeric" pattern="[0-9]">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">
+                        Verify Email
+                    </button>
+                </form>
+
+                <div class="verify-actions">
+                    <p>Didn't receive the code?</p>
+                    <button id="resendBtn" class="btn-link">Resend code</button>
+                    <span class="verify-separator">or</span>
+                    <a href="signup" class="btn-link">Use a different email</a>
+                </div>
+
+                <p class="auth-footer">
+                    Check your spam folder if you don't see the email.<br>
+                    Need help? <a href="mailto:support@datops.ai">Contact support</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/dashboard-modal.js?v=1"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/verify-email-token.js?v=1"></script>
+</body>
+</html>

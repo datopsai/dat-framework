@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Trail | DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <link rel="stylesheet" href="../../css/style.css?v=24">
+    <link rel="stylesheet" href="../../css/feature-pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header: Two-layer Okta-style -->
+    <header class="site-header">
+        <!-- Layer 1: Utility Bar -->
+        <div class="utility-bar">
+            <div class="container">
+                <div class="utility-left">
+                    <span class="utility-announcement">
+                        DAT Agent is live — multi-agent fleet across Teams, Slack & Telegram.
+                        <a href="/#dat-agent">Learn more &rarr;</a>
+                    </span>
+                </div>
+                <div class="utility-right">
+                    <a href="/pages/docs" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Docs
+                    </a>
+                    <a href="/pages/login" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Layer 2: Floating Pill Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-pill">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <ul class="nav-links">
+                        <li class="has-dropdown">
+                            <a href="/#features">Platform</a>
+                            <div class="mega-dropdown cols-3">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Trust &amp; Identity</h4>
+                                        <a href="/pages/features/trust-scoring">Trust Score System</a>
+                                        <a href="/pages/features/decentralized-identity">Decentralized Identity (DID)</a>
+                                        <a href="/pages/features/zk-identity">ZK-Identity Proofs <span class="badge">New</span></a>
+                                        <a href="/pages/features/scoped-authorization">Scoped Authorization</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Security &amp; Compliance</h4>
+                                        <a href="/pages/features/egress-dlp">Egress DLP</a>
+                                        <a href="/pages/features/anomaly-detection">ML Anomaly Detection</a>
+                                        <a href="/pages/features/audit-trail">Audit Trail</a>
+                                        <a href="/pages/features/cognitive-security">Cognitive Security <span class="badge">New</span></a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Agent Runtime</h4>
+                                        <a href="/pages/features/dynamic-scoping">Dynamic Scoping</a>
+                                        <a href="/pages/features/multi-agent-delegation">Multi-Agent Delegation <span class="badge">New</span></a>
+                                        <a href="/pages/features/proactive-monitoring">Proactive Monitoring <span class="badge">New</span></a>
+                                        <a href="/pages/features/skill-builder">Custom Skill Builder <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/#use-cases">Solutions</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Use Cases</h4>
+                                        <a href="/pages/features/personal-ai">Personal AI Assistant</a>
+                                        <a href="/pages/features/financial-agents">Financial Agents</a>
+                                        <a href="/pages/features/healthcare-ai">Healthcare AI</a>
+                                        <a href="/pages/features/enterprise-automation">Enterprise Automation</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Integrations</h4>
+                                        <a href="/pages/features/okta-integration">Okta Integration</a>
+                                        <a href="/pages/features/erc8004-bridge">ERC-8004 Bridge <span class="badge">New</span></a>
+                                        <a href="/pages/features/x402-payments">x402 Payments <span class="badge">New</span></a>
+                                        <a href="/pages/features/mcp-tool-servers">MCP Tool Servers <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/pages/docs">Developers</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Resources</h4>
+                                        <a href="/pages/docs">Documentation</a>
+                                        <a href="/pages/features/taas-api">API Reference (TaaS)</a>
+                                        <a href="/#demos">Live Demos</a>
+                                        <a href="/pages/features/sdk">SDK (JS / Python)</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Open Source</h4>
+                                        <a href="https://github.com/scloud57185/dat-framework" target="_blank" rel="noopener">GitHub</a>
+                                        <a href="/pages/compare">Compare Platforms</a>
+                                        <a href="/#architecture">Architecture</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="/pages/registry">Trust Registry</a></li>
+                        <li><a href="/pages/enterprise">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="nav-actions">
+                    <a href="/pages/signup" class="btn btn-primary nav-cta">Get Started Free</a>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Feature Hero -->
+    <section class="feature-hero">
+        <div class="hero-bg">
+            <div class="grid-pattern"></div>
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+        </div>
+        <div class="container">
+            <div class="feature-breadcrumb">
+                <a href="/">Home</a>
+                <span class="separator">&#9656;</span>
+                <a href="/#features">Platform</a>
+                <span class="separator">&#9656;</span>
+                <span>Audit Trail</span>
+            </div>
+            <div class="feature-hero-content">
+                <span class="section-label">Security & Compliance</span>
+                <h1>Cryptographically <span class="gradient-text">Signed Audit Records</span></h1>
+                <p class="feature-subtitle">
+                    Every trust signal and task step Ed25519 signed at creation.
+                    Tamper-evident audit trail with SIEM webhook export.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: Ed25519 Signed Records -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tamper-Evident by Design</h2>
+                <p>Every record carries a cryptographic signature from the moment it is created. Retroactive manipulation is mathematically impossible.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>Audit Records That Prove Their Own Integrity</h3>
+                    <p>
+                        When a regulator asks "how do you know this trust signal was not modified after the
+                        fact?" most platforms have no answer. DAT signs every trust signal and every task
+                        step with Ed25519 at the moment of creation. The signature, signed payload, and
+                        signer DID are stored alongside the record. Anyone can verify integrity independently
+                        using the public key endpoint &mdash; no database access required.
+                    </p>
+                    <ul>
+                        <li><strong>Trust Signal Signing</strong> &mdash; Every signal created by the reputation service is signed by did:dat:service:reputation. Canonical JSON payload ensures deterministic signature verification</li>
+                        <li><strong>Task Step Signing</strong> &mdash; Every ReAct iteration step (thought, action, observation) is signed by the agent's own DID. The agent cryptographically attests to its own execution trace</li>
+                        <li><strong>Signature Format</strong> &mdash; hex:timestamp:nonce &mdash; the signature includes a timestamp and nonce to prevent replay attacks and prove creation time</li>
+                        <li><strong>Public Verification</strong> &mdash; GET /api/v1/signals/meta/signing-key returns the public key. POST /api/v1/signals/meta/verify validates any record. Zero trust required</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>Ed25519 Audit Record Signing
+==============================
+
+On TrustSignal creation:
+  1. Build canonical payload
+     payload = JSON.stringify({
+       agentDid, signal, category,
+       weight, description, source,
+       pillar, metadata
+     })
+
+  2. Sign with service key
+     signature = Ed25519.sign(
+       payload,
+       privateKey  // AES-256-GCM
+     )                // encrypted
+
+  3. Store alongside record
+     record.signature    = "a7f3..."
+     record.signedPayload = base64
+     record.signerDid    = "did:dat:
+       service:reputation"
+
+Verification (anyone, anytime):
+  GET  /signing-key -> publicKey
+  POST /verify {
+    signature, signedPayload
+  }
+  -> { valid: true,
+       signerDid: "did:dat:..." }
+
+Tamper attempt:
+  Modify record -> signature invalid
+  Re-sign -> wrong private key
+  Forge key -> DID resolution fails</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: SIEM Webhook Export -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>SIEM Webhook Export</h2>
+                <p>Forward signed events to Splunk, Sentinel, Elastic, or Datadog in real time. Your SOC sees everything.</p>
+            </div>
+            <div class="feature-grid reversed">
+                <div class="feature-text">
+                    <h3>Your SIEM, Your Rules, Our Signatures</h3>
+                    <p>
+                        Enterprise SOC teams do not monitor agent platforms through custom dashboards.
+                        They use Splunk, Microsoft Sentinel, Elastic, and Datadog. DAT's SIEM webhook
+                        export sends every trust signal, security event, investigation action, and
+                        approval decision to your existing infrastructure in a standardized JSON envelope,
+                        cryptographically signed with Ed25519 so your SIEM can verify authenticity independently.
+                    </p>
+                    <ul>
+                        <li><strong>7 Event Categories</strong> &mdash; trust_signal, security_event, investigation, approval, user_action, compliance_report, shadow_agent. Each with calibrated severity (1-10)</li>
+                        <li><strong>SiemEnvelope Format</strong> &mdash; Standardized JSON with version, ID, timestamp, source, orgDid, eventCategory, severity, and full event data. Parseable by any SIEM</li>
+                        <li><strong>Ed25519 Envelope Signing</strong> &mdash; Every envelope is signed before delivery. Public key available at /api/v1/siem/signing-key. Dual delivery: JSON body fields + X-DAT-SIEM-Signature header</li>
+                        <li><strong>Smart Failure Handling</strong> &mdash; Auto-disables after 10 consecutive delivery failures. No silent data loss &mdash; delivery status tracked per organization</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>SIEM Webhook Export Pipeline
+==============================
+
+Source Services (8 total):
+  reputation  -> trust signals
+  identity    -> security events
+  dat-agent   -> approvals, denials,
+                 DLP, skills, nego.
+  org-webhook -> test events
+
+SiemEnvelope:
+{
+  "version": "1.0.0",
+  "id": "uuid-v4",
+  "timestamp": "2026-03-04T...",
+  "source": "dat-platform",
+  "orgDid": "did:dat:...",
+  "eventCategory": "trust_signal",
+  "eventType": "action_success",
+  "severity": 3,
+  "agentDid": "did:dat:...",
+  "data": { ... },
+  "signature": "hex...",
+  "signedAt": "2026-03-04T...",
+  "signerPublicKey": "hex..."
+}
+
+Auth Types:
+  bearer  -> Splunk HEC, Datadog
+  header  -> Elastic, Sentinel
+  none    -> internal/test
+
+Auto-disable: 10 consecutive fails
+Recovery: admin re-enables in UI</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Compliance Reporting -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Compliance Report Templates</h2>
+                <p>Generate SOC2, GDPR, and EU AI Act compliance reports with a single click. Export as PDF or CSV.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>Audit-Ready Reports in Seconds, Not Weeks</h3>
+                    <p>
+                        Preparing for a SOC2 Type II audit typically means weeks of manual evidence
+                        collection. DAT automates this entirely. The compliance report engine aggregates
+                        data from security events, user audit logs, agent registrations, SIEM configurations,
+                        and trust scores into structured reports that map directly to compliance control
+                        frameworks. Each report includes a weighted compliance score, open issue detection,
+                        and exportable evidence.
+                    </p>
+                    <ul>
+                        <li><strong>SOC2 Type II</strong> &mdash; 6 sections mapped to Common Criteria controls (CC6.1, CC6.6, CC7.2). Access control, change management, risk assessment, monitoring, incident response, data protection</li>
+                        <li><strong>GDPR Article 32</strong> &mdash; 5 sections covering data protection measures, access controls, encryption status, breach notification readiness, and data subject rights</li>
+                        <li><strong>EU AI Act</strong> &mdash; 5 sections addressing AI system transparency, risk management, human oversight, data governance, and technical documentation</li>
+                        <li><strong>100-Point Scoring</strong> &mdash; 7 weighted criteria: 2FA adoption, SIEM status, blacklisted agents, average trust, violations, audit completeness, failed login rate</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>Compliance Report Generation
+==============================
+
+Report Types:
+  SOC2     -> 6 sections, CC refs
+  GDPR     -> 5 sections, Art. 32
+  EU_AI_ACT -> 5 sections
+  General  -> custom
+
+Scoring Formula (100 pts):
+  2FA adoption      (15 pts)
+  SIEM configured   (15 pts)
+  No blacklisted    (15 pts)
+  Avg trust >= 60   (15 pts)
+  Low violations    (15 pts)
+  Audit complete    (15 pts)
+  Low failed logins (10 pts)
+
+Open Issue Detection (7 checks):
+  - Users without 2FA
+  - SIEM not configured
+  - Blacklisted agents present
+  - Low average trust score
+  - High violation count
+  - Incomplete audit trail
+  - Elevated failed login rate
+
+Export Formats:
+  PDF  -> jsPDF + AutoTable
+  CSV  -> BOM-prefixed Blob
+  SIEM -> compliance_report event
+
+Caching:
+  Redis 24h TTL per report
+  History: last 20 per org</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="feature-metrics">
+                <div class="metric-card">
+                    <div class="metric-value">Ed25519</div>
+                    <div class="metric-label">Record Signing</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">7</div>
+                    <div class="metric-label">Event Categories</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">3</div>
+                    <div class="metric-label">Report Templates</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">SIEM</div>
+                    <div class="metric-label">Real-Time Export</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Features -->
+    <section class="related-features">
+        <div class="container">
+            <h2>Related Features</h2>
+            <div class="related-grid">
+                <a href="/pages/features/egress-dlp" class="related-card">
+                    <span class="card-label">Security & Compliance</span>
+                    <h3>Egress DLP</h3>
+                    <p>PII redaction events are forwarded to your SIEM. Every redacted SSN, credit card, and API key is logged with severity-coded alerts.</p>
+                </a>
+                <a href="/pages/features/cognitive-security" class="related-card">
+                    <span class="card-label">Security & Compliance</span>
+                    <h3>Cognitive Security</h3>
+                    <p>Prompt injection detection events feed directly into the audit trail. Every blocked, sanitized, or logged injection attempt is recorded.</p>
+                </a>
+                <a href="/pages/features/trust-scoring" class="related-card">
+                    <span class="card-label">Trust & Identity</span>
+                    <h3>Trust Score System</h3>
+                    <p>Every trust signal that changes an agent's score is Ed25519 signed and exportable to your SIEM for continuous compliance monitoring.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="feature-cta">
+        <div class="container">
+            <h2>Compliance Without the Busywork</h2>
+            <p>Deploy agents with audit trails that satisfy SOC2, GDPR, and EU AI Act requirements out of the box. Start with a free account.</p>
+            <div class="cta-actions">
+                <a href="/pages/signup" class="btn btn-primary btn-lg">Get Started Free</a>
+                <a href="/pages/docs" class="btn btn-outline btn-lg">Read the Docs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <p>The identity and trust infrastructure for AI agents. A DatOps product.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/scloud57185/dat-framework" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://x.com/DatOpsAI" aria-label="X">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="/#features">Features</a></li>
+                        <li><a href="/#use-cases">Use Cases</a></li>
+                        <li><a href="/pages/docs">Documentation</a></li>
+                        <li><a href="/pages/pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Developers</h4>
+                    <ul>
+                        <li><a href="/pages/docs#api-agents">API Reference</a></li>
+                        <li><a href="/pages/docs#sdk-javascript">SDK</a></li>
+                        <li><a href="/#demos">Live Demos</a></li>
+                        <li><a href="https://github.com/scloud57185/dat-framework" target="_blank" rel="noopener">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/pages/about">About</a></li>
+                        <li><a href="/pages/blog">Blog</a></li>
+                        <li><a href="/pages/careers">Careers</a></li>
+                        <li><a href="/pages/enterprise#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DatOps, Inc. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="/pages/privacy">Privacy Policy</a>
+                    <a href="/pages/terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=9"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "@dat/identity-common",
+  "version": "1.0.0",
+  "description": "Shared middleware, error handling, and utilities for identity-derived services",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "express": "^5.2.1",
+    "zod": "^3.22.0",
+    "@dat/crypto": "*",
+    "ioredis": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "typescript": "^5.0.0"
+  }
+}

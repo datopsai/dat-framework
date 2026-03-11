@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DAT Enterprise - The trust infrastructure that makes it safe to let AI agents operate with real authority. Protect $50K+ agent transactions with verifiable accountability.">
+    <meta name="keywords" content="DAT, enterprise AI, agent security, AI governance, EU AI Act, SOC2, compliance, risk management">
+    <meta property="og:title" content="DAT Enterprise - The Underwriter of the Agentic Economy">
+    <meta property="og:description" content="Let your AI agents operate with real authority. Dynamic Scoping prevents catastrophic failures while keeping business running.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://www.datops.ai/images/og-card.png?v=2">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://www.datops.ai/images/og-card.png?v=2">
+    <title>DAT Enterprise - AI Agent Trust Infrastructure | DatOps</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <link rel="stylesheet" href="../css/style.css?v=24">
+    <link rel="stylesheet" href="../css/enterprise.css?v=6">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="enterprise-page">
+    <!-- Header: Two-layer Okta-style -->
+    <header class="site-header">
+        <!-- Layer 1: Utility Bar -->
+        <div class="utility-bar">
+            <div class="container">
+                <div class="utility-left">
+                    <span class="utility-announcement">
+                        DAT Agent is live — multi-agent fleet across Teams, Slack & Telegram.
+                        <a href="/#dat-agent">Learn more &rarr;</a>
+                    </span>
+                </div>
+                <div class="utility-right">
+                    <a href="docs" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Docs
+                    </a>
+                    <a href="login" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Layer 2: Floating Pill Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-pill">
+                    <a href="/" class="logo">
+                        <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <ul class="nav-links">
+                        <li class="has-dropdown">
+                            <a href="/#features">Platform</a>
+                            <div class="mega-dropdown cols-3">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Trust &amp; Identity</h4>
+                                        <a href="/pages/features/trust-scoring">Trust Score System</a>
+                                        <a href="/pages/features/decentralized-identity">Decentralized Identity (DID)</a>
+                                        <a href="/pages/features/zk-identity">ZK-Identity Proofs <span class="badge">New</span></a>
+                                        <a href="/pages/features/scoped-authorization">Scoped Authorization</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Security &amp; Compliance</h4>
+                                        <a href="/pages/features/egress-dlp">Egress DLP</a>
+                                        <a href="/pages/features/anomaly-detection">ML Anomaly Detection</a>
+                                        <a href="/pages/features/audit-trail">Audit Trail</a>
+                                        <a href="/pages/features/cognitive-security">Cognitive Security <span class="badge">New</span></a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Agent Runtime</h4>
+                                        <a href="/pages/features/dynamic-scoping">Dynamic Scoping</a>
+                                        <a href="/pages/features/multi-agent-delegation">Multi-Agent Delegation <span class="badge">New</span></a>
+                                        <a href="/pages/features/proactive-monitoring">Proactive Monitoring <span class="badge">New</span></a>
+                                        <a href="/pages/features/skill-builder">Custom Skill Builder <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/#use-cases">Solutions</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Use Cases</h4>
+                                        <a href="/pages/features/personal-ai">Personal AI Assistant</a>
+                                        <a href="/pages/features/financial-agents">Financial Agents</a>
+                                        <a href="/pages/features/healthcare-ai">Healthcare AI</a>
+                                        <a href="/pages/features/enterprise-automation">Enterprise Automation</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Integrations</h4>
+                                        <a href="/pages/features/okta-integration">Okta Integration</a>
+                                        <a href="/pages/features/erc8004-bridge">ERC-8004 Bridge <span class="badge">New</span></a>
+                                        <a href="/pages/features/x402-payments">x402 Payments <span class="badge">New</span></a>
+                                        <a href="/pages/features/mcp-tool-servers">MCP Tool Servers <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/pages/docs">Developers</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Resources</h4>
+                                        <a href="/pages/docs">Documentation</a>
+                                        <a href="/pages/features/taas-api">API Reference (TaaS)</a>
+                                        <a href="/#demos">Live Demos</a>
+                                        <a href="/pages/features/sdk">SDK (JS / Python)</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Open Source</h4>
+                                        <a href="https://github.com/scloud57185/dat-framework" target="_blank" rel="noopener">GitHub</a>
+                                        <a href="/pages/compare">Compare Platforms</a>
+                                        <a href="/#architecture">Architecture</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="/pages/registry">Trust Registry</a></li>
+                        <li><a href="/pages/enterprise">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="nav-actions">
+                    <a href="#pilot" class="btn btn-primary nav-cta">Request Pilot</a>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Enterprise Hero -->
+    <section class="enterprise-hero">
+        <div class="hero-bg">
+            <div class="grid-pattern"></div>
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+        </div>
+        <div class="container">
+            <div class="enterprise-hero-content">
+                <div class="hero-badge enterprise-badge">
+                    <span class="badge-dot"></span>
+                    For Enterprise Leaders
+                </div>
+                <h1>The <span class="gradient-text">Underwriter</span> of the Agentic Economy</h1>
+                <p class="hero-subtitle">
+                    Your AI agents need to operate with real authority. DAT provides the trust layer that makes it safe for a CEO to let an agent spend $50,000—with verifiable accountability and instant risk mitigation.
+                </p>
+                <div class="hero-actions">
+                    <a href="#pilot" class="btn btn-primary btn-lg">
+                        Request 90-Day Pilot
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="#contact" class="btn btn-outline btn-lg">Talk to Sales</a>
+                    <a href="/demos/governance/" class="btn btn-outline btn-lg" style="border-color: rgba(168,85,247,0.5); color: #a855f7;">Interactive Demo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Executive Value Props -->
+    <section class="value-props-section">
+        <div class="container">
+            <div class="value-props-grid">
+                <div class="value-prop">
+                    <div class="value-icon"><img src="/images/og-card.png?v=2" alt="DAT" class="dat-logo-img" /></div>
+                    <h3>De-Risk Your AI Investment</h3>
+                    <p>Traditional security kills agents when risk rises. DAT uses Dynamic Scoping to keep operations running safely with reduced capabilities—preventing both catastrophic failures and business disruption.</p>
+                </div>
+                <div class="value-prop">
+                    <div class="value-icon">⚖️</div>
+                    <h3>Legally Defensible Operations</h3>
+                    <p>When regulators or auditors ask "what did your AI do?", you need proof. DAT provides immutable, hash-chain verified audit trails that can reconstruct any decision—even months later.</p>
+                </div>
+                <div class="value-prop">
+                    <div class="value-icon">📋</div>
+                    <h3>Compliance by Design</h3>
+                    <p>EU AI Act enforcement begins August 2026. DAT is built from the ground up for regulatory compliance—SOC2, HIPAA, GDPR, and emerging AI laws are handled out of the box.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Problem We Solve -->
+    <section class="problem-section-enterprise">
+        <div class="container">
+            <div class="problem-content">
+                <div class="problem-text">
+                    <span class="section-label">The Challenge</span>
+                    <h2>Your AI Agents Have Real Power. But No Accountability.</h2>
+                    <p>You've deployed AI agents that can:</p>
+                    <ul class="problem-list">
+                        <li>Execute financial transactions up to $100,000</li>
+                        <li>Access sensitive customer and patient data</li>
+                        <li>Negotiate contracts with suppliers</li>
+                        <li>Make decisions that affect your bottom line</li>
+                    </ul>
+                    <p class="problem-question"><strong>But can you answer these questions?</strong></p>
+                    <ul class="problem-questions">
+                        <li>Which agent made that $50K purchase decision?</li>
+                        <li>Who authorized that agent to act on behalf of the CFO?</li>
+                        <li>What happens if an agent goes rogue at 3 AM?</li>
+                        <li>How do you prove compliance to regulators?</li>
+                    </ul>
+                    <p class="problem-solution"><strong>DAT answers all of these.</strong></p>
+                </div>
+                <div class="problem-visual">
+                    <div class="risk-scenario">
+                        <div class="scenario-header">
+                            <span class="scenario-label">Without DAT</span>
+                            <span class="scenario-status danger">High Risk</span>
+                        </div>
+                        <div class="scenario-content">
+                            <div class="scenario-event">
+                                <span class="event-time">3:47 AM</span>
+                                <span class="event-text">Trading agent detects opportunity</span>
+                            </div>
+                            <div class="scenario-event">
+                                <span class="event-time">3:47 AM</span>
+                                <span class="event-text">Executes $85,000 transaction</span>
+                            </div>
+                            <div class="scenario-event danger">
+                                <span class="event-time">3:48 AM</span>
+                                <span class="event-text">Market reverses. $32,000 loss.</span>
+                            </div>
+                            <div class="scenario-event danger">
+                                <span class="event-time">8:00 AM</span>
+                                <span class="event-text">CFO asks: "Who authorized this?"</span>
+                            </div>
+                            <div class="scenario-result danger">
+                                <span>No audit trail. No accountability. Regulatory risk.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="risk-scenario dat-scenario">
+                        <div class="scenario-header">
+                            <span class="scenario-label">With DAT</span>
+                            <span class="scenario-status success">Protected</span>
+                        </div>
+                        <div class="scenario-content">
+                            <div class="scenario-event">
+                                <span class="event-time">3:47 AM</span>
+                                <span class="event-text">Trading agent detects opportunity</span>
+                            </div>
+                            <div class="scenario-event warning">
+                                <span class="event-time">3:47 AM</span>
+                                <span class="event-text">DAT: Trust 62%. Quarantine mode.</span>
+                            </div>
+                            <div class="scenario-event success">
+                                <span class="event-time">3:47 AM</span>
+                                <span class="event-text">High-value trades blocked. Alerts sent.</span>
+                            </div>
+                            <div class="scenario-event success">
+                                <span class="event-time">8:00 AM</span>
+                                <span class="event-text">CFO reviews audit trail. Approves policy.</span>
+                            </div>
+                            <div class="scenario-result success">
+                                <span>Full accountability. Zero loss. Compliance documented.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Scoping Deep Dive -->
+    <section class="dynamic-scoping-enterprise">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Our Innovation</span>
+                <h2>Dynamic Scoping: The End of "All or Nothing" Security</h2>
+                <p>Most security products are binary: allow or block. DAT introduces a third option—graceful degradation that keeps business running.</p>
+            </div>
+            <div class="scoping-diagram">
+                <div class="scoping-tier authorized">
+                    <div class="tier-header">
+                        <span class="tier-score">Trust 70%+ — OPEN</span>
+                        <span class="tier-name">FULL ACCESS</span>
+                    </div>
+                    <div class="tier-content">
+                        <p>All 45+ tools enabled with HITL approval on high-risk actions</p>
+                        <ul>
+                            <li>Email, browser interactions, skill building</li>
+                            <li>Multi-agent delegation and marketplace</li>
+                            <li>Up to 25 ReAct iterations per task</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="scoping-tier quarantined">
+                    <div class="tier-header">
+                        <span class="tier-score">Trust 30-70% — ADAPTIVE</span>
+                        <span class="tier-name">RESTRICTED</span>
+                    </div>
+                    <div class="tier-content">
+                        <p>Read-only network access, high-risk tools blocked</p>
+                        <ul>
+                            <li>Web search, shell commands, file read</li>
+                            <li>No email send, no browser clicks, no skill building</li>
+                            <li>Up to 20 ReAct iterations per task</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="scoping-tier killed">
+                    <div class="tier-header">
+                        <span class="tier-score">Trust &lt;30% — STRICT</span>
+                        <span class="tier-name">SANDBOXED</span>
+                    </div>
+                    <div class="tier-content">
+                        <p>Filesystem tools only — no network, no shell</p>
+                        <ul>
+                            <li>Read files, list directories, search</li>
+                            <li>Max 3 iterations per task</li>
+                            <li>Requires trust recovery to regain capabilities</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="scoping-benefit">
+                <p><strong>The Result:</strong> Your agents continue generating value even under elevated risk—while catastrophic failures are prevented automatically.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Score (FICO for AI) -->
+    <section class="trust-score-section">
+        <div class="container">
+            <div class="trust-score-content">
+                <div class="trust-score-info">
+                    <span class="section-label">Reputation System</span>
+                    <h2>The FICO Score for AI Agents</h2>
+                    <p>Just like humans have credit scores, your AI agents have Trust Scores. Our ML ensemble analyzes behavior in real-time to produce a single, actionable metric.</p>
+                    <div class="trust-components">
+                        <div class="trust-component">
+                            <span class="component-weight">25%</span>
+                            <span class="component-name">Reliability</span>
+                            <span class="component-desc">Task completion rate</span>
+                        </div>
+                        <div class="trust-component">
+                            <span class="component-weight">20%</span>
+                            <span class="component-name">Performance</span>
+                            <span class="component-desc">Speed and efficiency</span>
+                        </div>
+                        <div class="trust-component">
+                            <span class="component-weight">20%</span>
+                            <span class="component-name">Compliance</span>
+                            <span class="component-desc">Rule adherence</span>
+                        </div>
+                        <div class="trust-component">
+                            <span class="component-weight">15%</span>
+                            <span class="component-name">Security</span>
+                            <span class="component-desc">No malicious behavior</span>
+                        </div>
+                        <div class="trust-component">
+                            <span class="component-weight">20%</span>
+                            <span class="component-name">Reporting Fidelity</span>
+                            <span class="component-desc">Consistent signal reporting</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="trust-score-visual">
+                    <div class="trust-gauge">
+                        <div class="gauge-display">
+                            <span class="gauge-value">87</span>
+                            <span class="gauge-label">Trust Score</span>
+                        </div>
+                        <div class="gauge-status authorized">AUTHORIZED</div>
+                        <div class="gauge-details">
+                            <div class="gauge-detail">
+                                <span class="detail-label">Spending Limit</span>
+                                <span class="detail-value">$50,000</span>
+                            </div>
+                            <div class="gauge-detail">
+                                <span class="detail-label">Risk Level</span>
+                                <span class="detail-value low">Low</span>
+                            </div>
+                            <div class="gauge-detail">
+                                <span class="detail-label">Last Action</span>
+                                <span class="detail-value">2 min ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compliance Section -->
+    <section class="compliance-enterprise">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Regulatory Ready</span>
+                <h2>Compliance Is Not Optional in 2026</h2>
+                <p>Multiple AI regulations take effect this year. Non-compliance means fines up to 7% of global revenue.</p>
+            </div>
+            <div class="regulations-timeline">
+                <div class="regulation">
+                    <div class="regulation-date">
+                        <span class="month">JAN</span>
+                        <span class="year">2026</span>
+                    </div>
+                    <div class="regulation-content">
+                        <h4>Texas RAIGA</h4>
+                        <p>Responsible AI Governance Act</p>
+                        <span class="regulation-status ready">DAT Ready</span>
+                    </div>
+                </div>
+                <div class="regulation">
+                    <div class="regulation-date">
+                        <span class="month">JUN</span>
+                        <span class="year">2026</span>
+                    </div>
+                    <div class="regulation-content">
+                        <h4>Colorado AI Act</h4>
+                        <p>High-risk AI system requirements</p>
+                        <span class="regulation-status ready">DAT Ready</span>
+                    </div>
+                </div>
+                <div class="regulation highlight">
+                    <div class="regulation-date">
+                        <span class="month">AUG</span>
+                        <span class="year">2026</span>
+                    </div>
+                    <div class="regulation-content">
+                        <h4>EU AI Act</h4>
+                        <p>Full enforcement for high-risk AI</p>
+                        <span class="regulation-status ready">DAT Ready</span>
+                    </div>
+                </div>
+            </div>
+            <div class="compliance-badges-large">
+                <div class="badge-large">
+                    <span class="badge-icon">🔒</span>
+                    <span class="badge-name">SOC2 Type II</span>
+                </div>
+                <div class="badge-large">
+                    <span class="badge-icon">🏥</span>
+                    <span class="badge-name">HIPAA</span>
+                </div>
+                <div class="badge-large">
+                    <span class="badge-icon">🌍</span>
+                    <span class="badge-name">GDPR</span>
+                </div>
+                <div class="badge-large">
+                    <span class="badge-icon">🇪🇺</span>
+                    <span class="badge-name">EU AI Act</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section class="enterprise-use-cases">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Proven Use Cases</span>
+                <h2>Built for High-Stakes Industries</h2>
+                <p>DAT is designed for industries where AI failures have real consequences.</p>
+            </div>
+            <div class="use-cases-enterprise-grid">
+                <div class="use-case-enterprise">
+                    <div class="use-case-icon">🏦</div>
+                    <h3>Financial Services</h3>
+                    <p>Trading bots, payment agents, and robo-advisors operating with spending limits and real-time risk controls.</p>
+                    <div class="use-case-stat">
+                        <span class="stat-label">Feature</span>
+                        <span class="stat-value">Risk-Based Limits</span>
+                    </div>
+                </div>
+                <div class="use-case-enterprise">
+                    <div class="use-case-icon">⚕️</div>
+                    <h3>Healthcare</h3>
+                    <p>AI agents accessing PHI with HIPAA-compliant verification and zero-knowledge proof of authorization.</p>
+                    <div class="use-case-stat">
+                        <span class="stat-label">Compliance</span>
+                        <span class="stat-value">HIPAA Ready</span>
+                    </div>
+                </div>
+                <div class="use-case-enterprise">
+                    <div class="use-case-icon">🏭</div>
+                    <h3>Supply Chain</h3>
+                    <p>Procurement agents negotiating with suppliers, managing inventory, and executing purchase orders.</p>
+                    <div class="use-case-stat">
+                        <span class="stat-label">Feature</span>
+                        <span class="stat-value">Dynamic Scoping</span>
+                    </div>
+                </div>
+                <div class="use-case-enterprise">
+                    <div class="use-case-icon">🔐</div>
+                    <h3>Cybersecurity</h3>
+                    <p>Autonomous threat response agents with dynamic scoping to prevent overreach during incidents.</p>
+                    <div class="use-case-stat">
+                        <span class="stat-label">Feature</span>
+                        <span class="stat-value">Auto Quarantine</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pilot Program -->
+    <section id="pilot" class="pilot-section">
+        <div class="container">
+            <div class="pilot-content">
+                <div class="pilot-info">
+                    <span class="section-label">Get Started</span>
+                    <h2>90-Day Enterprise Pilot</h2>
+                    <p>We're selecting 5 enterprise partners for our initial pilot program. Get full platform access, dedicated support, and proof-of-concept development.</p>
+                    <ul class="pilot-includes">
+                        <li>
+                            <span class="check">✓</span>
+                            Full platform access for 90 days
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            Dedicated solutions architect
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            Custom integration development
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            Executive briefings and ROI analysis
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            Priority access to new features
+                        </li>
+                    </ul>
+                    <div class="pilot-spots">
+                        <span class="spots-label">Limited pilot program</span>
+                        <span class="spots-count">Now Accepting Applications</span>
+                    </div>
+                </div>
+                <div class="pilot-form-container">
+                    <form class="pilot-form" id="pilotForm" action="https://formspree.io/f/xykdgkjz" method="POST">
+                        <input type="hidden" name="_subject" value="New DAT Pilot Request">
+                        <input type="hidden" name="_next" value="https://www.datops.ai/pages/thank-you.html">
+                        <h3>Request Your Pilot</h3>
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Work Email</label>
+                            <input type="email" id="email" name="email" required placeholder="Enter your work email">
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company</label>
+                            <input type="text" id="company" name="company" required placeholder="Enter your company name">
+                        </div>
+                        <div class="form-group">
+                            <label for="title">Job Title</label>
+                            <input type="text" id="title" name="title" required placeholder="Enter your job title">
+                        </div>
+                        <div class="form-group">
+                            <label for="industry">Industry</label>
+                            <select id="industry" name="industry" required>
+                                <option value="">Select Industry</option>
+                                <option value="fintech">Financial Services / Fintech</option>
+                                <option value="healthcare">Healthcare</option>
+                                <option value="supply-chain">Supply Chain / Manufacturing</option>
+                                <option value="cybersecurity">Cybersecurity</option>
+                                <option value="legal">Legal / Compliance</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="agents">Number of AI Agents</label>
+                            <select id="agents" name="agents" required>
+                                <option value="">Select Range</option>
+                                <option value="1-10">1-10 agents</option>
+                                <option value="11-50">11-50 agents</option>
+                                <option value="51-100">51-100 agents</option>
+                                <option value="100+">100+ agents</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="use-case">Primary Use Case</label>
+                            <textarea id="use-case" name="use-case" rows="3" placeholder="Describe your AI agent use case and current challenges..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg full-width">Request Pilot Access</button>
+                        <p class="form-note">We'll respond within 24 hours.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>Talk to Our Team</h2>
+                    <p>Have questions about DAT for your enterprise? Our solutions team is ready to help.</p>
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <span class="method-icon">📧</span>
+                            <span class="method-label">Email</span>
+                            <a href="mailto:sales@datops.ai">sales@datops.ai</a>
+                        </div>
+                        <div class="contact-method">
+                            <span class="method-icon">📅</span>
+                            <span class="method-label">Schedule a Call</span>
+                            <a href="#pilot">Book a Demo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield"><span class="logo-text">DAT Framework</span>
+                        
+                    </a>
+                    <p>The identity and trust infrastructure for AI agents. A DatOps product.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/scloud57185/dat-framework" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://x.com/DatOpsAI" aria-label="X">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="/#features">Features</a></li>
+                        <li><a href="/#dynamic-scoping">Dynamic Scoping</a></li>
+                        <li><a href="docs">Documentation</a></li>
+                        <li><a href="compare">Compare</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Developers</h4>
+                    <ul>
+                        <li><a href="docs">Documentation</a></li>
+                        <li><a href="/#demos">Live Demos</a></li>
+                        <li><a href="https://github.com/scloud57185/dat-framework">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about">About</a></li>
+                        <li><a href="blog">Blog</a></li>
+                        <li><a href="careers">Careers</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DatOps, Inc. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="privacy">Privacy Policy</a>
+                    <a href="terms">Terms of Service</a>
+                    <a href="docs#security">Security</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js?v=9"></script>
+    <script src="../js/enterprise-page.js?v=1"></script>
+</body>
+</html>

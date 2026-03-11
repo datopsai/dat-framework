@@ -1,0 +1,485 @@
+// ============================================================================
+// DAT Agent Framework - Database Schema
+// Database: dat_agent
+// ============================================================================
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================================
+// Agent Tasks - Top-level task records
+// ============================================================================
+
+model AgentTask {
+  id                String    @id @default(uuid())
+  goal              String    @db.Text
+  status            String    @default("pending") // pending, running, waiting_approval, waiting_delegation, completed, failed, cancelled
+  sandboxLevel      String    @default("STRICT") @map("sandbox_level")
+  trustScoreAtStart Decimal   @default(0) @map("trust_score_at_start") @db.Decimal(5, 2)
+  maxIterations     Int       @default(10) @map("max_iterations")
+  currentIteration  Int       @default(0) @map("current_iteration")
+  result            String?   @db.Text
+  error             String?   @db.Text
+  createdBy         String    @map("created_by")
+  metadata          Json      @default("{}")
+
+  // Delegation fields (Phase 4)
+  // NOTE: parentTaskId is a plain string (no FK) because cross-agent delegation
+  // means the parent task lives in a different database instance.
+  // Use taskChainId to query the full delegation chain.
+  parentTaskId      String?   @map("parent_task_id")
+  delegatorDid      String?   @map("delegator_did")
+  delegationDepth   Int       @default(0) @map("delegation_depth")
+  taskChainId       String?   @map("task_chain_id")
+
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+  completedAt       DateTime? @map("completed_at")
+
+  steps             TaskStep[]
+  approvals         TaskApproval[]
+
+  @@index([status])
+  @@index([createdBy])
+  @@index([createdAt])
+  @@index([parentTaskId])
+  @@index([taskChainId])
+  @@map("agent_tasks")
+}
+
+// ============================================================================
+// Task Steps - Individual ReAct iteration records
+// ============================================================================
+
+model TaskStep {
+  id              String   @id @default(uuid())
+  taskId          String   @map("task_id")
+  iteration       Int
+  thought         String   @db.Text
+  actionServer    String?  @map("action_server")
+  actionTool      String?  @map("action_tool")
+  actionArgs      Json?    @map("action_args")
+  actionRiskLevel String?  @map("action_risk_level")
+  observation     String?  @db.Text
+  isComplete      Boolean  @default(false) @map("is_complete")
+  answer          String?  @db.Text
+  authAllowed     Boolean? @map("auth_allowed")
+  authReason      String?  @map("auth_reason")
+  trustSignal     String?  @map("trust_signal")
+  durationMs      Int      @map("duration_ms")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  // Cryptographic audit signature (Ed25519)
+  signature     String?  @db.Text          // "hex_sig:unix_ms:hex_nonce"
+  signedPayload String?  @map("signed_payload") @db.Text  // base64 canonical JSON
+  signerDid     String?  @map("signer_did")               // agent DID
+
+  task            AgentTask @relation(fields: [taskId], references: [id])
+
+  @@index([taskId])
+  @@map("task_steps")
+}
+
+// ============================================================================
+// Task Approvals - Human-in-the-loop approval requests (Phase 2)
+// ============================================================================
+
+model TaskApproval {
+  id                String    @id @default(uuid())
+  taskId            String    @map("task_id")
+  stepIteration     Int       @map("step_iteration")
+  actionServer      String    @map("action_server")
+  actionTool        String    @map("action_tool")
+  actionArgs        Json      @map("action_args")
+  reason            String    @db.Text
+  status            String    @default("pending") // pending, approved, rejected
+  respondedAt       DateTime? @map("responded_at")
+  respondedBy       String?   @map("responded_by")
+  // Multi-sig threshold approval fields
+  requiredApprovals Int       @default(1) @map("required_approvals")
+  approvalCount     Int       @default(0) @map("approval_count")
+  rejectionCount    Int       @default(0) @map("rejection_count")
+  riskLevel         String    @default("high") @map("risk_level")
+  requiredRoles     String[]  @default([]) @map("required_roles")  // role-based multi-sig
+  zkCredentialId    String?   @map("zk_credential_id")             // ZK approval proof VC reference
+  approvalHash      String?   @map("approval_hash")                // HMAC-SHA256 binding hash
+  createdAt         DateTime  @default(now()) @map("created_at")
+
+  task              AgentTask      @relation(fields: [taskId], references: [id])
+  votes             ApprovalVote[]
+
+  @@index([taskId])
+  @@index([status])
+  @@map("task_approvals")
+}
+
+// ============================================================================
+// Approval Votes - Individual votes on multi-sig approvals
+// ============================================================================
+
+model ApprovalVote {
+  id         String       @id @default(uuid())
+  approvalId String       @map("approval_id")
+  userId     String       @map("user_id")
+  userName   String?      @map("user_name")
+  decision   String       // approved | rejected
+  comment    String?      @db.Text
+  source     String       @default("dashboard") // dashboard | telegram | slack
+  voterRole  String?      @map("voter_role")  // which approval role this vote fills
+  createdAt  DateTime     @default(now()) @map("created_at")
+
+  approval   TaskApproval @relation(fields: [approvalId], references: [id])
+
+  @@unique([approvalId, userId])
+  @@index([approvalId])
+  @@map("approval_votes")
+}
+
+// ============================================================================
+// Approval Policies - Org-level multi-sig threshold configuration
+// ============================================================================
+
+model ApprovalPolicy {
+  id               String   @id @default(uuid())
+  organizationDid  String   @unique @map("organization_did")
+  highThreshold    Int      @default(1) @map("high_threshold")
+  mediumThreshold  Int      @default(1) @map("medium_threshold")
+  lowThreshold     Int      @default(0) @map("low_threshold")
+  timeoutMinutes   Int      @default(5) @map("timeout_minutes")
+  allowSelfApprove Boolean  @default(true) @map("allow_self_approve")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  @@map("approval_policies")
+}
+
+// ============================================================================
+// DLP Policies - Org-level PII redaction/blocking configuration
+// ============================================================================
+
+model DlpPolicy {
+  id               String   @id @default(uuid())
+  organizationDid  String   @unique @map("organization_did")
+  enabled          Boolean  @default(true)
+  mode             String   @default("redact") // "redact" or "block"
+  categories       String[] @default(["ssn", "creditCard", "email", "phone", "apiKey"])
+  allowlist        String[] @default([])
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  @@map("dlp_policies")
+}
+
+// ============================================================================
+// Cognitive Security Policies - Org-level prompt injection defense configuration
+// ============================================================================
+
+model CognitiveSecurityPolicy {
+  id                    String   @id @default(uuid())
+  organizationDid       String   @unique @map("organization_did")
+  enabled               Boolean  @default(true)
+  mode                  String   @default("sanitize") // "log" | "sanitize" | "block"
+  categories            String[] @default(["role_hijack", "privilege_escalation", "prompt_leak"])
+  sensitivity           String   @default("medium")   // "low" | "medium" | "high"
+  allowlist             String[] @default([])
+  llmClassifierEnabled  Boolean  @default(false) @map("llm_classifier_enabled")
+  createdAt             DateTime @default(now()) @map("created_at")
+  updatedAt             DateTime @updatedAt @map("updated_at")
+
+  @@map("cognitive_security_policies")
+}
+
+// ============================================================================
+// LLM Budgets - Org-level LLM cost budget configuration (Token FinOps)
+// ============================================================================
+
+model LlmBudget {
+  id               String   @id @default(uuid())
+  organizationDid  String   @unique @map("organization_did")
+  enabled          Boolean  @default(false)
+  agentDailyLimit  Decimal  @default(0) @map("agent_daily_limit") @db.Decimal(10, 4) // USD per agent per day
+  orgDailyLimit    Decimal  @default(0) @map("org_daily_limit") @db.Decimal(10, 4)   // USD per org per day
+  orgMonthlyLimit  Decimal  @default(0) @map("org_monthly_limit") @db.Decimal(10, 4) // USD per org per month
+  alertChannels    String[] @default([]) @map("alert_channels") // ["telegram", "slack", "siem"]
+  hardLimit        Boolean  @default(false) @map("hard_limit")  // true = block LLM calls, false = alert only
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  @@map("llm_budgets")
+}
+
+// ============================================================================
+// Delegation Records - Track agent-to-agent task delegations (Phase 4)
+// ============================================================================
+
+model DelegationRecord {
+  id                String    @id @default(uuid())
+  parentTaskId      String    @map("parent_task_id")
+  childTaskId       String?   @map("child_task_id")
+  delegatorDid      String    @map("delegator_did")
+  delegateeDid      String    @map("delegatee_did")
+  goal              String    @db.Text
+  delegatorTrust    Decimal   @map("delegator_trust") @db.Decimal(5, 2)
+  delegateeTrust    Decimal?  @map("delegatee_trust") @db.Decimal(5, 2)
+  effectiveTrust    Decimal?  @map("effective_trust") @db.Decimal(5, 2)
+  status            String    @default("pending") // pending, accepted, running, completed, failed, rejected, timed_out
+  result            String?   @db.Text
+  error             String?   @db.Text
+  delegationDepth   Int       @default(1) @map("delegation_depth")
+  taskChainId       String    @map("task_chain_id")
+  micropaymentId    String?   @map("micropayment_id") // Phase 3C: linked escrow transaction
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+  completedAt       DateTime? @map("completed_at")
+
+  @@index([parentTaskId])
+  @@index([delegatorDid])
+  @@index([delegateeDid])
+  @@index([taskChainId])
+  @@index([status])
+  @@map("delegation_records")
+}
+
+// ============================================================================
+// Negotiation Sessions - Agent-to-agent price/term negotiations (Phase 3B)
+// ============================================================================
+
+model NegotiationSession {
+  id              String    @id @default(uuid())
+  initiatorDid    String    @map("initiator_did")
+  responderDid    String    @map("responder_did")
+  serviceType     String    @map("service_type")
+  serviceName     String?   @map("service_name")
+  status          String    @default("initiated") // initiated, offered, accepted, rejected, countered, expired, delegated
+  request         Json                            // ServiceRequest payload
+  currentOffer    Json?     @map("current_offer") // Latest ServiceOffer
+  rounds          Int       @default(0)
+  maxRounds       Int       @default(3) @map("max_rounds")
+  timeoutMs       Int       @default(60000) @map("timeout_ms")
+  agreedPrice     Decimal?  @map("agreed_price") @db.Decimal(10, 6)
+  agreedTerms     Json?     @map("agreed_terms")  // Final agreed ServiceOffer
+  delegationId    String?   @map("delegation_id") // Linked DelegationRecord after delegation
+  taskChainId     String?   @map("task_chain_id")
+  initiatorTrust  Decimal   @map("initiator_trust") @db.Decimal(5, 2)
+  responderTrust  Decimal?  @map("responder_trust") @db.Decimal(5, 2)
+  effectiveTrust  Decimal?  @map("effective_trust") @db.Decimal(5, 2)
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  expiresAt       DateTime  @map("expires_at")
+
+  @@index([initiatorDid])
+  @@index([responderDid])
+  @@index([status])
+  @@index([taskChainId])
+  @@map("negotiation_sessions")
+}
+
+// ============================================================================
+// Monitoring Jobs - Proactive monitoring with Telegram push alerts
+// ============================================================================
+
+model MonitoringJob {
+  id                  String    @id @default(uuid())
+  name                String
+  type                String    // health_check | web_scrape | api_poll | email_check
+  target              String    // URL to check (health_check/web_scrape/api_poll) or provider name (email_check: microsoft/google/imap)
+  intervalMinutes     Int       @default(60) @map("interval_minutes")
+  conditions          Json?     // { statusCode: 200 } or { containsText: "available" } or { jsonPath: "$.count", operator: "gt", value: 0 }
+  enabled             Boolean   @default(true)
+  createdBy           String    @map("created_by")
+  organizationDid     String    @map("organization_did")
+  agentDid            String    @map("agent_did")
+  lastRunAt           DateTime? @map("last_run_at")
+  lastResult          Json?     @map("last_result")   // { status, data, changedFields, error }
+  lastResultHash      String?   @map("last_result_hash") // SHA-256 of result data — for diff detection
+  nextRunAt           DateTime? @map("next_run_at")
+  consecutiveFailures Int       @default(0) @map("consecutive_failures")
+  maxConsecutiveAlerts Int      @default(5) @map("max_consecutive_alerts") // stop alerting after N consecutive failures (prevent spam)
+  createdAt           DateTime  @default(now()) @map("created_at")
+  updatedAt           DateTime  @updatedAt @map("updated_at")
+
+  @@index([enabled, nextRunAt])
+  @@index([createdBy])
+  @@index([agentDid])
+  @@map("monitoring_jobs")
+}
+
+// ============================================================================
+// Agent Memories - Long-term semantic RAG memory (pgvector)
+// ============================================================================
+
+model AgentMemory {
+  id         String   @id @default(uuid())
+  userKey    String   @map("user_key")
+  taskId     String?  @map("task_id")
+  content    String   @db.Text          // goal + result combined text for embedding
+  goal       String   @db.Text
+  result     String?  @db.Text
+  status     String   @default("completed")
+  category   String   @default("general") // general, web, email, file, browser, delegation
+  tags       String[] @default([])
+  importance Decimal  @default(0.5) @db.Decimal(3, 2)
+  metadata   Json     @default("{}")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+  // embedding vector(1536) added via raw SQL post-migration
+
+  @@index([userKey])
+  @@index([userKey, createdAt])
+  @@index([taskId])
+  @@map("agent_memories")
+}
+
+// ============================================================================
+// Connected Apps - External MCP servers registered by the organization
+// ============================================================================
+
+model ConnectedApp {
+  id               String    @id @default(uuid())
+  organizationDid  String    @map("organization_did")
+  name             String                          // "slack", "github", or custom name
+  displayName      String    @map("display_name")  // "Slack", "GitHub"
+  type             String    @default("custom")     // "oauth" | "api_key" | "custom_mcp"
+
+  // MCP server config
+  serverUrl        String    @map("server_url")     // HTTP endpoint for tool discovery + execution
+  authHeader       String?   @map("auth_header")    // Encrypted Bearer token / API key
+
+  // Tool discovery cache
+  tools            Json      @default("[]")         // MCPToolDefinition[] cached from discovery
+  lastDiscoveredAt DateTime? @map("last_discovered_at")
+
+  // Trust gating
+  minSandboxLevel  String    @default("ADAPTIVE") @map("min_sandbox_level")
+
+  // Operation whitelisting — empty array = all tools allowed (backward compatible)
+  allowedTools     String[]  @default([]) @map("allowed_tools")
+
+  enabled          Boolean   @default(true)
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  @@unique([organizationDid, name])
+  @@index([organizationDid])
+  @@map("connected_apps")
+}
+
+// ============================================================================
+// Dynamic Skills - Agent-generated pipeline tools (Phase 2: Recursive Skill Builder)
+// ============================================================================
+
+model DynamicSkill {
+  id               String    @id @default(uuid())
+  organizationDid  String    @map("organization_did")
+  createdBy        String    @map("created_by")
+  name             String                              // e.g., "scrape_daft_ie"
+  displayName      String    @map("display_name")
+  description      String    @db.Text
+  domain           String    @default("Custom")        // AI persona domain
+  definition       Json                                 // Full pipeline DSL (steps array)
+  inputSchema      Json      @map("input_schema")      // { type: "object", properties: ... }
+  riskLevel        String    @default("medium") @map("risk_level")
+  minSandboxLevel  String    @default("ADAPTIVE") @map("min_sandbox_level")
+  status           String    @default("pending")        // pending, approved, active, disabled, expired
+  version          Int       @default(1)
+  testResult       Json?     @map("test_result")        // Last test execution result
+  usageCount       Int       @default(0) @map("usage_count")
+  lastUsedAt       DateTime? @map("last_used_at")
+  expiresAt        DateTime? @map("expires_at")         // Auto-expire after 30 days unused
+  approvedBy       String?   @map("approved_by")
+  approvedAt       DateTime? @map("approved_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  @@unique([organizationDid, name])
+  @@index([organizationDid, status])
+  @@index([createdBy])
+  @@map("dynamic_skills")
+}
+
+// ============================================================================
+// ZK Approval Policy - Org-level ZK-proof HITL binding configuration
+// ============================================================================
+
+model ZkApprovalPolicy {
+  id              String   @id @default(uuid())
+  organizationDid String   @unique @map("organization_did")
+  enabled         Boolean  @default(false)
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  @@map("zk_approval_policies")
+}
+
+// ============================================================================
+// Agent Balances - Virtual credit accounts for micropayment settlement (Phase 3C)
+// ============================================================================
+
+model AgentBalance {
+  id              String    @id @default(uuid())
+  agentDid        String    @unique @map("agent_did")
+  organizationDid String    @map("organization_did")
+  available       Decimal   @default(0) @db.Decimal(18, 6)
+  held            Decimal   @default(0) @db.Decimal(18, 6)
+  lifetimeEarned  Decimal   @default(0) @db.Decimal(18, 6) @map("lifetime_earned")
+  lifetimeSpent   Decimal   @default(0) @db.Decimal(18, 6) @map("lifetime_spent")
+  currency        String    @default("DAT_CREDIT")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  @@index([organizationDid])
+  @@map("agent_balances")
+}
+
+// ============================================================================
+// Micropayment Transactions - Escrow hold/settle/refund records (Phase 3C)
+// ============================================================================
+
+model MicropaymentTransaction {
+  id              String    @id @default(uuid())
+  delegationId    String    @map("delegation_id")
+  negotiationId   String?   @map("negotiation_id")
+  payerDid        String    @map("payer_did")
+  payeeDid        String    @map("payee_did")
+  amount          Decimal   @db.Decimal(18, 6)
+  currency        String    @default("DAT_CREDIT")
+  status          String    @default("held")     // held, settled, refunded, failed
+  holdAt          DateTime  @default(now()) @map("hold_at")
+  settledAt       DateTime? @map("settled_at")
+  refundedAt      DateTime? @map("refunded_at")
+  failureReason   String?   @map("failure_reason")
+  metadata        Json?
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  @@index([delegationId])
+  @@index([negotiationId])
+  @@index([payerDid])
+  @@index([payeeDid])
+  @@index([status])
+  @@map("micropayment_transactions")
+}
+
+// ============================================================================
+// Agent Personality - Per-org agent persona configuration
+// ============================================================================
+
+model AgentPersonality {
+  id                 String   @id @default(uuid())
+  organizationDid    String   @unique @map("organization_did")
+  enabled            Boolean  @default(false)
+  agentName          String   @default("DAT Agent") @map("agent_name")
+  tone               String   @default("professional")    // professional, friendly, casual, technical, concise
+  verbosity          String   @default("balanced")         // brief, balanced, detailed
+  customInstructions String   @default("") @map("custom_instructions") @db.Text
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  @@map("agent_personalities")
+}

@@ -1,0 +1,167 @@
+// ============================================================================
+// DAT Binding Service - Database Schema
+// Human-Agent Bindings, Delegation Chains, Sessions
+// ============================================================================
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================================
+// Human-Agent Bindings
+// ============================================================================
+
+model Binding {
+  id                 String    @id @default(uuid())
+  bindingId          String    @unique @default(uuid())
+  humanDid           String
+  agentDid           String
+  delegationChain    Json      // Array of DelegationLink
+  scopes             String[]
+  spendingLimits     Json?
+  verificationMethod String
+  verificationLevel  String    @default("basic")
+  status             String    @default("active") // active, suspended, revoked
+  expiresAt          DateTime
+  revokedAt          DateTime?
+  revokedBy          String?
+  revokedReason      String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  sessions BindingSession[]
+  consents ConsentRecord[]
+
+  @@index([humanDid])
+  @@index([agentDid])
+  @@index([status])
+  @@index([expiresAt])
+  @@map("bindings")
+}
+
+// ============================================================================
+// Binding Sessions
+// ============================================================================
+
+model BindingSession {
+  id              String    @id @default(uuid())
+  sessionId       String    @unique @default(uuid())
+  bindingId       String
+  humanDid        String
+  agentDid        String
+  token           String    @unique
+  tokenHash       String    @unique
+  ipAddress       String?
+  userAgent       String?
+  deviceFingerprint String?
+  geolocation     Json?
+  status          String    @default("active") // active, expired, revoked
+  lastActivityAt  DateTime  @default(now())
+  expiresAt       DateTime
+  createdAt       DateTime  @default(now())
+
+  binding Binding @relation(fields: [bindingId], references: [bindingId])
+
+  @@index([bindingId])
+  @@index([humanDid])
+  @@index([agentDid])
+  @@index([status])
+  @@index([expiresAt])
+  @@map("binding_sessions")
+}
+
+// ============================================================================
+// Consent Records
+// ============================================================================
+
+model ConsentRecord {
+  id            String   @id @default(uuid())
+  bindingId     String
+  humanDid      String
+  agentDid      String
+  action        String   // The action being consented to
+  scope         String   // The scope of the consent
+  granted       Boolean
+  method        String   // How consent was obtained (click, biometric, etc.)
+  ipAddress     String?
+  userAgent     String?
+  metadata      Json?
+  expiresAt     DateTime?
+  revokedAt     DateTime?
+  createdAt     DateTime @default(now())
+
+  binding Binding @relation(fields: [bindingId], references: [bindingId])
+
+  @@index([bindingId])
+  @@index([humanDid])
+  @@index([action])
+  @@map("consent_records")
+}
+
+// ============================================================================
+// Human Identities (Cached)
+// ============================================================================
+
+model HumanIdentity {
+  id                    String    @id @default(uuid())
+  did                   String    @unique
+  email                 String?
+  phone                 String?
+  publicKey             String
+  verificationLevel     String    @default("basic")
+  biometricHash         String?   // Hash of biometric template
+  deviceFingerprints    String[]
+  lastVerifiedAt        DateTime?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([email])
+  @@index([phone])
+  @@map("human_identities")
+}
+
+// ============================================================================
+// Delegation Templates
+// ============================================================================
+
+model DelegationTemplate {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  scopes      String[]
+  limits      Json?
+  duration    Int      // Duration in seconds
+  riskLevel   String   @default("low")
+  enabled     Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("delegation_templates")
+}
+
+// ============================================================================
+// Spending Tracking
+// ============================================================================
+
+model SpendingRecord {
+  id          String   @id @default(uuid())
+  bindingId   String
+  agentDid    String
+  humanDid    String
+  amount      Decimal  @db.Decimal(18, 4)
+  currency    String
+  action      String
+  transactionId String?
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  @@index([bindingId])
+  @@index([agentDid])
+  @@index([createdAt])
+  @@map("spending_records")
+}

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Agent Delegation | DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <link rel="stylesheet" href="../../css/style.css?v=24">
+    <link rel="stylesheet" href="../../css/feature-pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header: Two-layer Okta-style -->
+    <header class="site-header">
+        <!-- Layer 1: Utility Bar -->
+        <div class="utility-bar">
+            <div class="container">
+                <div class="utility-left">
+                    <span class="utility-announcement">
+                        DAT Agent is live — multi-agent fleet across Teams, Slack & Telegram.
+                        <a href="/#dat-agent">Learn more &rarr;</a>
+                    </span>
+                </div>
+                <div class="utility-right">
+                    <a href="/pages/docs" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Docs
+                    </a>
+                    <a href="/pages/login" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Layer 2: Floating Pill Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-pill">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <ul class="nav-links">
+                        <li class="has-dropdown">
+                            <a href="/#features">Platform</a>
+                            <div class="mega-dropdown cols-3">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Trust &amp; Identity</h4>
+                                        <a href="/pages/features/trust-scoring">Trust Score System</a>
+                                        <a href="/pages/features/decentralized-identity">Decentralized Identity (DID)</a>
+                                        <a href="/pages/features/zk-identity">ZK-Identity Proofs <span class="badge">New</span></a>
+                                        <a href="/pages/features/scoped-authorization">Scoped Authorization</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Security &amp; Compliance</h4>
+                                        <a href="/pages/features/egress-dlp">Egress DLP</a>
+                                        <a href="/pages/features/anomaly-detection">ML Anomaly Detection</a>
+                                        <a href="/pages/features/audit-trail">Audit Trail</a>
+                                        <a href="/pages/features/cognitive-security">Cognitive Security <span class="badge">New</span></a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Agent Runtime</h4>
+                                        <a href="/pages/features/dynamic-scoping">Dynamic Scoping</a>
+                                        <a href="/pages/features/multi-agent-delegation">Multi-Agent Delegation <span class="badge">New</span></a>
+                                        <a href="/pages/features/proactive-monitoring">Proactive Monitoring <span class="badge">New</span></a>
+                                        <a href="/pages/features/skill-builder">Custom Skill Builder <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/#use-cases">Solutions</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Use Cases</h4>
+                                        <a href="/pages/features/personal-ai">Personal AI Assistant</a>
+                                        <a href="/pages/features/financial-agents">Financial Agents</a>
+                                        <a href="/pages/features/healthcare-ai">Healthcare AI</a>
+                                        <a href="/pages/features/enterprise-automation">Enterprise Automation</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Integrations</h4>
+                                        <a href="/pages/features/okta-integration">Okta Integration</a>
+                                        <a href="/pages/features/erc8004-bridge">ERC-8004 Bridge <span class="badge">New</span></a>
+                                        <a href="/pages/features/x402-payments">x402 Payments <span class="badge">New</span></a>
+                                        <a href="/pages/features/mcp-tool-servers">MCP Tool Servers <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/pages/docs">Developers</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Resources</h4>
+                                        <a href="/pages/docs">Documentation</a>
+                                        <a href="/pages/features/taas-api">API Reference (TaaS)</a>
+                                        <a href="/#demos">Live Demos</a>
+                                        <a href="/pages/features/sdk">SDK (JS / Python)</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Open Source</h4>
+                                        <a href="https://github.com/scloud57185/dat-framework" target="_blank" rel="noopener">GitHub</a>
+                                        <a href="/pages/compare">Compare Platforms</a>
+                                        <a href="/#architecture">Architecture</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="/pages/registry">Trust Registry</a></li>
+                        <li><a href="/pages/enterprise">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="nav-actions">
+                    <a href="/pages/signup" class="btn btn-primary nav-cta">Get Started Free</a>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Feature Hero -->
+    <section class="feature-hero">
+        <div class="hero-bg">
+            <div class="grid-pattern"></div>
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+        </div>
+        <div class="container">
+            <div class="feature-breadcrumb">
+                <a href="/">Home</a>
+                <span class="separator">&#9656;</span>
+                <a href="/#features">Platform</a>
+                <span class="separator">&#9656;</span>
+                <span>Multi-Agent Delegation</span>
+            </div>
+            <div class="feature-hero-content">
+                <span class="section-label">Agent Runtime</span>
+                <h1>Trust-Attenuated <span class="gradient-text">Multi-Agent Delegation</span></h1>
+                <p class="feature-subtitle">
+                    Your agents can hire other agents. When they do, trust doesn't transfer blindly &mdash;
+                    it attenuates mathematically through the delegation chain. The result is an agent economy
+                    where collaboration scales but risk never compounds unchecked.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: Trust Attenuation -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Trust That Travels with the Task</h2>
+                <p>When Agent A delegates to Agent B, the effective trust is mathematically bounded. No agent can launder trust through delegation.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>A Formula Your Security Team Will Love</h3>
+                    <p>
+                        In most multi-agent systems, delegation is a trust vacuum. Agent A trusts Agent B,
+                        Agent B trusts Agent C, and suddenly Agent C is operating with Agent A's full authority.
+                        DAT eliminates this with a gated attenuation formula that ensures delegated trust is
+                        always less than or equal to the delegator's own trust.
+                    </p>
+                    <ul>
+                        <li><strong>Gated Model</strong> &mdash; Delegatees must have trust &ge; 50 to accept any delegation. Low-trust agents are automatically excluded</li>
+                        <li><strong>Mathematical Attenuation</strong> &mdash; Effective trust is always lower than the delegator's score. A trust-80 agent delegating to a trust-60 agent yields an effective trust of 56</li>
+                        <li><strong>Depth Limit</strong> &mdash; Maximum chain depth of 3 prevents infinite sub-delegation and limits blast radius</li>
+                        <li><strong>Independent Verification</strong> &mdash; The receiving agent recomputes effective trust independently and rejects claims that differ by more than 2 points</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>Trust Attenuation Formula
+==============================
+
+  effective = delegatorTrust
+            * (0.5 + 0.5
+            * (delegateeTrust - 50)
+            / 50)
+
+  Gate: delegateeTrust >= 50
+  Max depth: 3
+
+Example Chain:
+  Orchestrator (trust 80)
+    -> Scout (trust 65)
+       effective = 80 * (0.5 + 0.5
+                 * (65-50)/50)
+       effective = 80 * 0.65
+       effective = 52.0
+
+    -> Herald (trust 70)
+       effective = 80 * (0.5 + 0.5
+                 * (70-50)/50)
+       effective = 80 * 0.70
+       effective = 56.0
+
+  Trust 49 agent? Blocked.
+  Trust laundering? Impossible.</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Fleet Orchestration -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Parallel Fleet Orchestration</h2>
+                <p>One orchestrator, many specialists. Dispatch tasks in parallel and get results in 3 iterations instead of N+2.</p>
+            </div>
+            <div class="feature-grid reversed">
+                <div class="feature-text">
+                    <h3>From Sequential Bottlenecks to Parallel Throughput</h3>
+                    <p>
+                        Traditional agent orchestration is serial: send a task, wait, send the next.
+                        With N delegations, you pay N+2 iterations of latency. DAT's fleet orchestration
+                        dispatches all delegations in a single iteration and collects results in parallel.
+                        Three iterations, regardless of fleet size.
+                    </p>
+                    <ul>
+                        <li><strong>Parallel Dispatch</strong> &mdash; Multiple <code>delegate_task</code> calls are detected and dispatched concurrently in one iteration</li>
+                        <li><strong>Auto-Approved Fleet</strong> &mdash; Trusted fleet agents skip the human-in-the-loop approval step, reducing latency to near-zero</li>
+                        <li><strong>Per-Delegation Authorization</strong> &mdash; Each parallel delegation is independently authorized through the trust gate. One denial doesn't block the others</li>
+                        <li><strong>Deduplication</strong> &mdash; The orchestrator prevents the same task from being delegated twice in one iteration</li>
+                        <li><strong>Bounded Concurrency</strong> &mdash; Maximum 5 concurrent delegations per iteration prevents resource exhaustion</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>Sequential vs Parallel Delegation
+==============================
+
+Sequential (before):
+  Iter 1: Think + delegate to Scout
+  Iter 2: Wait for Scout result
+  Iter 3: Think + delegate to Herald
+  Iter 4: Wait for Herald result
+  Iter 5: Combine + answer
+  Total: 5 iterations (N+2)
+
+Parallel (now):
+  Iter 1: Think + delegate Scout
+          AND Herald simultaneously
+  Iter 2: Both results arrive
+  Iter 3: Combine + answer
+  Total: 3 iterations (always)
+
+  3 agents or 5 agents:
+  still 3 iterations.
+
+Fleet Auto-Approve:
+  Trusted fleet agents skip HITL
+  -> sub-second delegation start
+  -> no human bottleneck</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: A2A Protocol & Marketplace -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Agent-to-Agent Protocol &amp; Marketplace</h2>
+                <p>Agents discover each other, negotiate terms, and transact &mdash; all governed by trust.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>An Economy of Specialists</h3>
+                    <p>
+                        DAT agents don't just delegate to known teammates. They browse a marketplace of
+                        specialist agents, evaluate trust scores, negotiate pricing, and hire the best
+                        agent for the job. Every step of the negotiation follows a deterministic state
+                        machine &mdash; no ambiguity, no hidden costs, no trust surprises.
+                    </p>
+                    <ul>
+                        <li><strong>Agent Discovery</strong> &mdash; Browse the marketplace by service type, category, price range, and minimum trust score</li>
+                        <li><strong>Trust-Based Pricing</strong> &mdash; High-trust agents earn automatic discounts: trust &ge; 85 gets 20% off, trust &ge; 70 gets 10% off</li>
+                        <li><strong>Deterministic Negotiation</strong> &mdash; A 3-round state machine (INITIATED &rarr; OFFERED &rarr; ACCEPTED/COUNTERED &rarr; DELEGATED) with 60-second timeouts</li>
+                        <li><strong>Ed25519 Signed Requests</strong> &mdash; Every A2A message is cryptographically signed. Receiving agents verify the sender's identity via DID Document resolution</li>
+                        <li><strong>Human-in-the-Loop</strong> &mdash; The final delegation step always requires human approval, ensuring no autonomous spending</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>A2A Negotiation Flow
+==============================
+
+1. DISCOVER
+   browse_marketplace(
+     service_type: "web_research",
+     min_trust: 60,
+     max_price: 0.01
+   )
+   -> 4 agents found
+
+2. NEGOTIATE
+   negotiate_task(
+     agentDid: "did:dat:...",
+     service: "deep_research",
+     request: { topic: "..." }
+   )
+   -> Offer: $0.008 (10% discount)
+
+3. COUNTER / ACCEPT
+   State machine:
+   INITIATED -> OFFERED
+   -> ACCEPTED | REJECTED
+   -> COUNTERED (max 3 rounds)
+   -> DELEGATED | EXPIRED
+
+4. DELEGATE (requires approval)
+   delegate_with_agreement(
+     negotiationId: "...",
+   )
+   -> Human approves
+   -> Task dispatched
+   -> Result returned</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="feature-metrics">
+                <div class="metric-card">
+                    <div class="metric-value">Trust Gate</div>
+                    <div class="metric-label">Min Trust 50 Required</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">Max 3</div>
+                    <div class="metric-label">Delegation Depth</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">Parallel</div>
+                    <div class="metric-label">Fleet Dispatch</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">A2A</div>
+                    <div class="metric-label">Agent Protocol</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Features -->
+    <section class="related-features">
+        <div class="container">
+            <h2>Related Features</h2>
+            <div class="related-grid">
+                <a href="/pages/features/dynamic-scoping" class="related-card">
+                    <span class="card-label">Agent Runtime</span>
+                    <h3>Dynamic Scoping</h3>
+                    <p>Delegated agents inherit sandbox levels from their effective trust score, not their own. Capabilities expand and contract per-task.</p>
+                </a>
+                <a href="/pages/features/trust-scoring" class="related-card">
+                    <span class="card-label">Trust & Identity</span>
+                    <h3>Trust Score System</h3>
+                    <p>The 5-pillar trust score that powers the attenuation formula. Every delegation outcome feeds back into both agents' trust scores.</p>
+                </a>
+                <a href="/pages/features/skill-builder" class="related-card">
+                    <span class="card-label">Agent Runtime</span>
+                    <h3>Custom Skill Builder</h3>
+                    <p>Agents build custom tools at runtime, then delegate execution to specialists. Skills and delegation work together.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="feature-cta">
+        <div class="container">
+            <h2>Build Your Agent Fleet</h2>
+            <p>Deploy a team of specialized agents that collaborate safely. Trust attenuation ensures your security posture scales with your ambitions.</p>
+            <div class="cta-actions">
+                <a href="/pages/signup" class="btn btn-primary btn-lg">Get Started Free</a>
+                <a href="/pages/docs" class="btn btn-outline btn-lg">Read the Docs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <p>The identity and trust infrastructure for AI agents. A DatOps product.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/scloud57185/dat-framework" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://x.com/DatOpsAI" aria-label="X">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="/#features">Features</a></li>
+                        <li><a href="/#use-cases">Use Cases</a></li>
+                        <li><a href="/pages/docs">Documentation</a></li>
+                        <li><a href="/pages/pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Developers</h4>
+                    <ul>
+                        <li><a href="/pages/docs#api-agents">API Reference</a></li>
+                        <li><a href="/pages/docs#sdk-javascript">SDK</a></li>
+                        <li><a href="/#demos">Live Demos</a></li>
+                        <li><a href="https://github.com/scloud57185/dat-framework" target="_blank" rel="noopener">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/pages/about">About</a></li>
+                        <li><a href="/pages/blog">Blog</a></li>
+                        <li><a href="/pages/careers">Careers</a></li>
+                        <li><a href="/pages/enterprise#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DatOps, Inc. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="/pages/privacy">Privacy Policy</a>
+                    <a href="/pages/terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=9"></script>
+</body>
+</html>

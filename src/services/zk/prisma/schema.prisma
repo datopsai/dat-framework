@@ -1,0 +1,219 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// W3C Verifiable Credential — standard envelope for cryptographic claims
+model VerifiableCredential {
+  id                String    @id @default(uuid())
+
+  // W3C VC fields
+  type              String[]  // e.g. ["VerifiableCredential", "DATTrustCredential"]
+  issuerDid         String    @map("issuer_did")
+  subjectDid        String    @map("subject_did")
+  issuanceDate      DateTime  @map("issuance_date")
+  expirationDate    DateTime? @map("expiration_date")
+
+  // The claim payload
+  credentialSubject Json      @map("credential_subject")
+
+  // Ed25519Signature2020 or Groth16Proof2024 proof
+  proof             Json
+
+  // Lifecycle
+  status            String    @default("active") // active, revoked, expired
+
+  // Optional link to underlying ZK credential (for ZKP-backed VCs)
+  zkCredentialId    String?   @map("zk_credential_id")
+
+  // Revocation
+  revokedAt         DateTime? @map("revoked_at")
+  revokedBy         String?   @map("revoked_by")
+
+  metadata          Json?
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  // Relations
+  presentations     VerifiablePresentation[] @relation("VCPresentations")
+
+  @@index([issuerDid])
+  @@index([subjectDid])
+  @@index([status])
+  @@map("verifiable_credentials")
+}
+
+// W3C Verifiable Presentation — wrapper for presenting VCs with ZKP
+model VerifiablePresentation {
+  id                String    @id @default(uuid())
+
+  // Holder (the agent presenting)
+  holderDid         String    @map("holder_did")
+
+  // The VC being presented
+  credentialId      String    @map("credential_id")
+
+  // Proof (Groth16Proof2024 or Ed25519Signature2020)
+  proof             Json
+
+  // Challenge-response for freshness
+  challenge         String?
+  domain            String?
+
+  // Expiry (presentations are short-lived, default 5 min)
+  expiresAt         DateTime  @map("expires_at")
+
+  createdAt         DateTime  @default(now()) @map("created_at")
+
+  // Relations
+  credential        VerifiableCredential @relation("VCPresentations", fields: [credentialId], references: [id])
+
+  @@index([holderDid])
+  @@index([credentialId])
+  @@map("verifiable_presentations")
+}
+
+// ZK Credential — represents a zero-knowledge credential issued to an agent
+model ZKCredential {
+  id              String    @id @default(uuid())
+  agentDid        String    @map("agent_did")
+
+  // Credential type
+  credentialType  String    @map("credential_type") // binding_proof, trust_threshold, spending_limit, org_membership
+
+  // Circuit reference
+  circuitId       String    @map("circuit_id")
+  circuitVersion  String    @map("circuit_version")
+
+  // Commitment (Poseidon hash)
+  commitment      String    @unique
+
+  // Public inputs used for this credential
+  publicInputs    Json      @map("public_inputs")
+
+  // Issuance
+  issuedBy        String    @map("issued_by")
+  issuedAt        DateTime  @default(now()) @map("issued_at")
+  expiresAt       DateTime  @map("expires_at")
+
+  // Status lifecycle: active -> revoked | expired
+  status          String    @default("active") // active, revoked, expired
+
+  // Revocation
+  revokedAt       DateTime? @map("revoked_at")
+  revokedBy       String?   @map("revoked_by")
+  revokeReason    String?   @map("revoke_reason")
+
+  // Nullifier for preventing double-use
+  nullifierHash   String?   @unique @map("nullifier_hash")
+
+  metadata        Json?
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  // Relations
+  proofs          ZKProof[]
+
+  @@index([agentDid])
+  @@index([credentialType])
+  @@index([status])
+  @@index([circuitId])
+  @@map("zk_credentials")
+}
+
+// ZK Proof — a generated zero-knowledge proof
+model ZKProof {
+  id              String    @id @default(uuid())
+  credentialId    String?   @map("credential_id")
+
+  // Circuit reference
+  circuitId       String    @map("circuit_id")
+
+  // Proof data (Groth16: pi_a, pi_b, pi_c)
+  proofData       Json      @map("proof_data")
+
+  // Public signals (string array)
+  publicSignals   Json      @map("public_signals")
+
+  // Verification status
+  verified        Boolean   @default(false)
+  verifiedAt      DateTime? @map("verified_at")
+  verifiedBy      String?   @map("verified_by")
+
+  // Context
+  purpose         String?
+  requesterDid    String?   @map("requester_did")
+  agentDid        String    @map("agent_did")
+
+  // Nonce for replay protection
+  nonce           String    @unique
+
+  // Expiry
+  expiresAt       DateTime  @map("expires_at")
+
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  // Relations
+  credential      ZKCredential? @relation(fields: [credentialId], references: [id])
+
+  @@index([agentDid])
+  @@index([circuitId])
+  @@index([credentialId])
+  @@index([nonce])
+  @@map("zk_proofs")
+}
+
+// Verification Key — stores circuit verification keys and artifact paths
+model VerificationKey {
+  id              String    @id @default(uuid())
+  circuitId       String    @unique @map("circuit_id")
+  circuitName     String    @map("circuit_name")
+  circuitVersion  String    @map("circuit_version")
+
+  // Verification key JSON (from snarkjs)
+  verificationKey Json      @map("verification_key")
+
+  // Trusted setup reference
+  setupCeremonyId String?   @map("setup_ceremony_id")
+  contributorCount Int      @default(0) @map("contributor_count")
+
+  // Circuit artifact paths (MinIO/S3)
+  wasmPath        String    @map("wasm_path")
+  zkeyPath        String    @map("zkey_path")
+
+  // Status: active, deprecated, revoked
+  status          String    @default("active")
+
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  @@index([status])
+  @@map("verification_keys")
+}
+
+// Setup Ceremony — tracks trusted setup ceremonies for circuits
+model SetupCeremony {
+  id              String    @id @default(uuid())
+  circuitId       String    @map("circuit_id")
+
+  // Status: in_progress, completed, failed
+  status          String    @default("in_progress")
+
+  // Contributions from participants
+  contributions   Json[]
+
+  // Final artifacts
+  finalPtauHash   String?   @map("final_ptau_hash")
+  finalZkeyHash   String?   @map("final_zkey_hash")
+
+  startedAt       DateTime  @default(now()) @map("started_at")
+  completedAt     DateTime? @map("completed_at")
+
+  @@index([circuitId])
+  @@index([status])
+  @@map("setup_ceremonies")
+}

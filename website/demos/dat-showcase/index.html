@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAT - Decentralized Agent Trust | Animated Showcase</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+    <!-- Scene 1: The Problem -->
+    <section class="scene scene-problem" id="scene-1">
+        <div class="scene-content">
+            <div class="scene-badge">THE PROBLEM</div>
+            <h1 class="scene-title">AI Agents Are Everywhere</h1>
+            <p class="scene-subtitle">But how do you know which ones to trust?</p>
+
+            <div class="agents-chaos">
+                <div class="agent-bubble bad" style="--delay: 0s; --x: -200px; --y: -100px;">
+                    <span class="agent-icon"><svg viewBox="0 0 32 32" fill="none" class="bot-svg"><line x1="16" y1="16" x2="6" y2="7" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="26" y2="7" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="6" y2="25" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="26" y2="25" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><circle cx="6" cy="7" r="2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/><circle cx="26" cy="7" r="2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/><circle cx="6" cy="25" r="1.8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.7"/><circle cx="26" cy="25" r="1.8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.7"/><polygon points="16,11 20,13.5 20,18.5 16,21 12,18.5 12,13.5" fill="rgba(255,255,255,0.1)" stroke="white" stroke-width="1"/><circle cx="16" cy="16" r="2.2" fill="white" opacity="0.9"/></svg></span>
+                    <span class="agent-label">Unknown Agent</span>
+                    <span class="agent-status danger">❓ Unverified</span>
+                </div>
+                <div class="agent-bubble bad" style="--delay: 0.3s; --x: 150px; --y: -150px;">
+                    <span class="agent-icon"><svg viewBox="0 0 32 32" fill="none" class="bot-svg"><line x1="16" y1="16" x2="6" y2="7" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="26" y2="7" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="6" y2="25" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="26" y2="25" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><circle cx="6" cy="7" r="2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/><circle cx="26" cy="7" r="2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/><circle cx="6" cy="25" r="1.8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.7"/><circle cx="26" cy="25" r="1.8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.7"/><polygon points="16,11 20,13.5 20,18.5 16,21 12,18.5 12,13.5" fill="rgba(255,255,255,0.1)" stroke="white" stroke-width="1"/><circle cx="16" cy="16" r="2.2" fill="white" opacity="0.9"/></svg></span>
+                    <span class="agent-label">Suspicious Bot</span>
+                    <span class="agent-status danger">⚠️ Risky</span>
+                </div>
+                <div class="agent-bubble good" style="--delay: 0.6s; --x: -180px; --y: 120px;">
+                    <span class="agent-icon"><svg viewBox="0 0 32 32" fill="none" class="bot-svg"><line x1="16" y1="16" x2="6" y2="7" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="26" y2="7" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="6" y2="25" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="26" y2="25" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><circle cx="6" cy="7" r="2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/><circle cx="26" cy="7" r="2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/><circle cx="6" cy="25" r="1.8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.7"/><circle cx="26" cy="25" r="1.8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.7"/><polygon points="16,11 20,13.5 20,18.5 16,21 12,18.5 12,13.5" fill="rgba(255,255,255,0.1)" stroke="white" stroke-width="1"/><circle cx="16" cy="16" r="2.2" fill="white" opacity="0.9"/></svg></span>
+                    <span class="agent-label">Trusted Agent</span>
+                    <span class="agent-status success">✓ Verified</span>
+                </div>
+                <div class="agent-bubble bad" style="--delay: 0.9s; --x: 200px; --y: 80px;">
+                    <span class="agent-icon"><svg viewBox="0 0 32 32" fill="none" class="bot-svg"><line x1="16" y1="16" x2="6" y2="7" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="26" y2="7" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="6" y2="25" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="26" y2="25" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><circle cx="6" cy="7" r="2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/><circle cx="26" cy="7" r="2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/><circle cx="6" cy="25" r="1.8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.7"/><circle cx="26" cy="25" r="1.8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.7"/><polygon points="16,11 20,13.5 20,18.5 16,21 12,18.5 12,13.5" fill="rgba(255,255,255,0.1)" stroke="white" stroke-width="1"/><circle cx="16" cy="16" r="2.2" fill="white" opacity="0.9"/></svg></span>
+                    <span class="agent-label">Malicious Actor</span>
+                    <span class="agent-status danger">🚫 Blocked</span>
+                </div>
+                <div class="question-mark">?</div>
+            </div>
+
+            <div class="problem-stats">
+                <div class="stat-box">
+                    <span class="stat-number">10B+</span>
+                    <span class="stat-label">AI Agents by 2026</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">73%</span>
+                    <span class="stat-label">Enterprises Concerned</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">$4.2T</span>
+                    <span class="stat-label">At Risk from AI Fraud</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll to see the solution</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Scene 2: Without DAT -->
+    <section class="scene scene-without-dat" id="scene-2">
+        <div class="scene-content">
+            <div class="scene-badge warning">WITHOUT DAT</div>
+            <h2 class="scene-title">The Current Reality</h2>
+
+            <div class="comparison-flow">
+                <div class="flow-step">
+                    <div class="flow-icon user">👤</div>
+                    <div class="flow-label">User</div>
+                </div>
+                <div class="flow-arrow danger">
+                    <span class="arrow-text">Requests Action</span>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-icon agent unknown"><svg viewBox="0 0 32 32" fill="none" class="bot-svg"><line x1="16" y1="16" x2="6" y2="7" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="26" y2="7" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="6" y2="25" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="26" y2="25" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><circle cx="6" cy="7" r="2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/><circle cx="26" cy="7" r="2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/><circle cx="6" cy="25" r="1.8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.7"/><circle cx="26" cy="25" r="1.8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.7"/><polygon points="16,11 20,13.5 20,18.5 16,21 12,18.5 12,13.5" fill="rgba(255,255,255,0.1)" stroke="white" stroke-width="1"/><circle cx="16" cy="16" r="2.2" fill="white" opacity="0.9"/></svg></div>
+                    <div class="flow-label">AI Agent</div>
+                    <div class="flow-sublabel">Unknown Trust</div>
+                </div>
+                <div class="flow-arrow danger">
+                    <span class="arrow-text">Direct Access</span>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-icon system">🏦</div>
+                    <div class="flow-label">Critical System</div>
+                </div>
+            </div>
+
+            <div class="risk-scenarios">
+                <div class="risk-card" style="--delay: 0.2s;">
+                    <div class="risk-icon">💳</div>
+                    <h3>Financial Fraud</h3>
+                    <p>Unauthorized transactions by rogue agents</p>
+                </div>
+                <div class="risk-card" style="--delay: 0.4s;">
+                    <div class="risk-icon">🔓</div>
+                    <h3>Data Breaches</h3>
+                    <p>Sensitive information exposed to bad actors</p>
+                </div>
+                <div class="risk-card" style="--delay: 0.6s;">
+                    <div class="risk-icon">⚡</div>
+                    <h3>System Compromise</h3>
+                    <p>Malicious agents taking control</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scene 3: Introducing DAT -->
+    <section class="scene scene-solution" id="scene-3">
+        <div class="scene-content">
+            <div class="scene-badge success">THE SOLUTION</div>
+            <h2 class="scene-title">
+                <span class="highlight">DAT</span> - Decentralized Agent Trust
+            </h2>
+            <p class="scene-subtitle">A universal trust layer for the AI agent economy</p>
+
+            <div class="dat-logo-animation">
+                <div class="dat-shield">
+                    <div class="shield-inner">
+                        <span class="shield-icon"><img src="/images/og-card.png?v=2" alt="DAT" class="dat-logo-img" /></span>
+                    </div>
+                    <div class="shield-ring ring-1"></div>
+                    <div class="shield-ring ring-2"></div>
+                    <div class="shield-ring ring-3"></div>
+                </div>
+            </div>
+
+            <div class="dat-features">
+                <div class="feature-item" style="--delay: 0.2s;">
+                    <div class="feature-icon">🔐</div>
+                    <h3>Decentralized Identity</h3>
+                    <p>Every agent gets a unique, verifiable DID</p>
+                </div>
+                <div class="feature-item" style="--delay: 0.4s;">
+                    <div class="feature-icon">📊</div>
+                    <h3>Trust Scores</h3>
+                    <p>Real-time reputation based on behavior</p>
+                </div>
+                <div class="feature-item" style="--delay: 0.6s;">
+                    <div class="feature-icon">🔗</div>
+                    <h3>Blockchain Verified</h3>
+                    <p>Immutable, transparent trust records</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scene 4: How It Works -->
+    <section class="scene scene-how-it-works" id="scene-4">
+        <div class="scene-content">
+            <div class="scene-badge">HOW IT WORKS</div>
+            <h2 class="scene-title">Trust Verification in Action</h2>
+
+            <div class="verification-demo">
+                <!-- Step 1: Agent Requests -->
+                <div class="demo-step step-1">
+                    <div class="step-number">1</div>
+                    <div class="step-visual">
+                        <div class="agent-card">
+                            <span class="agent-emoji"><svg viewBox="0 0 32 32" fill="none" class="bot-svg"><line x1="16" y1="16" x2="6" y2="7" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="26" y2="7" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="6" y2="25" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="26" y2="25" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><circle cx="6" cy="7" r="2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/><circle cx="26" cy="7" r="2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/><circle cx="6" cy="25" r="1.8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.7"/><circle cx="26" cy="25" r="1.8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.7"/><polygon points="16,11 20,13.5 20,18.5 16,21 12,18.5 12,13.5" fill="rgba(255,255,255,0.1)" stroke="white" stroke-width="1"/><circle cx="16" cy="16" r="2.2" fill="white" opacity="0.9"/></svg></span>
+                            <span class="agent-name">Trading Bot</span>
+                            <span class="agent-did">did:dat:agent_xyz</span>
+                        </div>
+                        <div class="action-bubble">
+                            <span>Execute $50,000 trade</span>
+                        </div>
+                    </div>
+                    <div class="step-text">
+                        <h3>Agent Requests Action</h3>
+                        <p>AI agent wants to perform a sensitive operation</p>
+                    </div>
+                </div>
+
+                <!-- Step 2: DAT Verification -->
+                <div class="demo-step step-2">
+                    <div class="step-number">2</div>
+                    <div class="step-visual">
+                        <div class="dat-check">
+                            <div class="check-animation">
+                                <div class="check-item">
+                                    <span class="check-icon loading">⏳</span>
+                                    <span class="check-text">Verifying Identity...</span>
+                                </div>
+                                <div class="check-item">
+                                    <span class="check-icon loading">⏳</span>
+                                    <span class="check-text">Fetching Trust Score...</span>
+                                </div>
+                                <div class="check-item">
+                                    <span class="check-icon loading">⏳</span>
+                                    <span class="check-text">Checking Threshold...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-text">
+                        <h3>DAT Verifies Trust</h3>
+                        <p>Real-time check against decentralized trust network</p>
+                    </div>
+                </div>
+
+                <!-- Step 3: Decision -->
+                <div class="demo-step step-3">
+                    <div class="step-number">3</div>
+                    <div class="step-visual">
+                        <div class="decision-split">
+                            <div class="decision-path approved">
+                                <div class="trust-meter high">
+                                    <span class="meter-label">Trust: 94%</span>
+                                    <span class="meter-required">Required: 80%</span>
+                                </div>
+                                <div class="decision-result success">
+                                    <span class="result-icon">✅</span>
+                                    <span class="result-text">APPROVED</span>
+                                </div>
+                            </div>
+                            <div class="decision-divider">OR</div>
+                            <div class="decision-path denied">
+                                <div class="trust-meter low">
+                                    <span class="meter-label">Trust: 45%</span>
+                                    <span class="meter-required">Required: 80%</span>
+                                </div>
+                                <div class="decision-result failure">
+                                    <span class="result-icon">❌</span>
+                                    <span class="result-text">DENIED</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-text">
+                        <h3>Instant Decision</h3>
+                        <p>Access granted or denied based on trust threshold</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scene 5: With DAT -->
+    <section class="scene scene-with-dat" id="scene-5">
+        <div class="scene-content">
+            <div class="scene-badge success">WITH DAT</div>
+            <h2 class="scene-title">The Secure Future</h2>
+
+            <div class="comparison-flow protected">
+                <div class="flow-step">
+                    <div class="flow-icon user">👤</div>
+                    <div class="flow-label">User</div>
+                </div>
+                <div class="flow-arrow safe">
+                    <span class="arrow-text">Requests Action</span>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-icon agent verified"><svg viewBox="0 0 32 32" fill="none" class="bot-svg"><line x1="16" y1="16" x2="6" y2="7" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="26" y2="7" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="6" y2="25" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><line x1="16" y1="16" x2="26" y2="25" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><circle cx="6" cy="7" r="2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/><circle cx="26" cy="7" r="2" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.7"/><circle cx="6" cy="25" r="1.8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.7"/><circle cx="26" cy="25" r="1.8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="0.7"/><polygon points="16,11 20,13.5 20,18.5 16,21 12,18.5 12,13.5" fill="rgba(255,255,255,0.1)" stroke="white" stroke-width="1"/><circle cx="16" cy="16" r="2.2" fill="white" opacity="0.9"/></svg></div>
+                    <div class="flow-label">AI Agent</div>
+                    <div class="flow-sublabel success">Trust: 94%</div>
+                </div>
+                <div class="flow-arrow safe">
+                    <span class="arrow-text">DAT Verified</span>
+                </div>
+                <div class="flow-step dat-gateway">
+                    <div class="flow-icon dat"><img src="/images/og-card.png?v=2" alt="DAT" class="dat-logo-img" /></div>
+                    <div class="flow-label">DAT Gateway</div>
+                    <div class="flow-sublabel">Trust Verification</div>
+                </div>
+                <div class="flow-arrow safe">
+                    <span class="arrow-text">Authorized</span>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-icon system protected">🏦</div>
+                    <div class="flow-label">Critical System</div>
+                    <div class="flow-sublabel success">Protected</div>
+                </div>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card" style="--delay: 0.1s;">
+                    <div class="benefit-icon">🔒</div>
+                    <h3>Zero Trust Security</h3>
+                    <p>Every request verified, every agent authenticated</p>
+                </div>
+                <div class="benefit-card" style="--delay: 0.2s;">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Real-time Protection</h3>
+                    <p>Instant verification in milliseconds</p>
+                </div>
+                <div class="benefit-card" style="--delay: 0.3s;">
+                    <div class="benefit-icon">🌐</div>
+                    <h3>Universal Standard</h3>
+                    <p>Works across all platforms and systems</p>
+                </div>
+                <div class="benefit-card" style="--delay: 0.4s;">
+                    <div class="benefit-icon">📈</div>
+                    <h3>Dynamic Trust</h3>
+                    <p>Reputation evolves based on behavior</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scene 6: Use Cases -->
+    <section class="scene scene-use-cases" id="scene-6">
+        <div class="scene-content">
+            <div class="scene-badge">USE CASES</div>
+            <h2 class="scene-title">Protecting Every Industry</h2>
+
+            <div class="use-cases-carousel">
+                <div class="use-case-card active" data-case="finance">
+                    <div class="use-case-icon">🏦</div>
+                    <h3>Financial Services</h3>
+                    <p>Authorize trading bots based on trust thresholds</p>
+                    <div class="use-case-example">
+                        <code>Trust ≥ 90% → Large trades allowed</code>
+                    </div>
+                </div>
+                <div class="use-case-card" data-case="healthcare">
+                    <div class="use-case-icon">🏥</div>
+                    <h3>Healthcare</h3>
+                    <p>Control AI access to patient records</p>
+                    <div class="use-case-example">
+                        <code>Trust ≥ 85% → PHI access granted</code>
+                    </div>
+                </div>
+                <div class="use-case-card" data-case="enterprise">
+                    <div class="use-case-icon">🏢</div>
+                    <h3>Enterprise</h3>
+                    <p>Secure AI assistants in corporate environments</p>
+                    <div class="use-case-example">
+                        <code>Trust ≥ 75% → System integration</code>
+                    </div>
+                </div>
+                <div class="use-case-card" data-case="iot">
+                    <div class="use-case-icon">🌐</div>
+                    <h3>IoT & Smart Devices</h3>
+                    <p>Verify autonomous agents controlling devices</p>
+                    <div class="use-case-example">
+                        <code>Trust ≥ 80% → Device control</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scene 7: Call to Action -->
+    <section class="scene scene-cta" id="scene-7">
+        <div class="scene-content">
+            <div class="cta-container">
+                <div class="dat-logo-final">
+                    <span class="logo-icon"><img src="/images/og-card.png?v=2" alt="DAT" class="dat-logo-img" /></span>
+                    <span class="logo-text">DAT Framework</span>
+                </div>
+                <h2 class="cta-title">Ready to Secure Your AI Agents?</h2>
+                <p class="cta-subtitle">Join the decentralized trust revolution</p>
+
+                <div class="cta-buttons">
+                    <a href="/docs" class="cta-button primary">
+                        <span>Get Started</span>
+                        <span class="button-arrow">→</span>
+                    </a>
+                    <a href="/demos" class="cta-button secondary">
+                        <span>View Live Demo</span>
+                    </a>
+                </div>
+
+                <div class="cta-stats">
+                    <div class="cta-stat">
+                        <span class="stat-value">100ms</span>
+                        <span class="stat-label">Verification Time</span>
+                    </div>
+                    <div class="cta-stat">
+                        <span class="stat-value">99.9%</span>
+                        <span class="stat-label">Uptime</span>
+                    </div>
+                    <div class="cta-stat">
+                        <span class="stat-value">Open</span>
+                        <span class="stat-label">Source</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Indicator -->
+    <div class="progress-indicator">
+        <div class="progress-dot active" data-scene="1"></div>
+        <div class="progress-dot" data-scene="2"></div>
+        <div class="progress-dot" data-scene="3"></div>
+        <div class="progress-dot" data-scene="4"></div>
+        <div class="progress-dot" data-scene="5"></div>
+        <div class="progress-dot" data-scene="6"></div>
+        <div class="progress-dot" data-scene="7"></div>
+    </div>
+
+    <!-- Auto-play Controls -->
+    <div class="playback-controls">
+        <button class="play-button" id="autoplay-btn">
+            <span class="play-icon">▶</span>
+            <span class="pause-icon">⏸</span>
+        </button>
+        <span class="playback-label">Auto-play</span>
+    </div>
+
+    <script src="showcase.js"></script>
+</body>
+</html>
