@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" fill="none">
+  <defs>
+    <linearGradient id="shieldGrad" x1="20" y1="0" x2="20" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="shieldInner" x1="20" y1="4" x2="20" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="50%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#3730a3"/>
+    </linearGradient>
+  </defs>
+  <!-- Shield outer border -->
+  <path d="M20 1L3 9v14c0 11.25 7.25 21.75 17 24.5 9.75-2.75 17-13.25 17-24.5V9L20 1z" fill="url(#shieldGrad)" opacity="0.3"/>
+  <!-- Shield body -->
+  <path d="M20 3L5 10v12c0 10.25 6.5 19.75 15 22.25 8.5-2.5 15-12 15-22.25V10L20 3z" fill="url(#shieldInner)"/>
+  <!-- Checkmark -->
+  <path d="M16 24.5l-4.5-4.5-2 2 6.5 6.5 12-12-2-2L16 24.5z" fill="white"/>
+</svg>

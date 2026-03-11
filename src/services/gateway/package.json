@@ -1,0 +1,36 @@
+{
+  "name": "@dat/gateway-service",
+  "version": "1.0.0",
+  "description": "DAT Gateway Service - MCP/A2A Protocol Proxy with Identity Verification",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc --skipLibCheck",
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@dat/crypto": "1.0.0",
+    "@dat/types": "1.0.0",
+    "@slack/web-api": "^7.14.1",
+    "axios": "^1.6.2",
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "helmet": "^8.0.0",
+    "http-proxy-middleware": "^2.0.6",
+    "ioredis": "^5.3.2",
+    "jsonwebtoken": "^9.0.0",
+    "jwks-rsa": "^3.1.0",
+    "uuid": "^9.0.1",
+    "winston": "^3.11.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.0",
+    "@types/node": "^25.2.2",
+    "@types/uuid": "^9.0.7",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.3.0"
+  }
+}

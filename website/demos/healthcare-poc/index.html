@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MedSecure Health Portal - DAT Healthcare POC Demo demonstrating AI agent trust verification for PHI access">
+  <title>MedSecure Health Portal | DAT Healthcare POC Demo</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+  <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css?v=4">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+</head>
+<body>
+  <!-- Header -->
+  <header class="portal-header">
+    <div class="header-content">
+      <div class="portal-logo">
+        <div class="logo-icon">M</div>
+        <div class="logo-text">
+          <h1>MedSecure</h1>
+          <span>Health Portal</span>
+        </div>
+      </div>
+
+      <div class="header-status">
+        <div class="dat-badge">
+          <span class="status-dot"></span>
+          <span>DAT Verified</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 12 15 22 5"/>
+          </svg>
+        </div>
+
+        <div class="dat-badge" style="background: rgba(99, 102, 241, 0.2); border-color: rgba(99, 102, 241, 0.3);">
+          <span>Testnet</span>
+        </div>
+
+        <button class="btn btn-secondary btn-sm" id="toggleFlowBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          How it works
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-secondary btn-sm" id="resetDemoBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+            <path d="M23 4v6h-6M1 20v-6h6"/>
+            <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+          </svg>
+          Reset Demo
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Flow Diagram (collapsible) -->
+  <div class="flow-diagram-wrapper" id="flow-diagram-wrapper">
+    <div class="flow-diagram-container">
+      <h3 class="flow-title">How DAT Verification Works</h3>
+      <div class="flow-diagram" id="flow-diagram">
+        <div class="flow-node" id="flow-step-0" data-step="0">
+          <div class="flow-node-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <div class="flow-node-label">Resolve Agent DID</div>
+          <div class="flow-node-desc">Verify decentralized identity</div>
+        </div>
+        <div class="flow-connector"><span></span></div>
+        <div class="flow-node" id="flow-step-1" data-step="1">
+          <div class="flow-node-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="flow-node-label">Reputation Query</div>
+          <div class="flow-node-desc">Fetch trust score from network</div>
+        </div>
+        <div class="flow-connector"><span></span></div>
+        <div class="flow-node" id="flow-step-2" data-step="2">
+          <div class="flow-node-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+          </div>
+          <div class="flow-node-label">ZK Proof</div>
+          <div class="flow-node-desc">Privacy-preserving verification</div>
+        </div>
+        <div class="flow-connector"><span></span></div>
+        <div class="flow-node" id="flow-step-3" data-step="3">
+          <div class="flow-node-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+              <path d="M14 2v6h6"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+            </svg>
+          </div>
+          <div class="flow-node-label">Compliance Check</div>
+          <div class="flow-node-desc">HIPAA / SOC2 validation</div>
+        </div>
+        <div class="flow-connector"><span></span></div>
+        <div class="flow-node" id="flow-step-4" data-step="4">
+          <div class="flow-node-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div class="flow-node-label">Access Decision</div>
+          <div class="flow-node-desc">Grant / Quarantine / Deny</div>
+        </div>
+      </div>
+      <div class="flow-legend">
+        <span class="legend-item"><span class="legend-dot granted"></span> Full Access</span>
+        <span class="legend-item"><span class="legend-dot quarantined"></span> Quarantined (De-identified)</span>
+        <span class="legend-item"><span class="legend-dot denied"></span> Access Denied</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="portal-main">
+    <!-- Left Panel: Agent Verification -->
+    <aside class="panel agents-panel">
+      <div class="panel-header">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          AI Agents Requesting Access
+        </h2>
+      </div>
+      <div class="panel-body" id="agents-list">
+        <!-- Agents will be rendered here by JavaScript -->
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+          <p>Loading agents...</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Panel: Patient Records -->
+    <section class="panel records-panel">
+      <div class="panel-header">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+            <path d="M14 2v6h6"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <line x1="10" y1="9" x2="8" y2="9"/>
+          </svg>
+          Patient Health Record
+        </h2>
+      </div>
+      <div class="panel-body">
+        <!-- Access Status Banner -->
+        <div class="access-status idle" id="access-status">
+          <div class="access-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <div class="access-info">
+            <h3>Awaiting Verification</h3>
+            <p>Select an AI agent to verify access</p>
+          </div>
+        </div>
+
+        <!-- Verification Steps (shown during verification) -->
+        <div class="verification-steps" id="verification-steps" style="display:none;">
+          <div class="verification-step" id="vstep-0" data-step="0">
+            <div class="step-icon pending">
+              <span>1</span>
+            </div>
+            <div class="step-label">Resolving Agent DID...</div>
+            <div class="step-status"></div>
+          </div>
+          <div class="verification-step" id="vstep-1" data-step="1">
+            <div class="step-icon pending">
+              <span>2</span>
+            </div>
+            <div class="step-label">Querying Reputation Score...</div>
+            <div class="step-status"></div>
+          </div>
+          <div class="verification-step" id="vstep-2" data-step="2">
+            <div class="step-icon pending">
+              <span>3</span>
+            </div>
+            <div class="step-label">Validating ZK Proof...</div>
+            <div class="step-status"></div>
+          </div>
+          <div class="verification-step" id="vstep-3" data-step="3">
+            <div class="step-icon pending">
+              <span>4</span>
+            </div>
+            <div class="step-label">Checking Compliance (HIPAA/SOC2)...</div>
+            <div class="step-status"></div>
+          </div>
+          <div class="verification-step" id="vstep-4" data-step="4">
+            <div class="step-icon pending">
+              <span>5</span>
+            </div>
+            <div class="step-label">Assigning Access Scope...</div>
+            <div class="step-status"></div>
+          </div>
+        </div>
+
+        <!-- Verification Summary (shown after verification completes) -->
+        <div class="verification-summary" id="verification-summary" style="display:none;">
+          <!-- Filled dynamically by JS -->
+        </div>
+
+        <!-- Patient Record (with lock overlay) -->
+        <div class="patient-record" id="patient-record">
+          <!-- Lock Overlay (denied / idle) -->
+          <div class="record-locked" id="record-locked">
+            <div class="lock-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0110 0v4"/>
+              </svg>
+            </div>
+            <h3>Protected Health Information</h3>
+            <p>Agent verification required to access patient records</p>
+          </div>
+
+          <!-- Quarantine Overlay -->
+          <div class="record-quarantined" id="record-quarantined" style="display:none;">
+            <div class="quarantine-banner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              <span>Quarantined Access — De-identified data only</span>
+            </div>
+          </div>
+
+          <!-- Patient Card -->
+          <div class="patient-card" id="patient-card">
+            <div class="patient-header">
+              <div class="patient-photo"><span class="redactable" data-original="SM" data-redacted="**">SM</span></div>
+              <div class="patient-info">
+                <div class="patient-name"><span class="redactable" data-original="Sarah Mitchell" data-redacted="Patient ████████">Sarah Mitchell</span></div>
+                <div class="patient-meta">
+                  <span class="patient-mrn"><span class="redactable" data-original="MRN-2847391" data-redacted="MRN-██████">MRN-2847391</span></span>
+                  <span>Female, 39 years</span>
+                  <span><span class="redactable" data-original="DOB: Mar 15, 1985" data-redacted="DOB: ██████████">DOB: Mar 15, 1985</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="patient-sections">
+              <!-- Demographics -->
+              <div class="patient-section">
+                <h4>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                  Demographics
+                </h4>
+                <div class="info-grid">
+                  <div class="info-row">
+                    <span class="info-label">Blood Type</span>
+                    <span class="info-value">O+</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-label">Allergies</span>
+                    <span class="info-value"><span class="redactable" data-original="Penicillin, Latex" data-redacted="[REDACTED]">Penicillin, Latex</span></span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-label">Primary Care</span>
+                    <span class="info-value"><span class="redactable" data-original="Dr. James Wilson" data-redacted="Dr. ████████">Dr. James Wilson</span></span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-label">Insurance</span>
+                    <span class="info-value"><span class="redactable" data-original="BlueCross BlueShield" data-redacted="[REDACTED]">BlueCross BlueShield</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Medications -->
+              <div class="patient-section">
+                <h4>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.5 20.5L3 13c-1.4-1.4-1.4-3.5 0-4.9s3.5-1.4 4.9 0l10.1 10.1"/>
+                    <path d="M13.5 3.5l7 7"/>
+                    <path d="M8 21h13M16 5h3"/>
+                  </svg>
+                  Current Medications
+                </h4>
+                <div class="medication-list">
+                  <div class="medication-item">
+                    <div class="pill-icon">Rx</div>
+                    <div>
+                      <strong>Metformin 500mg</strong>
+                      <br><small>Twice daily - Type 2 Diabetes</small>
+                    </div>
+                  </div>
+                  <div class="medication-item">
+                    <div class="pill-icon">Rx</div>
+                    <div>
+                      <strong>Lisinopril 10mg</strong>
+                      <br><small>Once daily - Hypertension</small>
+                    </div>
+                  </div>
+                  <div class="medication-item">
+                    <div class="pill-icon">Rx</div>
+                    <div>
+                      <strong>Atorvastatin 20mg</strong>
+                      <br><small>Once daily - Cholesterol</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Conditions -->
+              <div class="patient-section">
+                <h4>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                  </svg>
+                  Active Conditions
+                </h4>
+                <div class="condition-list">
+                  <div class="condition-item">
+                    <span class="condition-dot active"></span>
+                    <span>Type 2 Diabetes Mellitus <small>(since 2019)</small></span>
+                  </div>
+                  <div class="condition-item">
+                    <span class="condition-dot chronic"></span>
+                    <span>Essential Hypertension <small>(since 2018)</small></span>
+                  </div>
+                  <div class="condition-item">
+                    <span class="condition-dot active"></span>
+                    <span>Hyperlipidemia <small>(since 2020)</small></span>
+                  </div>
+                  <div class="condition-item">
+                    <span class="condition-dot resolved"></span>
+                    <span>Seasonal Allergies <small>(resolved)</small></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recent Labs -->
+              <div class="patient-section">
+                <h4>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2v-4M9 21H5a2 2 0 01-2-2v-4"/>
+                  </svg>
+                  Recent Lab Results
+                </h4>
+                <div class="info-grid">
+                  <div class="info-row">
+                    <span class="info-label">HbA1c</span>
+                    <span class="info-value">6.8%</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-label">Fasting Glucose</span>
+                    <span class="info-value">142 mg/dL</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-label">LDL Cholesterol</span>
+                    <span class="info-value">98 mg/dL</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-label">Blood Pressure</span>
+                    <span class="info-value">128/82 mmHg</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Panel: Controls & Audit -->
+    <aside class="controls-panel">
+      <!-- Trust Threshold Control -->
+      <div class="threshold-control">
+        <div class="threshold-header">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            PHI Access Threshold
+          </h3>
+          <span class="threshold-value-display" id="threshold-value">70%</span>
+        </div>
+
+        <input type="range" class="threshold-slider" id="threshold-slider"
+               min="0" max="100" value="70" step="5">
+
+        <div class="threshold-presets">
+          <button class="preset-btn" data-value="50">50%<br><small>Dev</small></button>
+          <button class="preset-btn active" data-value="70">70%<br><small>Standard</small></button>
+          <button class="preset-btn" data-value="85">85%<br><small>High</small></button>
+          <button class="preset-btn" data-value="95">95%<br><small>Maximum</small></button>
+        </div>
+
+        <!-- Access Tier Legend -->
+        <div class="tier-legend">
+          <div class="tier-item tier-full">
+            <span class="tier-dot"></span>
+            <span>Full PHI Access</span>
+            <small>&ge; threshold &amp; verified</small>
+          </div>
+          <div class="tier-item tier-quarantine">
+            <span class="tier-dot"></span>
+            <span>Quarantined (De-identified)</span>
+            <small>&ge; threshold-20</small>
+          </div>
+          <div class="tier-item tier-denied">
+            <span class="tier-dot"></span>
+            <span>Access Denied</span>
+            <small>below threshold or unverified</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Test Real Agent -->
+      <div class="test-real-agent">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          Test Real DAT Agent
+        </h3>
+        <div class="test-input-group">
+          <input type="text" class="test-input" id="test-agent-did"
+                 placeholder="did:dat:testnet:agent:..."
+                 autocomplete="off">
+          <button class="btn btn-primary btn-sm" id="test-agent-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            Verify
+          </button>
+        </div>
+        <div class="test-result" id="test-result"></div>
+      </div>
+
+      <!-- Audit Log -->
+      <div class="audit-panel panel">
+        <div class="panel-header">
+          <h2>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+              <path d="M14 2v6h6"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            Access Audit Log
+          </h2>
+          <span class="audit-count" id="audit-count">0</span>
+        </div>
+        <div class="audit-list" id="audit-list">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+              <path d="M14 2v6h6"/>
+            </svg>
+            <p>No activity logged yet</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Dashboard Section: Credentials, Webhooks, API Usage, Anomaly Detection -->
+  <section class="dashboard-section">
+    <div class="dashboard-grid">
+      <!-- Credentials Panel -->
+      <div class="dashboard-panel panel">
+        <div class="panel-header">
+          <h2>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+            </svg>
+            Agent Credentials
+          </h2>
+          <span class="dashboard-count" id="credentials-count">0</span>
+        </div>
+        <div class="dashboard-list" id="credentials-list">
+          <div class="empty-state-sm">
+            <span class="empty-icon">🔑</span>
+            <p>Loading credentials...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Webhooks Panel -->
+      <div class="dashboard-panel panel">
+        <div class="panel-header">
+          <h2>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
+            </svg>
+            Webhooks
+          </h2>
+          <span class="dashboard-count" id="webhooks-count">0</span>
+        </div>
+        <div class="dashboard-list" id="webhooks-list">
+          <div class="empty-state-sm">
+            <span class="empty-icon">🔗</span>
+            <p>Loading webhooks...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- API Usage Panel -->
+      <div class="dashboard-panel panel">
+        <div class="panel-header">
+          <h2>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+            API Usage & Agents
+          </h2>
+        </div>
+        <div class="dashboard-content" id="api-usage-content">
+          <div class="empty-state-sm">
+            <span class="empty-icon">📊</span>
+            <p>Loading usage data...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anomaly Detection Panel -->
+      <div class="dashboard-panel panel">
+        <div class="panel-header">
+          <h2>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M12 8v4M12 16h.01"/>
+            </svg>
+            Anomaly Detection
+          </h2>
+        </div>
+        <div class="dashboard-content" id="anomaly-content">
+          <div class="empty-state-sm">
+            <span class="empty-icon">🛡️</span>
+            <p>Loading anomaly status...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>Ready to secure your AI agents?</h2>
+      <p>DAT provides decentralized trust verification for AI agents accessing sensitive data. Integrate in minutes.</p>
+      <div class="cta-buttons">
+        <a href="https://github.com/datopsai/dat-framework" target="_blank" class="btn btn-cta-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+            <path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>
+          </svg>
+          Get the SDK
+        </a>
+        <a href="mailto:support@datops.ai?subject=DAT%20Healthcare%20Pilot" class="btn btn-cta-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          Book a Pilot
+        </a>
+        <a href="https://datops.ai/pages/docs" target="_blank" class="btn btn-cta-outline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+            <path d="M14 2v6h6"/>
+          </svg>
+          View Documentation
+        </a>
+      </div>
+      <p class="cta-note">Currently on <strong>Testnet</strong> &middot; Mainnet launch coming soon &middot; <a href="https://datops.ai">datops.ai</a></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="portal-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">M</div>
+          <div class="footer-logo-text">
+            <strong>MedSecure</strong>
+            <span>Health Portal</span>
+          </div>
+        </div>
+        <p class="footer-tagline">A DAT Healthcare POC Demo &mdash; demonstrating decentralized trust verification for AI agents accessing sensitive health data.</p>
+      </div>
+
+      <div class="footer-links-group">
+        <div class="footer-links-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="https://datops.ai/pages/docs" target="_blank">Documentation</a></li>
+            <li><a href="https://github.com/datopsai/dat-framework" target="_blank">GitHub</a></li>
+            <li><a href="https://datops.ai/pages/pricing" target="_blank">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="https://datops.ai/pages/about" target="_blank">About</a></li>
+            <li><a href="mailto:support@datops.ai?subject=DAT%20Healthcare%20Demo%20Inquiry">Contact</a></li>
+            <li><a href="https://datops.ai/pages/enterprise" target="_blank">Enterprise</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://github.com/datopsai/dat-framework" target="_blank">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              GitHub
+            </a></li>
+            <li><a href="https://x.com/DatOpsAI" target="_blank">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              X
+            </a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 DatOps, Inc. All rights reserved.</p>
+      <p class="footer-powered">Powered by <a href="https://datops.ai" target="_blank">Decentralized Agent Trust (DAT)</a></p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="demo.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+# ============================================================================
+# DAT Platform - fail2ban jail configuration
+# ============================================================================
+# Install: cp infrastructure/fail2ban/jail.local /etc/fail2ban/jail.local
+#          cp infrastructure/fail2ban/filter.d/* /etc/fail2ban/filter.d/
+#          systemctl restart fail2ban
+# ============================================================================
+
+[DEFAULT]
+# Ban for 1 hour by default
+bantime = 3600
+# 10 minute detection window
+findtime = 600
+# 5 attempts before ban
+maxretry = 5
+# Ban action: iptables
+banaction = iptables-multiport
+# Ignore localhost and Docker internal
+ignoreip = 127.0.0.1/8 ::1 172.16.0.0/12 10.0.0.0/8
+
+# ============================================================================
+# SSH brute force protection (built-in)
+# ============================================================================
+[sshd]
+enabled = true
+port = ssh
+filter = sshd
+logpath = /var/log/auth.log
+maxretry = 3
+bantime = 7200
+
+# ============================================================================
+# Nginx auth abuse (repeated 401/403 from same IP)
+# ============================================================================
+[dat-nginx-auth]
+enabled = true
+port = http,https,8080
+filter = dat-nginx-auth
+logpath = /var/log/dat-platform/nginx/access.log
+maxretry = 10
+findtime = 300
+bantime = 3600
+
+# ============================================================================
+# Nginx 404 scanner (bot probing for common attack paths)
+# ============================================================================
+[dat-nginx-scanner]
+enabled = true
+port = http,https,8080
+filter = dat-nginx-scanner
+logpath = /var/log/dat-platform/nginx/access.log
+maxretry = 20
+findtime = 60
+bantime = 7200
+
+# ============================================================================
+# Login brute force (rate-limited at nginx level too, this is defense-in-depth)
+# ============================================================================
+[dat-login-bruteforce]
+enabled = true
+port = http,https,8080
+filter = dat-login-bruteforce
+logpath = /var/log/dat-platform/nginx/access.log
+maxretry = 15
+findtime = 300
+bantime = 3600

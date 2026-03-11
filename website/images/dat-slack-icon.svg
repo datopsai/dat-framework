@@ -1,0 +1,91 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+    <linearGradient id="hex-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="glow-grad" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="hex-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="20" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="node-glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="1024" rx="180" fill="url(#bg-grad)"/>
+
+  <!-- Subtle radial glow behind hex -->
+  <circle cx="512" cy="512" r="320" fill="url(#glow-grad)"/>
+
+  <!-- Dashed orbit ring -->
+  <circle cx="512" cy="512" r="360" fill="none" stroke="#818cf8" stroke-width="2" stroke-dasharray="12 18" opacity="0.25"/>
+
+  <!-- 6 orbital nodes at 60 degree intervals -->
+  <circle cx="512" cy="152" r="24" fill="#818cf8" opacity="0.7" filter="url(#node-glow)"/>
+  <circle cx="823.6" cy="332" r="24" fill="#818cf8" opacity="0.7" filter="url(#node-glow)"/>
+  <circle cx="823.6" cy="692" r="24" fill="#818cf8" opacity="0.7" filter="url(#node-glow)"/>
+  <circle cx="512" cy="872" r="24" fill="#818cf8" opacity="0.7" filter="url(#node-glow)"/>
+  <circle cx="200.4" cy="692" r="24" fill="#818cf8" opacity="0.7" filter="url(#node-glow)"/>
+  <circle cx="200.4" cy="332" r="24" fill="#818cf8" opacity="0.7" filter="url(#node-glow)"/>
+
+  <!-- Connection lines from nodes to hex -->
+  <line x1="512" y1="176" x2="512" y2="272" stroke="#818cf8" stroke-width="1.5" opacity="0.2"/>
+  <line x1="805" y1="345" x2="720" y2="392" stroke="#818cf8" stroke-width="1.5" opacity="0.2"/>
+  <line x1="805" y1="679" x2="720" y2="632" stroke="#818cf8" stroke-width="1.5" opacity="0.2"/>
+  <line x1="512" y1="848" x2="512" y2="752" stroke="#818cf8" stroke-width="1.5" opacity="0.2"/>
+  <line x1="219" y1="679" x2="304" y2="632" stroke="#818cf8" stroke-width="1.5" opacity="0.2"/>
+  <line x1="219" y1="345" x2="304" y2="392" stroke="#818cf8" stroke-width="1.5" opacity="0.2"/>
+
+  <!-- Central hex core (main shape) -->
+  <polygon
+    points="512,272 720,392 720,632 512,752 304,632 304,392"
+    fill="url(#hex-grad)"
+    opacity="0.9"
+    filter="url(#hex-glow)"
+  />
+
+  <!-- Inner hex ring -->
+  <polygon
+    points="512,352 656,432 656,592 512,672 368,592 368,432"
+    fill="none"
+    stroke="#c7d2fe"
+    stroke-width="2"
+    opacity="0.3"
+  />
+
+  <!-- Nucleus hex -->
+  <polygon
+    points="512,432 592,472 592,552 512,592 432,552 432,472"
+    fill="#c7d2fe"
+    opacity="0.4"
+  />
+
+  <!-- DAT text -->
+  <text
+    x="512" y="530"
+    font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
+    font-weight="700"
+    font-size="110"
+    fill="#ffffff"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    letter-spacing="8"
+  >DAT</text>
+</svg>

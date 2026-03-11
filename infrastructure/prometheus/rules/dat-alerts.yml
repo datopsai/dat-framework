@@ -1,0 +1,202 @@
+# ============================================================================
+# DAT Platform - Prometheus Alert Rules
+# ============================================================================
+
+groups:
+  # ========================================
+  # Service Health Alerts
+  # ========================================
+  - name: dat_service_health
+    interval: 30s
+    rules:
+      - alert: ServiceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Service {{ $labels.job }} is down"
+          description: "{{ $labels.job }} has been down for more than 1 minute."
+
+      - alert: ServiceHighLatency
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le, job)) > 2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High latency on {{ $labels.job }}"
+          description: "95th percentile latency for {{ $labels.job }} is above 2 seconds."
+
+      - alert: HighErrorRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[5m])) by (job) / sum(rate(http_requests_total[5m])) by (job) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High error rate on {{ $labels.job }}"
+          description: "Error rate for {{ $labels.job }} is above 5%."
+
+  # ========================================
+  # Authorization Alerts
+  # ========================================
+  - name: dat_authorization
+    interval: 30s
+    rules:
+      - alert: HighAuthorizationDenials
+        expr: sum(rate(dat_authorization_denied_total[5m])) > 100
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High rate of authorization denials"
+          description: "More than 100 authorization denials per second in the last 5 minutes."
+
+      - alert: OPAServiceUnavailable
+        expr: up{job="opa"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "OPA policy engine is unavailable"
+          description: "The OPA policy engine has been down for more than 1 minute. Authorization may be using fallback mode."
+
+  # ========================================
+  # Agent Security Alerts
+  # ========================================
+  - name: dat_security
+    interval: 15s
+    rules:
+      - alert: KillSwitchActivated
+        expr: dat_kill_switch_active > 0
+        for: 0s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Kill switch activated for agent"
+          description: "An agent's kill switch has been activated. Agent DID: {{ $labels.agent_did }}"
+
+      - alert: HighRiskAgentActivity
+        expr: dat_agent_risk_score > 0.8
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High risk agent activity detected"
+          description: "Agent {{ $labels.agent_did }} has a risk score above 0.8."
+
+      - alert: AnomalousAgentBehavior
+        expr: dat_anomaly_detection_alerts_total > 10
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Anomalous agent behavior pattern"
+          description: "Multiple anomaly alerts detected for agents in the last 5 minutes."
+
+      - alert: SuspiciousGeoLocation
+        expr: dat_geo_anomaly_score > 0.9
+        for: 0s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Suspicious geographic activity"
+          description: "Agent {{ $labels.agent_did }} is showing suspicious geographic patterns."
+
+  # ========================================
+  # User Security Alerts
+  # ========================================
+  - name: dat_user_security
+    interval: 30s
+    rules:
+      - alert: HighFailedLoginRate
+        expr: sum(rate(dat_security_events_total{event_type="login_failed"}[5m])) > 10
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High rate of failed login attempts"
+          description: "More than 10 failed login attempts per second in the last 5 minutes."
+
+      - alert: AccountLockoutSpike
+        expr: sum(increase(dat_security_events_total{event_type="account_locked"}[15m])) > 5
+        for: 0s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Multiple account lockouts detected"
+          description: "More than 5 account lockouts in the last 15 minutes. Possible brute force attack."
+
+      - alert: SuspiciousActivityDetected
+        expr: increase(dat_security_events_total{event_type="suspicious_activity"}[5m]) > 0
+        for: 0s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Suspicious login activity detected"
+          description: "Failed login attempts from multiple IPs targeting the same account."
+
+  # ========================================
+  # Infrastructure Alerts
+  # ========================================
+  - name: dat_infrastructure
+    interval: 30s
+    rules:
+      - alert: DatabaseConnectionPoolExhausted
+        expr: pg_stat_activity_count / pg_settings_max_connections > 0.9
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "PostgreSQL connection pool nearly exhausted"
+          description: "PostgreSQL connection usage is above 90%."
+
+      - alert: RedisMemoryHigh
+        expr: redis_memory_used_bytes / redis_memory_max_bytes > 0.9
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Redis memory usage high"
+          description: "Redis memory usage is above 90%."
+
+      - alert: HighRequestRate
+        expr: sum(rate(nginx_http_requests_total[1m])) > 10000
+        for: 5m
+        labels:
+          severity: info
+        annotations:
+          summary: "High request rate detected"
+          description: "Request rate is above 10,000 requests per second."
+
+  # ========================================
+  # Business Metrics Alerts
+  # ========================================
+  - name: dat_business
+    interval: 1m
+    rules:
+      - alert: NewAgentRegistrationSpike
+        expr: sum(increase(dat_agent_registrations_total[1h])) > 1000
+        for: 0s
+        labels:
+          severity: info
+        annotations:
+          summary: "Spike in new agent registrations"
+          description: "More than 1,000 new agents registered in the last hour."
+
+      - alert: BindingCreationSpike
+        expr: sum(increase(dat_binding_creations_total[1h])) > 5000
+        for: 0s
+        labels:
+          severity: info
+        annotations:
+          summary: "Spike in new human-agent bindings"
+          description: "More than 5,000 new bindings created in the last hour."
+
+      - alert: SpendingLimitExceeded
+        expr: dat_spending_limit_exceeded_total > 0
+        for: 0s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Agent spending limit exceeded"
+          description: "An agent has attempted to exceed their spending limit."

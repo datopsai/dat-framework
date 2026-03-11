@@ -1,0 +1,22 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">DatOps Enterprise Favicon</title>
+  <desc id="desc">Enterprise cloud-circuit favicon in blue neutrals.</desc>
+  <defs>
+    <linearGradient id="bg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FAFCFF"/>
+      <stop offset="1" stop-color="#E8EEFF"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="19" y1="17" x2="43" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6E85DF"/>
+      <stop offset="1" stop-color="#344AB8"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#bg)"/>
+  <path d="M20 42H44C47.3 42 50 39.2 50 36C50 33.2 48.2 31 45.5 30.2C44.7 26 40.9 23 36.6 23C32.2 23 28.5 26 27.7 30.2C24.5 30.4 22 32.9 22 36C22 39.3 24.7 42 28 42H20Z" stroke="url(#ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="34" cy="33" r="4.2" fill="#4B63CD"/>
+  <path d="M34 33L27.5 38.3M34 33L40.5 38.3M34 33L34 26.5" stroke="#93A5EB" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="27.5" cy="38.3" r="1.7" fill="#6E84D9"/>
+  <circle cx="40.5" cy="38.3" r="1.7" fill="#6E84D9"/>
+  <circle cx="34" cy="26.5" r="1.7" fill="#6E84D9"/>
+</svg>

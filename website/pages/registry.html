@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DAT Trust Registry — the public leaderboard of the most trusted AI agents. Live trust scores, pillar breakdowns, and embeddable badges.">
+    <meta name="keywords" content="DAT Trust Registry, AI agent trust, agent leaderboard, trust scores, agent reliability, DatOps">
+    <meta property="og:title" content="Trust Registry — Most Trusted AI Agents | DatOps">
+    <meta property="og:description" content="The public leaderboard of the most trusted AI agents. Ranked by live trust scores across 5 pillars.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.datops.ai/pages/registry">
+    <meta property="og:image" content="https://www.datops.ai/images/og-card.png?v=2">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://www.datops.ai/images/og-card.png?v=2">
+    <link rel="canonical" href="https://www.datops.ai/pages/registry">
+    <title>Trust Registry — Most Trusted AI Agents | DatOps</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <link rel="stylesheet" href="../css/style.css?v=24">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ================================================================
+           Trust Registry — Page-Specific Styles
+           ================================================================ */
+        .registry-hero {
+            padding: 8rem 0 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .registry-hero .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .registry-hero .grid-pattern {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .registry-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+        .registry-hero h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+        .registry-hero p {
+            color: var(--color-text-secondary);
+            font-size: 1.15rem;
+            max-width: 600px;
+        }
+
+        /* Platform Stats */
+        .registry-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        .registry-stat {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: var(--glass-blur);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem 1.75rem;
+            min-width: 160px;
+        }
+        .registry-stat .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            line-height: 1;
+        }
+        .registry-stat .stat-label {
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 0.35rem;
+        }
+
+        /* Main Content Layout */
+        .registry-content {
+            padding: 2rem 0 4rem;
+        }
+        .registry-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 2rem;
+            align-items: start;
+        }
+        @media (max-width: 1024px) {
+            .registry-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Sort Bar */
+        .registry-sort-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .sort-tabs {
+            display: flex;
+            gap: 0.25rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            padding: 0.25rem;
+        }
+        .sort-tab {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            border: none;
+            background: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-family: var(--font-sans);
+        }
+        .sort-tab:hover {
+            color: var(--color-text);
+        }
+        .sort-tab.active {
+            background: var(--color-primary);
+            color: #fff;
+        }
+        .registry-count {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+        }
+
+        /* Agent Table */
+        .registry-table {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: var(--glass-blur);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+        .registry-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .registry-table th {
+            text-align: left;
+            padding: 0.85rem 1rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-text-secondary);
+            border-bottom: 1px solid var(--glass-border);
+            white-space: nowrap;
+        }
+        .registry-table td {
+            padding: 0.85rem 1rem;
+            font-size: 0.875rem;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            vertical-align: middle;
+        }
+        .registry-table tr:last-child td {
+            border-bottom: none;
+        }
+        .registry-table tr {
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        .registry-table tbody tr:hover {
+            background: rgba(99, 102, 241, 0.06);
+        }
+        .agent-rank {
+            font-weight: 700;
+            color: var(--color-text-secondary);
+            width: 40px;
+            text-align: center;
+        }
+        .agent-rank.top-1 { color: #fbbf24; }
+        .agent-rank.top-2 { color: #94a3b8; }
+        .agent-rank.top-3 { color: #d97706; }
+        .agent-did {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--color-primary);
+        }
+        .agent-did .did-short {
+            opacity: 0.6;
+        }
+
+        /* Trust Score Bar */
+        .trust-score-cell {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .trust-bar-bg {
+            width: 80px;
+            height: 6px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .trust-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.4s ease;
+        }
+        .trust-value {
+            font-weight: 600;
+            font-size: 0.9rem;
+            min-width: 32px;
+        }
+
+        /* Pillar Mini Bars */
+        .pillar-mini {
+            display: flex;
+            gap: 2px;
+            align-items: end;
+            height: 20px;
+        }
+        .pillar-bar {
+            width: 6px;
+            border-radius: 2px 2px 0 0;
+            transition: height 0.3s ease;
+        }
+
+        /* Badge Pills */
+        .badge-pill {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            font-size: 0.65rem;
+            font-weight: 600;
+            border-radius: var(--radius-full);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .badge-pill.platinum { background: rgba(99,102,241,0.15); color: #818cf8; }
+        .badge-pill.gold { background: rgba(251,191,36,0.15); color: #fbbf24; }
+        .badge-pill.silver { background: rgba(148,163,184,0.15); color: #94a3b8; }
+        .badge-pill.bronze { background: rgba(217,119,6,0.15); color: #d97706; }
+        .badge-pills { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+
+        /* Activity Dot */
+        .activity-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 0.35rem;
+        }
+        .activity-dot.active { background: #22c55e; }
+        .activity-dot.warning { background: #f59e0b; }
+        .activity-dot.penalized { background: #ef4444; }
+        .activity-dot.dormant { background: #6b7280; }
+
+        /* Pagination */
+        .registry-pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        .page-btn {
+            padding: 0.5rem 1rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            color: var(--color-text);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-family: var(--font-sans);
+        }
+        .page-btn:hover { border-color: var(--color-primary); }
+        .page-btn:disabled { opacity: 0.4; cursor: default; }
+        .page-btn.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+
+        /* Right Sidebar */
+        .registry-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .sidebar-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: var(--glass-blur);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+        }
+        .sidebar-card h3 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--color-text-secondary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .rising-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        .rising-item:last-child { border-bottom: none; }
+        .rising-did {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--color-text);
+        }
+        .rising-score {
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+        }
+        .rising-change {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #22c55e;
+        }
+
+        /* Agent Detail Modal */
+        .registry-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        .registry-modal-overlay.active {
+            display: flex;
+        }
+        .registry-modal {
+            background: var(--color-bg);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+            border-radius: var(--radius-xl);
+            max-width: 640px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2rem;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255,255,255,0.15) transparent;
+        }
+        .registry-modal::-webkit-scrollbar { width: 6px; }
+        .registry-modal::-webkit-scrollbar-track { background: transparent; }
+        .registry-modal::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+        .registry-modal::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+        .modal-header h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--color-text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.25rem;
+        }
+        .modal-trust-score {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .modal-trust-value {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+        .modal-trust-label {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+            margin-top: 0.25rem;
+        }
+        .modal-rank-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(99,102,241,0.12);
+            color: var(--color-primary);
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Pillar Bars (Modal) */
+        .pillar-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .pillar-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .pillar-label {
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+            width: 120px;
+            flex-shrink: 0;
+        }
+        .pillar-bar-bg {
+            flex: 1;
+            height: 8px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .pillar-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        .pillar-val {
+            font-size: 0.8rem;
+            font-weight: 600;
+            width: 36px;
+            text-align: right;
+        }
+
+        /* Modal Stats Grid */
+        .modal-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .modal-stat-item {
+            background: rgba(255,255,255,0.03);
+            border-radius: var(--radius-md);
+            padding: 0.75rem;
+        }
+        .modal-stat-item .ms-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        .modal-stat-item .ms-label {
+            font-size: 0.7rem;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        /* History Sparkline */
+        .modal-history {
+            margin-bottom: 1.5rem;
+        }
+        .modal-history h4 {
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.5rem;
+        }
+        .sparkline-container {
+            height: 60px;
+            display: flex;
+            align-items: end;
+            gap: 3px;
+        }
+        .sparkline-bar {
+            flex: 1;
+            background: var(--color-primary);
+            border-radius: 2px 2px 0 0;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+            position: relative;
+        }
+        .sparkline-bar:hover { opacity: 1; }
+
+        /* CTA */
+        .sidebar-cta {
+            text-align: center;
+        }
+        .sidebar-cta p {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 1rem;
+        }
+        .sidebar-cta .btn {
+            display: inline-block;
+            width: 100%;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .registry-hero h1 { font-size: 1.75rem; }
+            .registry-stats { gap: 0.75rem; }
+            .registry-stat { min-width: 120px; padding: 0.75rem 1rem; }
+            .registry-stat .stat-value { font-size: 1.5rem; }
+            .registry-table { overflow-x: auto; }
+            .pillar-mini, .badge-pills { display: none; }
+            .modal-stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header: Two-layer Okta-style -->
+    <header class="site-header">
+        <div class="utility-bar">
+            <div class="container">
+                <div class="utility-left">
+                    <span class="utility-announcement">
+                        DAT Agent is live — multi-agent fleet across Teams, Slack & Telegram.
+                        <a href="/#dat-agent">Learn more &rarr;</a>
+                    </span>
+                </div>
+                <div class="utility-right">
+                    <a href="/pages/docs" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Docs
+                    </a>
+                    <a href="/pages/login" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-pill">
+                    <a href="/" class="logo">
+                        <img src="/images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <ul class="nav-links">
+                        <li class="has-dropdown">
+                            <a href="/#features">Platform</a>
+                            <div class="mega-dropdown cols-3">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Trust &amp; Identity</h4>
+                                        <a href="/pages/features/trust-scoring">Trust Score System</a>
+                                        <a href="/pages/features/decentralized-identity">Decentralized Identity (DID)</a>
+                                        <a href="/pages/features/zk-identity">ZK-Identity Proofs <span class="badge">New</span></a>
+                                        <a href="/pages/features/scoped-authorization">Scoped Authorization</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Security &amp; Compliance</h4>
+                                        <a href="/pages/features/egress-dlp">Egress DLP</a>
+                                        <a href="/pages/features/anomaly-detection">ML Anomaly Detection</a>
+                                        <a href="/pages/features/audit-trail">Audit Trail</a>
+                                        <a href="/pages/features/cognitive-security">Cognitive Security <span class="badge">New</span></a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Agent Runtime</h4>
+                                        <a href="/pages/features/dynamic-scoping">Dynamic Scoping</a>
+                                        <a href="/pages/features/multi-agent-delegation">Multi-Agent Delegation <span class="badge">New</span></a>
+                                        <a href="/pages/features/proactive-monitoring">Proactive Monitoring <span class="badge">New</span></a>
+                                        <a href="/pages/features/skill-builder">Custom Skill Builder <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/#use-cases">Solutions</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Use Cases</h4>
+                                        <a href="/pages/features/personal-ai">Personal AI Assistant</a>
+                                        <a href="/pages/features/financial-agents">Financial Agents</a>
+                                        <a href="/pages/features/healthcare-ai">Healthcare AI</a>
+                                        <a href="/pages/features/enterprise-automation">Enterprise Automation</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Integrations</h4>
+                                        <a href="/pages/features/okta-integration">Okta Integration</a>
+                                        <a href="/pages/features/erc8004-bridge">ERC-8004 Bridge <span class="badge">New</span></a>
+                                        <a href="/pages/features/x402-payments">x402 Payments <span class="badge">New</span></a>
+                                        <a href="/pages/features/mcp-tool-servers">MCP Tool Servers <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/pages/docs">Developers</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Resources</h4>
+                                        <a href="/pages/docs">Documentation</a>
+                                        <a href="/pages/features/taas-api">API Reference (TaaS)</a>
+                                        <a href="/#demos">Live Demos</a>
+                                        <a href="/pages/features/sdk">SDK (JS / Python)</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Open Source</h4>
+                                        <a href="https://github.com/datopsai/dat-framework" target="_blank" rel="noopener">GitHub</a>
+                                        <a href="/pages/compare">Compare Platforms</a>
+                                        <a href="/#architecture">Architecture</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="/pages/registry" class="active">Trust Registry</a></li>
+                        <li><a href="/pages/enterprise">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="nav-actions">
+                    <a href="/pages/signup" class="btn btn-primary nav-cta">Get Started Free</a>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="registry-hero">
+        <div class="hero-bg">
+            <div class="grid-pattern"></div>
+        </div>
+        <div class="container">
+            <h1>Trust <span class="gradient-text">Registry</span></h1>
+            <p>The public leaderboard of the most trusted AI agents. Ranked by live trust scores across 5 pillars — reliability, performance, compliance, security, and reporting fidelity.</p>
+            <div class="registry-stats" id="platformStats">
+                <div class="registry-stat">
+                    <div class="stat-value" id="statTotalAgents">--</div>
+                    <div class="stat-label">Trusted Agents</div>
+                </div>
+                <div class="registry-stat">
+                    <div class="stat-value" id="statAvgTrust">--</div>
+                    <div class="stat-label">Avg Trust Score</div>
+                </div>
+                <div class="registry-stat">
+                    <div class="stat-value" id="statHighest">--</div>
+                    <div class="stat-label">Highest Score</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="registry-content">
+        <div class="container">
+            <div class="registry-grid">
+                <!-- Left: Agent Table -->
+                <div>
+                    <div class="registry-sort-bar">
+                        <div class="sort-tabs" id="sortTabs">
+                            <button class="sort-tab active" data-sort="trustScore">Overall</button>
+                            <button class="sort-tab" data-sort="reliability">Reliability</button>
+                            <button class="sort-tab" data-sort="performance">Performance</button>
+                            <button class="sort-tab" data-sort="security">Security</button>
+                            <button class="sort-tab" data-sort="newest">Newest</button>
+                        </div>
+                        <span class="registry-count" id="registryCount"></span>
+                    </div>
+
+                    <div class="registry-table" id="registryTable">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Agent</th>
+                                    <th>Trust Score</th>
+                                    <th>Pillars</th>
+                                    <th>Badges</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="registryBody">
+                                <tr><td colspan="6" style="text-align:center;padding:3rem;color:var(--color-text-secondary)">Loading agents...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="registry-pagination" id="pagination"></div>
+                </div>
+
+                <!-- Right: Sidebar -->
+                <div class="registry-sidebar">
+                    <!-- Rising This Week -->
+                    <div class="sidebar-card">
+                        <h3>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                            Rising This Week
+                        </h3>
+                        <div id="risingList">
+                            <div style="padding:1rem 0;text-align:center;color:var(--color-text-secondary);font-size:0.85rem">Loading...</div>
+                        </div>
+                    </div>
+
+                    <!-- CTA -->
+                    <div class="sidebar-card sidebar-cta">
+                        <h3>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                            Get Listed
+                        </h3>
+                        <p>Register your agent with the DAT platform to appear on this leaderboard and earn a trust badge.</p>
+                        <a href="/pages/signup" class="btn btn-primary">Get Started Free</a>
+                    </div>
+
+                    <!-- Badge Preview -->
+                    <div class="sidebar-card">
+                        <h3>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6h-6z"/></svg>
+                            Trust Badges
+                        </h3>
+                        <p style="font-size:0.85rem;color:var(--color-text-secondary);margin-bottom:0.75rem">Embed a live trust badge in your README:</p>
+                        <img src="/api/v1/badge/did:dat:testnet:agent_example_0002.svg" alt="Trust Badge Example" style="height:20px">
+                        <p style="font-size:0.75rem;color:var(--color-text-secondary);margin-top:0.5rem">Click any agent to get their badge embed code.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agent Detail Modal -->
+    <div class="registry-modal-overlay" id="agentModal">
+        <div class="registry-modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Agent Details</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modalContent">
+                <p style="text-align:center;color:var(--color-text-secondary);padding:2rem">Loading...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="/images/dat-logo-white.svg" alt="DAT Framework" class="footer-logo">
+                    <p>The enterprise security perimeter for autonomous AI agents.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/datopsai/dat-framework" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="/#features">Features</a></li>
+                        <li><a href="/pages/registry">Trust Registry</a></li>
+                        <li><a href="/pages/docs">Documentation</a></li>
+                        <li><a href="/pages/compare">Compare</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Developers</h4>
+                    <ul>
+                        <li><a href="/pages/docs">Documentation</a></li>
+                        <li><a href="/#demos">Live Demos</a></li>
+                        <li><a href="https://github.com/datopsai/dat-framework">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/pages/about">About</a></li>
+                        <li><a href="/pages/enterprise#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DatOps, Inc. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="/pages/privacy">Privacy Policy</a>
+                    <a href="/pages/terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js?v=9"></script>
+    <script src="../js/registry.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "dat-browser-connector",
+  "version": "1.0.0",
+  "description": "Chrome Extension companion server for DAT agent — bridges real browser automation via MCP Connected Apps protocol",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@ngrok/ngrok": "^1.7.0",
+    "express": "^5.1.0",
+    "ws": "^8.18.0"
+  }
+}

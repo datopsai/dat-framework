@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank Trading Platform | DAT Financial Services Demo</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=10">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">SB</div>
+                <div class="logo-text">
+                    <h1>SecureBank</h1>
+                    <span>Trading Platform</span>
+                </div>
+            </div>
+            <div class="market-status">
+                <div class="dat-badge">
+                    <span class="dat-badge-icon"><img src="/images/og-card.png?v=2" alt="DAT" class="dat-logo-img" /></span>
+                    <span class="dat-badge-text">Protected by <strong>DAT</strong></span>
+                    <span class="testnet-badge">Testnet</span>
+                </div>
+                <div class="status-item">
+                    <div class="status-dot"></div>
+                    <span class="status-label">Markets Open</span>
+                </div>
+                <div class="market-time" id="market-time">09:30:00 EST</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Market Ticker -->
+    <div class="market-ticker" id="market-ticker">
+        <div class="ticker-wrapper">
+            <!-- Populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Left Sidebar - Agent Selection & Account -->
+        <aside class="sidebar">
+            <!-- Scenario Prompt -->
+            <div class="demo-prompt-card">
+                <div class="demo-prompt-header">
+                    <span class="demo-prompt-icon">🎯</span>
+                    <h4>Try a Scenario</h4>
+                </div>
+                <p class="demo-prompt-text">Select a trading agent to see DAT verification in action</p>
+                <div class="scenario-buttons">
+                    <button class="scenario-btn high" data-scenario="high-trust">
+                        <span class="scenario-label">High-Trust Trader</span>
+                        <span class="scenario-score">94%</span>
+                    </button>
+                    <button class="scenario-btn danger" data-scenario="low-trust">
+                        <span class="scenario-label">Suspicious Bot</span>
+                        <span class="scenario-score">32%</span>
+                    </button>
+                    <button class="scenario-btn warning" data-scenario="mid-trust">
+                        <span class="scenario-label">New Agent</span>
+                        <span class="scenario-score">58%</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Agent Selector -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Trading Agent</span>
+                </div>
+                <div class="card-body">
+                    <div class="agent-selector" id="agent-selector">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Value Callout -->
+            <div class="value-callout">
+                <span class="callout-icon">🛡️</span>
+                <span class="callout-text">Escrow/slashing enforces accountability for on-chain agents</span>
+            </div>
+
+            <!-- Account Summary -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Account Summary</span>
+                </div>
+                <div class="card-body">
+                    <div class="account-summary">
+                        <div class="account-balance">
+                            <div class="balance-label">Total Account Value</div>
+                            <div class="balance-amount" id="account-balance">$1,250,000.00</div>
+                        </div>
+                        <div class="account-stats">
+                            <div class="stat-item">
+                                <div class="stat-value" id="cash-available">$485,000</div>
+                                <div class="stat-label">Cash Available</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="portfolio-value">$765,000</div>
+                                <div class="stat-label">Portfolio</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value positive" id="total-pnl">+$45,230</div>
+                                <div class="stat-label">Today's P&L</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">12</div>
+                                <div class="stat-label">Positions</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Quick Actions</span>
+                </div>
+                <div class="card-body">
+                    <div class="quick-actions">
+                        <button class="quick-action" data-action="view-balance">
+                            <span class="quick-action-icon">💰</span>
+                            <span class="quick-action-label">View Balance</span>
+                        </button>
+                        <button class="quick-action" data-action="view-portfolio">
+                            <span class="quick-action-icon">📊</span>
+                            <span class="quick-action-label">Portfolio</span>
+                        </button>
+                        <button class="quick-action" data-action="transfer-funds">
+                            <span class="quick-action-icon">💸</span>
+                            <span class="quick-action-label">Transfer</span>
+                        </button>
+                        <button class="quick-action" data-action="view-history">
+                            <span class="quick-action-icon">📄</span>
+                            <span class="quick-action-label">History</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Trading Area -->
+        <section class="trading-area">
+            <!-- Trading Panel -->
+            <div class="trading-panel">
+                <!-- Order Form -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Place Order</span>
+                        <span class="risk-level risk-medium" id="trade-category">Medium Trade</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="order-form">
+                            <div class="order-type-tabs">
+                                <button class="order-type-tab buy active" data-type="buy">Buy</button>
+                                <button class="order-type-tab sell" data-type="sell">Sell</button>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Symbol</label>
+                                    <select class="form-select" id="stock-select">
+                                        <!-- Populated by JavaScript -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Order Type</label>
+                                    <select class="form-select">
+                                        <option value="market">Market</option>
+                                        <option value="limit">Limit</option>
+                                        <option value="stop">Stop</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Quantity</label>
+                                    <input type="number" class="form-input" id="quantity-input" value="100" min="1">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Required Trust</label>
+                                    <input type="text" class="form-input" id="required-trust" value="70%" readonly>
+                                </div>
+                            </div>
+
+                            <!-- Agent Trust Comparison -->
+                            <div class="trust-comparison" id="trust-comparison">
+                                <div class="trust-comparison-row">
+                                    <span class="trust-label">Agent Trust:</span>
+                                    <span class="trust-value agent-trust" id="agent-trust-display">--</span>
+                                </div>
+                                <div class="trust-comparison-row">
+                                    <span class="trust-label">Required:</span>
+                                    <span class="trust-value required-trust" id="required-trust-display">70%</span>
+                                </div>
+                                <div class="trust-status" id="trust-status">
+                                    <span class="status-icon">⚠️</span>
+                                    <span class="status-text">Select an agent</span>
+                                </div>
+                            </div>
+
+                            <div class="order-summary">
+                                <div class="summary-row">
+                                    <span class="summary-label">Price</span>
+                                    <span class="summary-value" id="summary-price">$178.52</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label">Quantity</span>
+                                    <span class="summary-value" id="summary-quantity">100</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label">Subtotal</span>
+                                    <span class="summary-value" id="summary-subtotal">$17,852.00</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label">Commission</span>
+                                    <span class="summary-value" id="summary-commission">$1.79</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label">Total</span>
+                                    <span class="summary-value" id="summary-total">$17,853.79</span>
+                                </div>
+                            </div>
+
+                            <button class="submit-order buy" id="submit-order" disabled>
+                                Buy AAPL
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Book -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Order Book</span>
+                        <span class="card-title" style="font-size: 0.75rem; color: var(--text-muted);">AAPL</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="order-book">
+                            <div class="order-book-header">
+                                <span>Price</span>
+                                <span>Size</span>
+                                <span>Total</span>
+                            </div>
+                            <div class="order-book-asks" id="order-book-asks">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                            <div class="spread-indicator">
+                                Spread: <span class="spread-value" id="spread-value">$0.02 (0.011%)</span>
+                            </div>
+                            <div class="order-book-bids" id="order-book-bids">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Value Callout -->
+            <div class="value-callout">
+                <span class="callout-icon">🤖</span>
+                <span class="callout-text">Anomaly ML flags unusual order patterns (e.g., flash-crash attempts)</span>
+            </div>
+
+            <!-- Trust Thresholds Info -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">DAT Trust Thresholds</span>
+                </div>
+                <div class="card-body">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                        <div class="stat-item">
+                            <div class="stat-value" style="color: var(--success-green);">50%</div>
+                            <div class="stat-label">View Balance</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" style="color: var(--success-green);">60%</div>
+                            <div class="stat-label">View Portfolio</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" style="color: var(--warning-orange);">70%</div>
+                            <div class="stat-label">Small Trade (≤10K)</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" style="color: var(--warning-orange);">80%</div>
+                            <div class="stat-label">Medium Trade (≤100K)</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" style="color: var(--danger-red);">90%</div>
+                            <div class="stat-label">Large Trade (>100K)</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" style="color: var(--danger-red);">95%</div>
+                            <div class="stat-label">Fund Transfer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Value Callout -->
+            <div class="value-callout">
+                <span class="callout-icon">💰</span>
+                <span class="callout-text">Spend caps prevent treasury drains — agents can only operate within authorized limits</span>
+            </div>
+
+            <!-- DAT Verification Pipeline -->
+            <div class="card verification-flow-card">
+                <div class="card-header">
+                    <span class="card-title">DAT Verification Pipeline</span>
+                </div>
+                <div class="card-body">
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="flow-step-icon">📡</div>
+                            <div class="flow-step-label">Agent Request</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-step-icon">🔑</div>
+                            <div class="flow-step-label">DID Verification</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-step-icon">⭐</div>
+                            <div class="flow-step-label">Reputation Check</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-step-icon">🔒</div>
+                            <div class="flow-step-label">Scope Grant</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-step-icon">✅</div>
+                            <div class="flow-step-label">Trade Execution</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel - Portfolio & Activity -->
+        <aside class="right-panel">
+            <!-- Portfolio Holdings -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Portfolio Holdings</span>
+                </div>
+                <div class="card-body">
+                    <div class="holdings-list" id="holdings-list">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Log -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Activity Log</span>
+                </div>
+                <div class="card-body">
+                    <div class="activity-log" id="activity-log">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Value Callout -->
+            <div class="value-callout">
+                <span class="callout-icon">📋</span>
+                <span class="callout-text">Immutable audit trails for regulatory compliance (SOC2, MiFID II)</span>
+            </div>
+        </aside>
+    </main>
+
+    <!-- CTA Section -->
+    <div class="demo-cta-section">
+        <h3>Ready to Secure Your Trading Agents?</h3>
+        <p class="cta-subtitle">Integrate trust-based verification into your trading infrastructure in minutes</p>
+        <div class="cta-buttons">
+            <a href="/pages/signup.html" class="cta-btn primary">Get SDK Access</a>
+            <a href="mailto:support@datops.ai?subject=Fintech Pilot Inquiry" class="cta-btn secondary">Book a Fintech Pilot</a>
+            <a href="/pages/login.html" class="cta-btn outline">Access Testnet</a>
+        </div>
+        <p class="cta-note">Free testnet access available. No credit card required.</p>
+        <button class="cta-btn reset-demo-btn" data-action="reset-demo">↻ Reset Demo</button>
+    </div>
+
+    <!-- Verification Modal -->
+    <div class="verification-overlay" id="verification-overlay">
+        <div class="verification-modal">
+            <div class="verification-header">
+                <div class="verification-icon"><img src="/images/og-card.png?v=2" alt="DAT" class="dat-logo-img" /></div>
+                <div class="verification-title">
+                    <h2>DAT Transaction Verification</h2>
+                    <p>Verifying agent authorization for trade execution</p>
+                </div>
+            </div>
+            <div class="verification-content" id="verification-content">
+                <!-- Transaction Details -->
+                <div class="transaction-details">
+                    <div class="transaction-row">
+                        <span class="transaction-label">Operation</span>
+                        <span class="transaction-value" id="tx-operation">BUY</span>
+                    </div>
+                    <div class="transaction-row">
+                        <span class="transaction-label">Symbol</span>
+                        <span class="transaction-value" id="tx-symbol">AAPL</span>
+                    </div>
+                    <div class="transaction-row">
+                        <span class="transaction-label">Quantity</span>
+                        <span class="transaction-value" id="tx-quantity">100</span>
+                    </div>
+                    <div class="transaction-row">
+                        <span class="transaction-label">Price</span>
+                        <span class="transaction-value" id="tx-price">$178.52</span>
+                    </div>
+                    <div class="transaction-row">
+                        <span class="transaction-label">Total Value</span>
+                        <span class="transaction-value amount" id="tx-total">$17,852.00</span>
+                    </div>
+                </div>
+
+                <!-- Risk Assessment -->
+                <div class="risk-assessment">
+                    <div class="risk-header">
+                        <span class="card-title">Risk Assessment</span>
+                        <span class="risk-level risk-medium" id="risk-level-badge">MEDIUM</span>
+                    </div>
+                    <div class="threshold-comparison">
+                        <div class="threshold-box">
+                            <div class="threshold-label">Agent Trust Score</div>
+                            <div class="threshold-value agent" id="agent-trust-score">94%</div>
+                        </div>
+                        <div class="comparison-icon pass" id="comparison-icon">></div>
+                        <div class="threshold-box">
+                            <div class="threshold-label">Required Threshold</div>
+                            <div class="threshold-value required" id="required-trust-score">70%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verification Steps -->
+                <div class="verification-steps">
+                    <div class="verification-step" id="step-identity">
+                        <div class="step-icon pending"></div>
+                        <div class="step-content">
+                            <div class="step-title">Identity Verification</div>
+                            <div class="step-description">Validating agent DID and credentials</div>
+                        </div>
+                        <div class="step-time"></div>
+                    </div>
+                    <div class="verification-step" id="step-trust">
+                        <div class="step-icon pending"></div>
+                        <div class="step-content">
+                            <div class="step-title">Trust Score Retrieval</div>
+                            <div class="step-description">Querying DAT network for current trust score</div>
+                        </div>
+                        <div class="step-time"></div>
+                    </div>
+                    <div class="verification-step" id="step-threshold">
+                        <div class="step-icon pending"></div>
+                        <div class="step-content">
+                            <div class="step-title">Threshold Validation</div>
+                            <div class="step-description">Comparing trust score against required threshold</div>
+                        </div>
+                        <div class="step-time"></div>
+                    </div>
+                    <div class="verification-step" id="step-anomaly">
+                        <div class="step-icon pending"></div>
+                        <div class="step-content">
+                            <div class="step-title">Anomaly Detection</div>
+                            <div class="step-description">ML scan for unusual trading patterns</div>
+                        </div>
+                        <div class="step-time"></div>
+                    </div>
+                    <div class="verification-step" id="step-compliance">
+                        <div class="step-icon pending"></div>
+                        <div class="step-content">
+                            <div class="step-title">Compliance Check</div>
+                            <div class="step-description">Verifying regulatory requirements</div>
+                        </div>
+                        <div class="step-time"></div>
+                    </div>
+                    <div class="verification-step" id="step-authorize">
+                        <div class="step-icon pending"></div>
+                        <div class="step-content">
+                            <div class="step-title">Authorization Generation</div>
+                            <div class="step-description">Creating cryptographic authorization token</div>
+                        </div>
+                        <div class="step-time"></div>
+                    </div>
+                </div>
+
+                <!-- Verification Result -->
+                <div class="verification-result" id="verification-result" style="display: none;">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="demo.js?v=9"></script>
+</body>
+</html>

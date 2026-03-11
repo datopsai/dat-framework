@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Webhooks - DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <script src="../js/auth-guard.js?v=4"></script>
+    <link rel="stylesheet" href="../css/style.css?v=2">
+    <link rel="stylesheet" href="../css/dashboard.css?v=21">
+    <link rel="stylesheet" href="../css/dashboard-components.css?v=9">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <a href="/" class="logo">
+                    <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield"><span class="logo-text">DAT Framework</span>
+                    
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Overview
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        Dashboard
+                    </a>
+                    <a href="dashboard-analytics" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                        Analytics
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Agents
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-agents" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        My Agents
+                        <span class="nav-badge" id="agents-badge">0</span>
+                    </a>
+                    <a href="dashboard-register" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="16"/>
+                            <line x1="8" y1="12" x2="16" y2="12"/>
+                        </svg>
+                        Register Agent
+                    </a>
+                    <a href="dashboard-investigations" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        Investigations
+                    </a>
+                    <a href="dashboard-approvals" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                        </svg>
+                        Approvals
+                    </a>
+                    <a href="dashboard-agent" class="nav-item" data-platform-admin>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="4" y="4" width="16" height="16" rx="2"/>
+                            <path d="M9 9h6v6H9z"/>
+                            <line x1="9" y1="1" x2="9" y2="4"/>
+                            <line x1="15" y1="1" x2="15" y2="4"/>
+                            <line x1="9" y1="20" x2="9" y2="23"/>
+                            <line x1="15" y1="20" x2="15" y2="23"/>
+                            <line x1="20" y1="9" x2="23" y2="9"/>
+                            <line x1="20" y1="15" x2="23" y2="15"/>
+                            <line x1="1" y1="9" x2="4" y2="9"/>
+                            <line x1="1" y1="15" x2="4" y2="15"/>
+                        </svg>
+                        Agent Framework
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Developer
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-keys" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                        </svg>
+                        API Keys
+                    </a>
+                    <a href="dashboard-webhooks" class="nav-item active">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/>
+                        </svg>
+                        Webhooks
+                    </a>
+                    <a href="dashboard-audit" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <path d="M14 2v6h6"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <line x1="10" y1="9" x2="8" y2="9"/>
+                        </svg>
+                        Audit Logs
+                    </a>
+                    <a href="dashboard-compliance" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                            <rect x="9" y="3" width="6" height="4" rx="1"/>
+                            <path d="M9 14l2 2 4-4"/>
+                        </svg>
+                        Compliance
+                    </a>
+                    <a href="dashboard-security" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        Security Events
+                    </a>
+                    <a href="dashboard-bridge" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 4h12M6 4v16M18 4v16M6 12h12"/>
+                        </svg>
+                        ERC-8004 Bridge
+                    </a>
+                    <a href="dashboard-ml-pipeline" class="nav-item" data-platform-admin>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 20h.01"/>
+                            <path d="M7 20v-4"/>
+                            <path d="M12 20v-8"/>
+                            <path d="M17 20V8"/>
+                            <path d="M22 4v16"/>
+                        </svg>
+                        ML Pipeline
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Account
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-profile" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        Profile
+                    </a>
+                    <a href="dashboard-team" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        Team
+                    </a>
+                    <a href="dashboard-roles" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                        Roles &amp; Permissions
+                    </a>
+                    <a href="dashboard-settings" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+                        </svg>
+                        Settings
+                    </a>
+                    <a href="dashboard-settings#integrations" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                            <line x1="6" y1="6" x2="6.01" y2="6"/>
+                            <line x1="6" y1="18" x2="6.01" y2="18"/>
+                        </svg>
+                        Integrations
+                    </a>
+                    <a href="dashboard-settings#governance" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        Governance
+                    </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-menu">
+                    <div class="user-avatar" id="userAvatar">--</div>
+                    <div class="user-info">
+                        <span class="user-name" id="userName">Loading...</span>
+                        <span class="user-org" id="userOrg">Loading...</span>
+                    </div>
+                    <button class="user-menu-btn" id="userMenuBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                    <h1>Webhooks</h1>
+                </div>
+                <div class="header-right">
+                    <div class="network-badge">
+                        <span class="network-dot"></span>
+                        Testnet
+                    </div>
+                    <div class="global-search">
+                        <svg class="global-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text" class="global-search-input" id="globalSearchInput" placeholder="Search..." autocomplete="off" />
+                        <span class="global-search-shortcut" id="searchShortcutHint"></span>
+                        <div class="global-search-results" id="globalSearchResults"></div>
+                    </div>
+                    <button class="header-btn" id="themeToggleBtn" title="Toggle theme">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                    </button>
+                    <button class="btn btn-primary" data-action="show-create-modal">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        Add Webhook
+                    </button>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <nav class="breadcrumb" style="margin-bottom: var(--space-md);">
+                    <a href="/pages/dashboard" class="breadcrumb-link">Dashboard</a>
+                    <span class="breadcrumb-sep">&rsaquo;</span>
+                    <span class="breadcrumb-current">Webhooks</span>
+                </nav>
+                <!-- Info Banner -->
+                <div class="info-banner">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="16" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                    <p>Webhooks allow you to receive real-time notifications when events happen in your DAT account. Configure endpoints to receive HTTP POST requests for agent events, verification updates, and more.</p>
+                </div>
+
+                <!-- Webhooks List -->
+                <div class="webhooks-card">
+                    <div class="card-header">
+                        <h3>Configured Webhooks</h3>
+                        <span class="webhook-count" id="webhookCount">0 webhooks</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="webhooks-list" id="webhooksList">
+                            <!-- Empty state -->
+                            <div class="empty-state">
+                                <div class="empty-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M18 16.98h-5.99c-1.1 0-1.95.68-2.95 1.76C8.07 19.83 6.51 21 5 21c-2.2 0-4-1.8-4-4 0-1.51.81-2.93 2.15-3.67"/>
+                                        <path d="M5 7.02h5.99c1.1 0 1.95-.68 2.95-1.76C14.93 4.17 16.49 3 18 3c2.2 0 4 1.8 4 4 0 1.51-.81 2.93-2.15 3.67"/>
+                                        <circle cx="5" cy="17" r="2"/>
+                                        <circle cx="18" cy="7" r="2"/>
+                                    </svg>
+                                </div>
+                                <h4>No Webhooks Configured</h4>
+                                <p>Set up webhooks to receive real-time notifications about agent events, trust score changes, and verification updates.</p>
+                                <button class="btn btn-primary" data-action="show-create-modal">Add First Webhook</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event Types Reference -->
+                <div class="event-types-card">
+                    <div class="card-header">
+                        <h3>Available Event Types</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="event-types-grid">
+                            <div class="event-type">
+                                <code>agent.registered</code>
+                                <span>When a new agent is registered</span>
+                            </div>
+                            <div class="event-type">
+                                <code>agent.verified</code>
+                                <span>When an agent passes verification</span>
+                            </div>
+                            <div class="event-type">
+                                <code>agent.trust_updated</code>
+                                <span>When an agent's trust score changes</span>
+                            </div>
+                            <div class="event-type">
+                                <code>agent.suspended</code>
+                                <span>When an agent is suspended</span>
+                            </div>
+                            <div class="event-type">
+                                <code>credential.issued</code>
+                                <span>When a credential is issued</span>
+                            </div>
+                            <div class="event-type">
+                                <code>credential.revoked</code>
+                                <span>When a credential is revoked</span>
+                            </div>
+                            <div class="event-type">
+                                <code>api_key.created</code>
+                                <span>When a new API key is created</span>
+                            </div>
+                            <div class="event-type">
+                                <code>security.alert</code>
+                                <span>Security-related notifications</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create/Edit Webhook Modal -->
+    <div class="modal-overlay" id="createWebhookModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="webhookModalTitle">Add Webhook</h3>
+                <button class="modal-close" data-action="close-modal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="createWebhookForm">
+                    <input type="hidden" id="webhookEditId" value="">
+                    <div class="form-group">
+                        <label for="webhookName">Name</label>
+                        <input type="text" id="webhookName" placeholder="e.g., Production Events" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="webhookUrl">Endpoint URL</label>
+                        <input type="url" id="webhookUrl" placeholder="https://your-server.com/webhook" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Events to Subscribe</label>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="events" value="agent.registered">
+                                <span>agent.registered</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="events" value="agent.verified">
+                                <span>agent.verified</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="events" value="agent.trust_updated">
+                                <span>agent.trust_updated</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="events" value="agent.suspended">
+                                <span>agent.suspended</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="events" value="credential.issued">
+                                <span>credential.issued</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="events" value="credential.revoked">
+                                <span>credential.revoked</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="events" value="api_key.created">
+                                <span>api_key.created</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="events" value="security.alert">
+                                <span>security.alert</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="webhookSecret">Secret (Optional)</label>
+                        <input type="text" id="webhookSecret" placeholder="Used to sign webhook payloads">
+                        <span class="form-hint">We'll include this secret in the X-Webhook-Signature header</span>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-outline" data-action="close-modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="webhookSubmitBtn">Create Webhook</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Webhook Delivery History Modal -->
+    <div class="modal-overlay" id="deliveryHistoryModal" style="display: none;">
+        <div class="modal" style="max-width: 650px;">
+            <div class="modal-header">
+                <h3>Delivery History</h3>
+                <button class="modal-close" data-action="close-delivery-modal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="webhook-name-header" id="historyWebhookName">-</div>
+                <div class="delivery-list" id="deliveryList">
+                    <div class="empty-state small">
+                        <p>No deliveries recorded yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Webhook Result Modal -->
+    <div class="modal-overlay" id="testResultModal" style="display: none;">
+        <div class="modal" style="max-width: 550px;">
+            <div class="modal-header">
+                <h3>Test Webhook Result</h3>
+                <button class="modal-close" data-action="close-test-modal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="test-result-status" id="testResultStatus">
+                    <div class="status-icon success">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <span>Test Sent</span>
+                </div>
+                <div class="test-result-details">
+                    <div class="detail-row">
+                        <label>Endpoint</label>
+                        <span id="testResultUrl">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <label>Event Type</label>
+                        <span id="testResultEvent">test.webhook</span>
+                    </div>
+                    <div class="detail-row">
+                        <label>Timestamp</label>
+                        <span id="testResultTime">-</span>
+                    </div>
+                </div>
+                <div class="test-payload-section">
+                    <label>Test Payload Sent</label>
+                    <pre id="testResultPayload"></pre>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" data-action="close-test-modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Webhooks page specific styles — shared styles in dashboard-components.css */
+
+        /* Info banner overrides (shared uses border-left accent; this page uses boxed style) */
+        .info-banner {
+            padding: var(--space-lg);
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-left: 1px solid rgba(99, 102, 241, 0.2);
+            margin-bottom: var(--space-xl);
+        }
+
+        .info-banner p {
+            font-size: 0.9375rem;
+        }
+
+        /* Webhook & event type cards */
+        .webhooks-card,
+        .event-types-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            margin-bottom: var(--space-xl);
+        }
+
+        .card-header {
+            padding: var(--space-lg);
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .webhook-count {
+            font-size: 0.875rem;
+            color: var(--color-text-tertiary);
+        }
+
+        .card-content {
+            padding: var(--space-lg);
+        }
+
+        /* Empty state overrides (shared uses .empty-state-icon; this page uses .empty-icon) */
+        .empty-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto var(--space-lg);
+            background: var(--color-bg-tertiary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-icon svg {
+            width: 32px;
+            height: 32px;
+            color: var(--color-text-tertiary);
+        }
+
+        .empty-state h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+        }
+
+        .empty-state p {
+            max-width: 400px;
+        }
+
+        .empty-state.small {
+            padding: var(--space-xl);
+        }
+
+        .empty-state.small p {
+            margin-bottom: 0;
+        }
+
+        /* Webhook list items */
+        .webhook-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-lg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-md);
+        }
+
+        .webhook-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .webhook-info {
+            flex: 1;
+        }
+
+        .webhook-name {
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .webhook-url {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8125rem;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-sm);
+        }
+
+        .webhook-events {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+        }
+
+        .webhook-event-tag {
+            padding: 2px 8px;
+            background: var(--color-bg-tertiary);
+            border-radius: var(--radius-full);
+            font-size: 0.6875rem;
+            color: var(--color-text-tertiary);
+        }
+
+        .webhook-status {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-indicator.active {
+            background: var(--color-success);
+        }
+
+        .status-indicator.inactive {
+            background: var(--color-text-tertiary);
+        }
+
+        .webhook-actions {
+            display: flex;
+            gap: var(--space-sm);
+            margin-left: var(--space-lg);
+        }
+
+        .webhook-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin-top: var(--space-xs);
+            font-size: 0.75rem;
+            color: var(--color-text-tertiary);
+        }
+
+        .webhook-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .last-triggered {
+            color: var(--color-text-secondary);
+        }
+
+        /* Event types reference grid */
+        .event-types-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+        }
+
+        .event-type {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+            padding: var(--space-md);
+            background: var(--color-bg-tertiary);
+            border-radius: var(--radius-md);
+        }
+
+        .event-type code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8125rem;
+            color: var(--color-primary);
+        }
+
+        .event-type span {
+            font-size: 0.8125rem;
+            color: var(--color-text-tertiary);
+        }
+
+        /* Modal overrides (this page uses display:none toggle, not .active class) */
+        .modal-overlay {
+            opacity: 1;
+            visibility: visible;
+            backdrop-filter: none;
+            padding: 0;
+            transition: none;
+        }
+
+        .modal {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            max-width: 550px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: none;
+            backdrop-filter: none;
+            box-shadow: none;
+            transition: none;
+        }
+
+        .modal-header h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        /* Form overrides (this page doesn't use .modal-form wrapper) */
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: var(--space-sm);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: var(--space-md);
+            background: var(--color-bg-tertiary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            color: var(--color-text);
+            font-size: 0.9375rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .form-hint {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--color-text-tertiary);
+            margin-top: var(--space-xs);
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-sm);
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--color-bg-tertiary);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 0.8125rem;
+        }
+
+        .checkbox-item input {
+            width: auto;
+        }
+
+        .checkbox-item:hover {
+            background: var(--color-border);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+
+        /* Delivery history */
+        .webhook-name-header {
+            font-weight: 600;
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .delivery-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .delivery-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-sm);
+        }
+
+        .delivery-status-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .delivery-status-icon.success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--color-success);
+        }
+
+        .delivery-status-icon.failed {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--color-error);
+        }
+
+        .delivery-status-icon svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .delivery-details {
+            flex: 1;
+        }
+
+        .delivery-event {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8125rem;
+            color: var(--color-primary);
+        }
+
+        .delivery-time {
+            font-size: 0.75rem;
+            color: var(--color-text-tertiary);
+            margin-top: 2px;
+        }
+
+        .delivery-response {
+            font-size: 0.75rem;
+            margin-top: var(--space-xs);
+        }
+
+        .delivery-response.success {
+            color: var(--color-success);
+        }
+
+        .delivery-response.failed {
+            color: var(--color-error);
+        }
+
+        /* Test result display */
+        .test-result-status {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-lg);
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-lg);
+        }
+
+        .test-result-status .status-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .test-result-status .status-icon.success {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--color-success);
+        }
+
+        .test-result-status .status-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .test-result-status span {
+            font-weight: 600;
+            font-size: 1.125rem;
+            color: var(--color-success);
+        }
+
+        .test-result-details {
+            margin-bottom: var(--space-lg);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--space-sm) 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .detail-row label {
+            color: var(--color-text-tertiary);
+            font-size: 0.875rem;
+        }
+
+        .detail-row span {
+            font-size: 0.875rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .test-payload-section {
+            margin-bottom: var(--space-lg);
+        }
+
+        .test-payload-section label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--color-text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: var(--space-sm);
+        }
+
+        .test-payload-section pre {
+            background: var(--color-bg-tertiary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            overflow-x: auto;
+            max-height: 200px;
+            color: var(--color-text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .event-types-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .webhook-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .webhook-actions {
+                margin-left: 0;
+                margin-top: var(--space-md);
+            }
+        }
+    </style>
+
+    <script src="../js/dashboard-modal.js?v=1"></script>
+    <script src="../js/dashboard-theme.js?v=1"></script>
+    <script src="../js/dashboard-sidebar.js?v=1"></script>
+    <script src="../js/dashboard-search.js?v=1"></script>
+    <script src="../js/api.js?v=21"></script>
+    <script src="../js/dashboard.js?v=19"></script>
+    <script src="../js/session-timeout.js?v=2"></script>
+    <script src="../js/dashboard-webhooks.js?v=1"></script>
+    <script src="../js/dashboard-charts.js?v=5"></script>
+</body>
+</html>

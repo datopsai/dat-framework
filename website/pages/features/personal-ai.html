@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal AI Assistant | DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <link rel="stylesheet" href="../../css/style.css?v=24">
+    <link rel="stylesheet" href="../../css/feature-pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header: Two-layer Okta-style -->
+    <header class="site-header">
+        <!-- Layer 1: Utility Bar -->
+        <div class="utility-bar">
+            <div class="container">
+                <div class="utility-left">
+                    <span class="utility-announcement">
+                        DAT Agent is live — multi-agent fleet across Teams, Slack & Telegram.
+                        <a href="/#dat-agent">Learn more &rarr;</a>
+                    </span>
+                </div>
+                <div class="utility-right">
+                    <a href="/pages/docs" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Docs
+                    </a>
+                    <a href="/pages/login" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Layer 2: Floating Pill Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-pill">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <ul class="nav-links">
+                        <li class="has-dropdown">
+                            <a href="/#features">Platform</a>
+                            <div class="mega-dropdown cols-3">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Trust &amp; Identity</h4>
+                                        <a href="/pages/features/trust-scoring">Trust Score System</a>
+                                        <a href="/pages/features/decentralized-identity">Decentralized Identity (DID)</a>
+                                        <a href="/pages/features/zk-identity">ZK-Identity Proofs <span class="badge">New</span></a>
+                                        <a href="/pages/features/scoped-authorization">Scoped Authorization</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Security &amp; Compliance</h4>
+                                        <a href="/pages/features/egress-dlp">Egress DLP</a>
+                                        <a href="/pages/features/anomaly-detection">ML Anomaly Detection</a>
+                                        <a href="/pages/features/audit-trail">Audit Trail</a>
+                                        <a href="/pages/features/cognitive-security">Cognitive Security <span class="badge">New</span></a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Agent Runtime</h4>
+                                        <a href="/pages/features/dynamic-scoping">Dynamic Scoping</a>
+                                        <a href="/pages/features/multi-agent-delegation">Multi-Agent Delegation <span class="badge">New</span></a>
+                                        <a href="/pages/features/proactive-monitoring">Proactive Monitoring <span class="badge">New</span></a>
+                                        <a href="/pages/features/skill-builder">Custom Skill Builder <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/#use-cases">Solutions</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Use Cases</h4>
+                                        <a href="/pages/features/personal-ai">Personal AI Assistant</a>
+                                        <a href="/pages/features/financial-agents">Financial Agents</a>
+                                        <a href="/pages/features/healthcare-ai">Healthcare AI</a>
+                                        <a href="/pages/features/enterprise-automation">Enterprise Automation</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Integrations</h4>
+                                        <a href="/pages/features/okta-integration">Okta Integration</a>
+                                        <a href="/pages/features/erc8004-bridge">ERC-8004 Bridge <span class="badge">New</span></a>
+                                        <a href="/pages/features/x402-payments">x402 Payments <span class="badge">New</span></a>
+                                        <a href="/pages/features/mcp-tool-servers">MCP Tool Servers <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/pages/docs">Developers</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Resources</h4>
+                                        <a href="/pages/docs">Documentation</a>
+                                        <a href="/pages/features/taas-api">API Reference (TaaS)</a>
+                                        <a href="/#demos">Live Demos</a>
+                                        <a href="/pages/features/sdk">SDK (JS / Python)</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Open Source</h4>
+                                        <a href="https://github.com/datopsai/dat-framework" target="_blank" rel="noopener">GitHub</a>
+                                        <a href="/pages/compare">Compare Platforms</a>
+                                        <a href="/#architecture">Architecture</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="/pages/registry">Trust Registry</a></li>
+                        <li><a href="/pages/enterprise">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="nav-actions">
+                    <a href="/pages/signup" class="btn btn-primary nav-cta">Get Started Free</a>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Feature Hero -->
+    <section class="feature-hero">
+        <div class="hero-bg">
+            <div class="grid-pattern"></div>
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+        </div>
+        <div class="container">
+            <div class="feature-breadcrumb">
+                <a href="/">Home</a>
+                <span class="separator">&#9656;</span>
+                <a href="/#use-cases">Solutions</a>
+                <span class="separator">&#9656;</span>
+                <span>Personal AI Assistant</span>
+            </div>
+            <div class="feature-hero-content">
+                <span class="section-label">Use Cases</span>
+                <h1>Your Trusted <span class="gradient-text">Personal AI</span></h1>
+                <p class="feature-subtitle">
+                    An AI assistant that searches apartments, books flights, manages email, watches prices,
+                    and remembers everything &mdash; all with trust-gated safety. Send a voice note on Telegram.
+                    Get results before your coffee is ready.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: What It Does -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>One Agent, Everything You Need</h2>
+                <p>28 compound skills turn multi-step workflows into single requests. Just ask.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>Stop Tab-Hopping. Start Delegating.</h3>
+                    <p>
+                        You spend hours each week jumping between Zillow, Google Flights, Gmail, and Google Calendar
+                        to handle tasks that should take seconds. DAT Agent collapses those workflows into a single
+                        conversational request &mdash; delivered through Telegram, Slack, or Teams.
+                    </p>
+                    <ul>
+                        <li><strong>Apartment Search</strong> &mdash; Structured Zillow API results with price, bedrooms, square footage, and listing links. City-level filtering eliminates wrong-location noise</li>
+                        <li><strong>Flight Search</strong> &mdash; Multi-query web search aggregates options across carriers and dates</li>
+                        <li><strong>Email &amp; Calendar</strong> &mdash; Send emails, create calendar events, triage your inbox by urgency, and get morning briefings &mdash; all hands-free</li>
+                        <li><strong>Price Watching</strong> &mdash; Set a monitor on any product page. DAT checks it on schedule and pushes a Telegram alert when the price changes</li>
+                        <li><strong>Voice Input</strong> &mdash; Send a voice note on Telegram. Whisper transcribes it. Your agent acts on it</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>You (Telegram voice note):
+  "Find me a 2-bedroom apartment
+   in Dublin, Ohio under $1,800
+   and email the top 3 to my wife"
+
+DAT Agent:
+  1. search_apartments
+     -> Zillow API (structured data)
+     -> 7 listings found
+     -> Filtered to Dublin, OH only
+
+  2. send_formatted_email
+     -> HITL approval requested
+     -> [Approve] [Deny]
+     -> You tap Approve
+
+  3. Result delivered to Telegram:
+     "Sent 3 apartments to Sarah.
+      Best deal: $1,450/mo, 2bd/1ba
+      at 5820 Blazer Pkwy, Dublin"
+
+Total time: 14 seconds
+Total iterations: 3
+LLM calls: 2 (Haiku cached)</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Trust-Gated Safety -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Safety Without Friction</h2>
+                <p>Your agent starts cautious and earns its way to full autonomy. You stay in control of the big decisions.</p>
+            </div>
+            <div class="feature-grid reversed">
+                <div class="feature-text">
+                    <h3>The Agent That Asks Before It Acts</h3>
+                    <p>
+                        Most AI assistants are all-or-nothing: either they can do everything or nothing.
+                        DAT introduces graduated trust. Your agent starts in a read-only sandbox and
+                        earns capabilities through demonstrated reliability. High-risk actions like sending
+                        emails or filling forms always require your explicit approval &mdash; delivered as
+                        a tap-to-approve button right in your chat.
+                    </p>
+                    <ul>
+                        <li><strong>STRICT (0-30 trust)</strong> &mdash; Read-only file access. The agent can research but cannot act on the world</li>
+                        <li><strong>ADAPTIVE (30-70)</strong> &mdash; Web search, data extraction, shell commands. The agent can gather information independently</li>
+                        <li><strong>OPEN (70-100)</strong> &mdash; Email, calendar, browser automation, delegation. Full capability with HITL approval on every sensitive action</li>
+                        <li><strong>Human-in-the-Loop</strong> &mdash; Inline approval buttons in Telegram, Slack, and Teams. Multi-sig support for shared accounts</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>Trust-Gated Capability Ladder
+==============================
+
+STRICT Sandbox (trust 0-30)
+  read_file        list_directory
+  search_files
+  -> 3 tools, 3 max iterations
+
+ADAPTIVE Sandbox (trust 30-70)
+  + web_search     + fetch_url
+  + execute_command (read-only)
+  + browse_url     + extract_data
+  + recall         + remember
+  + All 28 compound skills
+  -> 34 tools, 20 max iterations
+
+OPEN Sandbox (trust 70-100)
+  + send_email [approval required]
+  + click_element  [approval required]
+  + fill_form      [approval required]
+  + delegate_task  [approval required]
+  + build_skill    [approval required]
+  -> 45 tools, 25 max iterations
+
+Every high-risk action shows:
+  Tool: send_formatted_email
+  To: sarah@example.com
+  Subject: Top 3 Dublin Apartments
+  [Approve]  [Deny]</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Memory That Persists -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Memory That Grows With You</h2>
+                <p>Your agent remembers your preferences, past searches, and context across every conversation.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>Never Repeat Yourself Again</h3>
+                    <p>
+                        Generic AI assistants forget everything between sessions. DAT Agent maintains two layers
+                        of memory: short-term conversation context (your last 5 tasks) and long-term semantic
+                        memory powered by pgvector. When you say "send that to my wife," the agent knows
+                        exactly what "that" refers to and who your wife is &mdash; because it remembers.
+                    </p>
+                    <ul>
+                        <li><strong>Conversation Memory</strong> &mdash; Last 5 task summaries per platform. Follow-up messages carry implicit context automatically</li>
+                        <li><strong>Semantic RAG Memory</strong> &mdash; Auto-indexed long-term memories with hybrid search (70% cosine similarity + 30% recency decay)</li>
+                        <li><strong>Cross-Platform Isolation</strong> &mdash; Telegram, Slack, and Teams each maintain separate memory threads. No data leaks between channels</li>
+                        <li><strong>Privacy by Design</strong> &mdash; Egress DLP scans memories before storage. PII is redacted or blocked based on your org policy</li>
+                    </ul>
+                    <p>
+                        The result is an agent that gets better the more you use it. It learns your preferences,
+                        remembers your contacts, and anticipates your needs &mdash; all within a trust-gated,
+                        privacy-preserving framework.
+                    </p>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>Memory Architecture
+==============================
+
+Short-Term (Redis, 24h TTL):
+  dat:agent:memory:telegram:874512
+  -> Last 5 task summaries
+  -> "Found 7 apartments in Dublin"
+  -> "Emailed Sarah the top 3"
+  -> "Booked flight to Cancun"
+
+Long-Term (pgvector, persistent):
+  agent_memories table
+  -> 1536-dim embeddings
+  -> Hybrid search score:
+     0.7 * cosine_similarity
+   + 0.3 * recency_decay(14d)
+   + importance_boost
+
+Auto-Indexed Categories:
+  email, web, browser, file,
+  delegation, general
+
+Follow-Up Example:
+  You: "Send that to my wife"
+  Agent recalls:
+    Memory #1: "Sarah = wife"
+    Memory #2: "Last task: apartments"
+  -> Sends apartment list to Sarah
+  -> No clarification needed</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="feature-metrics">
+                <div class="metric-card">
+                    <div class="metric-value">28</div>
+                    <div class="metric-label">Compound Skills</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">3</div>
+                    <div class="metric-label">Chat Channels</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">RAG</div>
+                    <div class="metric-label">Semantic Memory</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">Voice</div>
+                    <div class="metric-label">Whisper Input</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Features -->
+    <section class="related-features">
+        <div class="container">
+            <h2>Related Features</h2>
+            <div class="related-grid">
+                <a href="/pages/features/financial-agents" class="related-card">
+                    <span class="card-label">Use Cases</span>
+                    <h3>Financial Agents</h3>
+                    <p>AI agents that handle financial operations with DLP protection, compliance reporting, and cryptographic audit trails built in.</p>
+                </a>
+                <a href="/pages/features/healthcare-ai" class="related-card">
+                    <span class="card-label">Use Cases</span>
+                    <h3>Healthcare AI</h3>
+                    <p>Trust-adaptive agents for healthcare with HIPAA-ready PII protection, behavioral monitoring, and signed audit records.</p>
+                </a>
+                <a href="/pages/features/enterprise-automation" class="related-card">
+                    <span class="card-label">Use Cases</span>
+                    <h3>Enterprise Automation</h3>
+                    <p>Deploy fleets of AI agents across your organization with centralized governance, multi-sig approvals, and SIEM integration.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="feature-cta">
+        <div class="container">
+            <h2>Meet Your Trusted AI Assistant</h2>
+            <p>Start with a free account. Send your first voice note on Telegram. Watch your agent earn its capabilities in real time.</p>
+            <div class="cta-actions">
+                <a href="/pages/signup" class="btn btn-primary btn-lg">Get Started Free</a>
+                <a href="/pages/docs" class="btn btn-outline btn-lg">Read the Docs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <p>The identity and trust infrastructure for AI agents. A DatOps product.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/datopsai/dat-framework" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://x.com/DatOpsAI" aria-label="X">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="/#features">Features</a></li>
+                        <li><a href="/#use-cases">Use Cases</a></li>
+                        <li><a href="/pages/docs">Documentation</a></li>
+                        <li><a href="/pages/pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Developers</h4>
+                    <ul>
+                        <li><a href="/pages/docs#api-agents">API Reference</a></li>
+                        <li><a href="/pages/docs#sdk-javascript">SDK</a></li>
+                        <li><a href="/#demos">Live Demos</a></li>
+                        <li><a href="https://github.com/datopsai/dat-framework" target="_blank" rel="noopener">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/pages/about">About</a></li>
+                        <li><a href="/pages/blog">Blog</a></li>
+                        <li><a href="/pages/careers">Careers</a></li>
+                        <li><a href="/pages/enterprise#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DatOps, Inc. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="/pages/privacy">Privacy Policy</a>
+                    <a href="/pages/terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=9"></script>
+</body>
+</html>

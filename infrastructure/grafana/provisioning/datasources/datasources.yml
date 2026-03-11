@@ -1,0 +1,85 @@
+# ============================================================================
+# DAT Platform - Grafana Datasources Configuration
+# ============================================================================
+
+apiVersion: 1
+
+datasources:
+  # Prometheus - Primary metrics source
+  - name: Prometheus
+    type: prometheus
+    access: proxy
+    orgId: 1
+    url: http://prometheus:9090
+    basicAuth: false
+    isDefault: true
+    version: 1
+    editable: true
+    jsonData:
+      timeInterval: "15s"
+      httpMethod: POST
+
+  # PostgreSQL - Core service data
+  - name: PostgreSQL-Identity
+    type: postgres
+    access: proxy
+    orgId: 1
+    url: postgres:5432
+    database: dat_identity
+    user: postgres
+    secureJsonData:
+      password: ${POSTGRES_PASSWORD}
+    jsonData:
+      sslmode: disable
+      maxOpenConns: 5
+      maxIdleConns: 2
+      connMaxLifetime: 14400
+    version: 1
+    editable: true
+
+  - name: PostgreSQL-Binding
+    type: postgres
+    access: proxy
+    orgId: 1
+    url: postgres:5432
+    database: dat_binding
+    user: postgres
+    secureJsonData:
+      password: ${POSTGRES_PASSWORD}
+    jsonData:
+      sslmode: disable
+      maxOpenConns: 5
+      maxIdleConns: 2
+      connMaxLifetime: 14400
+    version: 1
+    editable: true
+
+  # TimescaleDB - Time-series event data
+  - name: TimescaleDB
+    type: postgres
+    access: proxy
+    orgId: 1
+    url: timescaledb:5432
+    database: dat_events
+    user: postgres
+    secureJsonData:
+      password: ${POSTGRES_PASSWORD}
+    jsonData:
+      sslmode: disable
+      maxOpenConns: 10
+      maxIdleConns: 5
+      connMaxLifetime: 14400
+      timescaledb: true
+    version: 1
+    editable: true
+
+  # Redis - Session and cache metrics
+  - name: Redis
+    type: redis-datasource
+    access: proxy
+    orgId: 1
+    url: redis://redis:6379
+    jsonData:
+      client: standalone
+    version: 1
+    editable: true

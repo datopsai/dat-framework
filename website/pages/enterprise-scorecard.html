@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAT Enterprise Readiness</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a1a;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .card {
+    background: linear-gradient(135deg, rgba(15,15,35,0.95), rgba(20,20,50,0.95));
+    border: 1px solid rgba(99,102,241,0.3);
+    border-radius: 24px;
+    padding: 32px 40px;
+    max-width: 720px;
+    width: 100%;
+    box-shadow: 0 0 60px rgba(99,102,241,0.15), 0 0 120px rgba(99,102,241,0.05);
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #818cf8, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+  .header .subtitle {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .big-number {
+    text-align: center;
+    margin: 16px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+  .big-number .before {
+    font-size: 42px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.3);
+    text-decoration: line-through;
+    text-decoration-color: rgba(239,68,68,0.5);
+  }
+  .big-number .arrow {
+    font-size: 32px;
+    color: rgba(99,102,241,0.6);
+  }
+  .big-number .after {
+    font-size: 56px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #34d399, #6ee7b7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .big-number .pct {
+    font-size: 24px;
+  }
+  .delta {
+    text-align: center;
+    font-size: 15px;
+    color: #34d399;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .bars {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .bar-label {
+    width: 160px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .bar-track {
+    flex: 1;
+    height: 24px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .bar-fill-before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.08);
+    border: 1px dashed rgba(255,255,255,0.15);
+  }
+  .bar-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    border-radius: 14px;
+    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .bar-fill.green { background: linear-gradient(90deg, #059669, #34d399); }
+  .bar-fill.blue { background: linear-gradient(90deg, #4f46e5, #818cf8); }
+  .bar-fill.purple { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+  .bar-fill.teal { background: linear-gradient(90deg, #0d9488, #2dd4bf); }
+  .bar-value {
+    width: 80px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    flex-shrink: 0;
+  }
+  .bar-value .new-val {
+    color: #fff;
+    font-weight: 600;
+  }
+  .bar-value .change {
+    color: #34d399;
+    font-size: 11px;
+  }
+  .features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+    margin-bottom: 20px;
+  }
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+  }
+  .feature .check {
+    color: #34d399;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat .num {
+    font-size: 24px;
+    font-weight: 700;
+    color: #818cf8;
+  }
+  .stat .label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+  .footer {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+  }
+  .footer span {
+    color: rgba(99,102,241,0.7);
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <h1>DAT Enterprise Readiness</h1>
+    <div class="subtitle">Enterprise Readiness Assessment</div>
+  </div>
+
+  <div class="big-number">
+    <span class="before">65<span class="pct">%</span></span>
+    <span class="arrow">&rarr;</span>
+    <span class="after">88<span class="pct">%</span></span>
+  </div>
+  <div class="delta">+23% improvement</div>
+
+  <div class="bars">
+    <div class="bar-row">
+      <div class="bar-label">Identity & SSO</div>
+      <div class="bar-track">
+        <div class="bar-fill-before" style="width: 45%"></div>
+        <div class="bar-fill green" style="width: 85%"></div>
+      </div>
+      <div class="bar-value"><span class="new-val">85%</span> <span class="change">+40</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Audit & Compliance</div>
+      <div class="bar-track">
+        <div class="bar-fill-before" style="width: 60%"></div>
+        <div class="bar-fill blue" style="width: 85%"></div>
+      </div>
+      <div class="bar-value"><span class="new-val">85%</span> <span class="change">+25</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">RBAC & Multi-Tenant</div>
+      <div class="bar-track">
+        <div class="bar-fill-before" style="width: 75%"></div>
+        <div class="bar-fill purple" style="width: 90%"></div>
+      </div>
+      <div class="bar-value"><span class="new-val">90%</span> <span class="change">+15</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Messaging</div>
+      <div class="bar-track">
+        <div class="bar-fill-before" style="width: 70%"></div>
+        <div class="bar-fill teal" style="width: 85%"></div>
+      </div>
+      <div class="bar-value"><span class="new-val">85%</span> <span class="change">+15</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Trust & Reputation</div>
+      <div class="bar-track">
+        <div class="bar-fill green" style="width: 95%"></div>
+      </div>
+      <div class="bar-value"><span class="new-val">95%</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Admin Governance</div>
+      <div class="bar-track">
+        <div class="bar-fill blue" style="width: 92%"></div>
+      </div>
+      <div class="bar-value"><span class="new-val">92%</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Sandbox & Safety</div>
+      <div class="bar-track">
+        <div class="bar-fill purple" style="width: 90%"></div>
+      </div>
+      <div class="bar-value"><span class="new-val">90%</span></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Dashboard</div>
+      <div class="bar-track">
+        <div class="bar-fill teal" style="width: 88%"></div>
+      </div>
+      <div class="bar-value"><span class="new-val">88%</span></div>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feature"><span class="check">&#10003;</span> SAML 2.0 SSO</div>
+    <div class="feature"><span class="check">&#10003;</span> SCIM 2.0 Provisioning</div>
+    <div class="feature"><span class="check">&#10003;</span> SIEM Export (Ed25519)</div>
+    <div class="feature"><span class="check">&#10003;</span> Multi-Sig Approvals</div>
+    <div class="feature"><span class="check">&#10003;</span> Slack Bot Adapter</div>
+    <div class="feature"><span class="check">&#10003;</span> Signed Audit Trail</div>
+    <div class="feature"><span class="check">&#10003;</span> Approval Dashboard</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="num">134</div>
+      <div class="label">Files Changed</div>
+    </div>
+    <div class="stat">
+      <div class="num">13K+</div>
+      <div class="label">Lines Added</div>
+    </div>
+    <div class="stat">
+      <div class="num">7</div>
+      <div class="label">Features Shipped</div>
+    </div>
+  </div>
+
+  <div class="footer">datops.ai &mdash; <span>Decentralized Agent Trust</span></div>
+</div>
+</body>
+</html>

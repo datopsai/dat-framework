@@ -1,0 +1,17 @@
+# ============================================================================
+# DAT Platform - Grafana Dashboard Provisioning
+# ============================================================================
+
+apiVersion: 1
+
+providers:
+  - name: 'DAT Platform Dashboards'
+    orgId: 1
+    folder: 'DAT Platform'
+    folderUid: 'dat-platform'
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/dashboards/json

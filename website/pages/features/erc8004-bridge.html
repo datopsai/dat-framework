@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERC-8004 Bridge | DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <link rel="stylesheet" href="../../css/style.css?v=24">
+    <link rel="stylesheet" href="../../css/feature-pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header: Two-layer Okta-style -->
+    <header class="site-header">
+        <!-- Layer 1: Utility Bar -->
+        <div class="utility-bar">
+            <div class="container">
+                <div class="utility-left">
+                    <span class="utility-announcement">
+                        DAT Agent is live — multi-agent fleet across Teams, Slack & Telegram.
+                        <a href="/#dat-agent">Learn more &rarr;</a>
+                    </span>
+                </div>
+                <div class="utility-right">
+                    <a href="/pages/docs" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Docs
+                    </a>
+                    <a href="/pages/login" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Layer 2: Floating Pill Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-pill">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <ul class="nav-links">
+                        <li class="has-dropdown">
+                            <a href="/#features">Platform</a>
+                            <div class="mega-dropdown cols-3">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Trust &amp; Identity</h4>
+                                        <a href="/pages/features/trust-scoring">Trust Score System</a>
+                                        <a href="/pages/features/decentralized-identity">Decentralized Identity (DID)</a>
+                                        <a href="/pages/features/zk-identity">ZK-Identity Proofs <span class="badge">New</span></a>
+                                        <a href="/pages/features/scoped-authorization">Scoped Authorization</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Security &amp; Compliance</h4>
+                                        <a href="/pages/features/egress-dlp">Egress DLP</a>
+                                        <a href="/pages/features/anomaly-detection">ML Anomaly Detection</a>
+                                        <a href="/pages/features/audit-trail">Audit Trail</a>
+                                        <a href="/pages/features/cognitive-security">Cognitive Security <span class="badge">New</span></a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Agent Runtime</h4>
+                                        <a href="/pages/features/dynamic-scoping">Dynamic Scoping</a>
+                                        <a href="/pages/features/multi-agent-delegation">Multi-Agent Delegation <span class="badge">New</span></a>
+                                        <a href="/pages/features/proactive-monitoring">Proactive Monitoring <span class="badge">New</span></a>
+                                        <a href="/pages/features/skill-builder">Custom Skill Builder <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/#use-cases">Solutions</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Use Cases</h4>
+                                        <a href="/pages/features/personal-ai">Personal AI Assistant</a>
+                                        <a href="/pages/features/financial-agents">Financial Agents</a>
+                                        <a href="/pages/features/healthcare-ai">Healthcare AI</a>
+                                        <a href="/pages/features/enterprise-automation">Enterprise Automation</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Integrations</h4>
+                                        <a href="/pages/features/okta-integration">Okta Integration</a>
+                                        <a href="/pages/features/erc8004-bridge">ERC-8004 Bridge <span class="badge">New</span></a>
+                                        <a href="/pages/features/x402-payments">x402 Payments <span class="badge">New</span></a>
+                                        <a href="/pages/features/mcp-tool-servers">MCP Tool Servers <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/pages/docs">Developers</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Resources</h4>
+                                        <a href="/pages/docs">Documentation</a>
+                                        <a href="/pages/features/taas-api">API Reference (TaaS)</a>
+                                        <a href="/#demos">Live Demos</a>
+                                        <a href="/pages/features/sdk">SDK (JS / Python)</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Open Source</h4>
+                                        <a href="https://github.com/datopsai/dat-framework" target="_blank" rel="noopener">GitHub</a>
+                                        <a href="/pages/compare">Compare Platforms</a>
+                                        <a href="/#architecture">Architecture</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="/pages/registry">Trust Registry</a></li>
+                        <li><a href="/pages/enterprise">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="nav-actions">
+                    <a href="/pages/signup" class="btn btn-primary nav-cta">Get Started Free</a>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Feature Hero -->
+    <section class="feature-hero">
+        <div class="hero-bg">
+            <div class="grid-pattern"></div>
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+        </div>
+        <div class="container">
+            <div class="feature-breadcrumb">
+                <a href="/">Home</a>
+                <span class="separator">&#9656;</span>
+                <a href="/#use-cases">Solutions</a>
+                <span class="separator">&#9656;</span>
+                <span>ERC-8004 Bridge</span>
+            </div>
+            <div class="feature-hero-content">
+                <span class="section-label">Integrations</span>
+                <h1>ERC-8004 <span class="gradient-text">Reputation Bridge</span></h1>
+                <p class="feature-subtitle">
+                    Bridge DAT trust scores to Ethereum. On-chain reputation that makes DAT the
+                    intelligence layer behind blockchain identity. Your agents earn trust off-chain
+                    and carry it on-chain&mdash;verifiable by any smart contract.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: Score Conversion & Sync -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Off-Chain Intelligence, On-Chain Proof</h2>
+                <p>Trust scores convert to uint256 and sync to Ethereum automatically, with smart threshold filtering.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>Behavioral Trust Meets Blockchain Permanence</h3>
+                    <p>
+                        DAT's 5-pillar trust engine evaluates agents continuously off-chain&mdash;where
+                        computation is cheap, data is rich, and ML models can run freely. The ERC-8004
+                        bridge selectively publishes these scores on-chain, giving smart contracts and
+                        DeFi protocols a verifiable, auditable reputation signal for every agent.
+                    </p>
+                    <ul>
+                        <li><strong>Score Conversion</strong> &mdash; Trust 0-100 (float) maps to uint256 0-10000 on-chain for precision without floating point</li>
+                        <li><strong>DID to bytes32</strong> &mdash; Agent DIDs convert to keccak256 hashes for gas-efficient on-chain storage</li>
+                        <li><strong>Background Sync Worker</strong> &mdash; Every 5 minutes, the sync worker checks for score changes and batches updates</li>
+                        <li><strong>Threshold Filtering</strong> &mdash; Only syncs when the score delta is 5 points or more, minimizing gas costs</li>
+                        <li><strong>Exponential Backoff</strong> &mdash; Network failures trigger automatic retry with increasing delays</li>
+                    </ul>
+                    <p>
+                        The result: on-chain reputation that is always within 5 points of the live off-chain score,
+                        with gas costs optimized to only pay for meaningful changes.
+                    </p>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>Score Conversion Pipeline
+==============================
+
+Off-Chain (DAT):
+  Trust Score: 82.45
+  DID: did:dat:testnet:agent_abc
+
+Conversion:
+  Score: 82.45 * 100 = 8245 (uint256)
+  AgentId: keccak256("did:dat:...")
+    = 0x7f3a...b2c1 (bytes32)
+
+On-Chain (Ethereum):
+  DATReputationRegistry.sol
+  setScore(agentId, 8245)
+
+Sync Worker (5-min interval):
+  1. Fetch all mapped agents
+  2. Get current trust scores
+  3. Compare with last synced
+  4. Filter: |delta| >= 5
+  5. Batch update on-chain
+  6. Record transaction hash
+
+Gas Optimization:
+  Score 80 -> 82: skip (delta 2)
+  Score 80 -> 86: sync (delta 6)
+  Score 80 -> 40: sync (delta 40)
+
+Result: ~3-5 txns/day typical
+  vs ~50+ without threshold</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Auto-Mapping & Resilience -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Zero-Config Agent Onboarding</h2>
+                <p>Agents that earn trust are automatically bridged. No manual mapping required.</p>
+            </div>
+            <div class="feature-grid reversed">
+                <div class="feature-text">
+                    <h3>Earn Your Way On-Chain</h3>
+                    <p>
+                        The bridge doesn't require administrators to manually map every agent to an
+                        Ethereum identity. When an agent's trust score crosses the threshold (default 70),
+                        the sync worker automatically creates a bridge mapping and begins publishing
+                        scores on-chain. Agents earn their way to blockchain reputation through behavior.
+                    </p>
+                    <ul>
+                        <li><strong>Auto-Map at Trust 70+</strong> &mdash; Configurable threshold. Agents below it are excluded from on-chain sync</li>
+                        <li><strong>Gas Estimator</strong> &mdash; Redis-cached gas estimates (30s TTL) for dashboard cost projections</li>
+                        <li><strong>Graceful Degradation</strong> &mdash; Service runs fully without Ethereum config. Enable on-chain sync when ready</li>
+                        <li><strong>Idempotent Mapping</strong> &mdash; P2002 unique constraint handling prevents duplicate bridge entries</li>
+                        <li><strong>Redis Distributed Lock</strong> &mdash; Sync worker uses NX lock to prevent concurrent sync cycles</li>
+                    </ul>
+                    <p>
+                        For enterprises evaluating blockchain reputation standards, DAT offers a
+                        risk-free path: start with off-chain trust scoring, add on-chain publication when
+                        the business case is proven, and remove it without disruption if priorities change.
+                    </p>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>Auto-Mapping Flow
+==============================
+
+Sync Worker Step 0 (auto-map):
+  1. Query agents with trust >= 70
+  2. Check existing mappings
+  3. Create new mappings for
+     unmapped high-trust agents
+  4. P2002 -> skip (idempotent)
+
+Configuration:
+  BRIDGE_AUTO_MAP_ENABLED=true
+  BRIDGE_AUTO_MAP_THRESHOLD=70
+  BRIDGE_SYNC_INTERVAL=300000
+  BRIDGE_BATCH_SIZE=10
+  BRIDGE_SCORE_THRESHOLD=5
+
+Graceful Degradation:
+  No ETHEREUM_RPC_URL?
+    -> Service starts normally
+    -> All endpoints return status
+    -> Sync worker skips
+    -> Enable later with env vars
+
+Dashboard:
+  Bridge Status:  Connected
+  Last Sync:      2m ago
+  Mapped Agents:  12
+  Pending Sync:   3
+  Gas Price:      12 gwei
+  Est. Cost:      $0.42/sync</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Sepolia Contract -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Battle-Tested Smart Contract</h2>
+                <p>DATReputationRegistry.sol deployed on Sepolia with 15 passing Hardhat tests.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>A Contract Built for Agent Reputation</h3>
+                    <p>
+                        The DATReputationRegistry is a purpose-built Solidity contract that stores
+                        agent reputation scores on Ethereum. It supports individual and batch updates,
+                        owner-controlled write access (the bridge wallet), and sequential token IDs
+                        for gas-efficient enumeration. Every score update is an immutable, auditable
+                        on-chain record.
+                    </p>
+                    <ul>
+                        <li><strong>15 Hardhat Tests</strong> &mdash; Register, update, batch, authorization, and ownership transfer all verified</li>
+                        <li><strong>Chain-Aware URLs</strong> &mdash; Dashboard links to correct Etherscan (Sepolia vs mainnet) automatically</li>
+                        <li><strong>Owner-Only Writes</strong> &mdash; Only the bridge wallet can update scores. No unauthorized modifications</li>
+                        <li><strong>Sequential Token IDs</strong> &mdash; Gas-efficient enumeration for on-chain analytics</li>
+                    </ul>
+                    <p>
+                        The contract is designed for Sepolia testnet today and mainnet migration tomorrow.
+                        When ERC-8004 moves to an official registry standard, the bridge service adapts&mdash;your
+                        agents keep their accumulated reputation.
+                    </p>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>DATReputationRegistry.sol
+==============================
+
+// Solidity ^0.8.24
+// Optimizer: 200 runs
+
+contract DATReputationRegistry {
+
+  // Score storage
+  mapping(bytes32 => uint256) scores;
+  mapping(bytes32 => uint256) tokenIds;
+
+  // Owner-only write access
+  modifier onlyOwner() { ... }
+
+  // Register new agent
+  function register(
+    bytes32 agentId
+  ) external onlyOwner;
+
+  // Update score (0-10000)
+  function setScore(
+    bytes32 agentId,
+    uint256 score
+  ) external onlyOwner;
+
+  // Batch update
+  function batchUpdate(
+    bytes32[] agentIds,
+    uint256[] scores
+  ) external onlyOwner;
+
+  // Public read
+  function getScore(
+    bytes32 agentId
+  ) external view returns (uint256);
+}
+
+Deployed: Sepolia testnet
+Tests: 15/15 passing
+Hardhat + ethers.js v6</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="feature-metrics">
+                <div class="metric-card">
+                    <div class="metric-value">5m</div>
+                    <div class="metric-label">Sync Interval</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">&ge;70</div>
+                    <div class="metric-label">Auto-Map Trust</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">Live</div>
+                    <div class="metric-label">Sepolia</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">15</div>
+                    <div class="metric-label">Contract Tests</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Features -->
+    <section class="related-features">
+        <div class="container">
+            <h2>Related Features</h2>
+            <div class="related-grid">
+                <a href="/pages/features/okta-integration" class="related-card">
+                    <span class="card-label">Integrations</span>
+                    <h3>Okta Integration</h3>
+                    <p>Okta authentication events feed into DAT trust scores, which the ERC-8004 bridge then publishes on-chain. Enterprise IAM meets blockchain.</p>
+                </a>
+                <a href="/pages/features/x402-payments" class="related-card">
+                    <span class="card-label">Integrations</span>
+                    <h3>x402 Payments</h3>
+                    <p>On-chain reputation from ERC-8004 complements off-chain x402 payment pricing. Two economic layers for agent trust.</p>
+                </a>
+                <a href="/pages/features/decentralized-identity" class="related-card">
+                    <span class="card-label">Trust &amp; Identity</span>
+                    <h3>Decentralized Identity</h3>
+                    <p>Every bridged score is anchored to a W3C DID. On-chain reputation and off-chain identity form a complete agent profile.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="feature-cta">
+        <div class="container">
+            <h2>Put Agent Reputation On-Chain</h2>
+            <p>Give your agents verifiable, immutable reputation that any smart contract can query. Start on Sepolia, migrate to mainnet when ready.</p>
+            <div class="cta-actions">
+                <a href="/pages/signup" class="btn btn-primary btn-lg">Get Started Free</a>
+                <a href="/pages/docs" class="btn btn-outline btn-lg">Read the Docs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <p>The identity and trust infrastructure for AI agents. A DatOps product.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/datopsai/dat-framework" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://x.com/DatOpsAI" aria-label="X">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="/#features">Features</a></li>
+                        <li><a href="/#use-cases">Use Cases</a></li>
+                        <li><a href="/pages/docs">Documentation</a></li>
+                        <li><a href="/pages/pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Developers</h4>
+                    <ul>
+                        <li><a href="/pages/docs#api-agents">API Reference</a></li>
+                        <li><a href="/pages/docs#sdk-javascript">SDK</a></li>
+                        <li><a href="/#demos">Live Demos</a></li>
+                        <li><a href="https://github.com/datopsai/dat-framework" target="_blank" rel="noopener">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/pages/about">About</a></li>
+                        <li><a href="/pages/blog">Blog</a></li>
+                        <li><a href="/pages/careers">Careers</a></li>
+                        <li><a href="/pages/enterprise#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DatOps, Inc. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="/pages/privacy">Privacy Policy</a>
+                    <a href="/pages/terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=9"></script>
+</body>
+</html>

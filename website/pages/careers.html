@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Join DatOps - We're building the trust infrastructure for the AI agent economy. Explore career opportunities.">
+    <meta name="keywords" content="DatOps, DAT, careers, jobs, AI, agents, startup, engineering">
+    <meta property="og:title" content="Careers at DatOps">
+    <meta property="og:description" content="Join us in building the trust infrastructure for the AI agent economy.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://www.datops.ai/images/og-card.png?v=2">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://www.datops.ai/images/og-card.png?v=2">
+    <title>Careers | DatOps - Building DAT</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <link rel="stylesheet" href="../css/style.css?v=24">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        .careers-hero {
+            padding: 140px 0 80px;
+            text-align: center;
+        }
+        .careers-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .careers-hero p {
+            color: #a0a0b0;
+            font-size: 1.25rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        .mission-section {
+            padding: 60px 0;
+        }
+        .mission-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .mission-content h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        .mission-content p {
+            color: #a0a0b0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .value-card {
+            background: #1e1e2a;
+            border: 1px solid #2a2a3a;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+        }
+        .value-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        .value-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+        .value-card p {
+            color: #a0a0b0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .openings-section {
+            padding: 80px 0;
+            background: #12121a;
+        }
+        .openings-section .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .openings-section h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        .no-openings-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(34, 211, 238, 0.1));
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        .no-openings-icon {
+            font-size: 56px;
+            margin-bottom: 25px;
+        }
+        .no-openings-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        .no-openings-card p {
+            color: #a0a0b0;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+        .email-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #818cf8;
+            font-size: 1.1rem;
+            text-decoration: none;
+            padding: 12px 24px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .email-link:hover {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+        .perks-section {
+            padding: 80px 0;
+        }
+        .perks-section .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .perks-section h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        .perks-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .perk-item {
+            text-align: center;
+            padding: 25px 15px;
+        }
+        .perk-icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+        .perk-item h4 {
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+        .perk-item p {
+            color: #a0a0b0;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 900px) {
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            .perks-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .careers-hero h1 {
+                font-size: 2rem;
+            }
+            .perks-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <!-- Header: Two-layer Okta-style -->
+    <header class="site-header">
+        <!-- Layer 1: Utility Bar -->
+        <div class="utility-bar">
+            <div class="container">
+                <div class="utility-left">
+                    <span class="utility-announcement">
+                        DAT Agent is live — multi-agent fleet across Teams, Slack & Telegram.
+                        <a href="/#dat-agent">Learn more &rarr;</a>
+                    </span>
+                </div>
+                <div class="utility-right">
+                    <a href="docs" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Docs
+                    </a>
+                    <a href="login" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Layer 2: Floating Pill Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-pill">
+                    <a href="/" class="logo">
+                        <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <ul class="nav-links">
+                        <li class="has-dropdown">
+                            <a href="/#features">Platform</a>
+                            <div class="mega-dropdown cols-3">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Trust &amp; Identity</h4>
+                                        <a href="/pages/features/trust-scoring">Trust Score System</a>
+                                        <a href="/pages/features/decentralized-identity">Decentralized Identity (DID)</a>
+                                        <a href="/pages/features/zk-identity">ZK-Identity Proofs <span class="badge">New</span></a>
+                                        <a href="/pages/features/scoped-authorization">Scoped Authorization</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Security &amp; Compliance</h4>
+                                        <a href="/pages/features/egress-dlp">Egress DLP</a>
+                                        <a href="/pages/features/anomaly-detection">ML Anomaly Detection</a>
+                                        <a href="/pages/features/audit-trail">Audit Trail</a>
+                                        <a href="/pages/features/cognitive-security">Cognitive Security <span class="badge">New</span></a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Agent Runtime</h4>
+                                        <a href="/pages/features/dynamic-scoping">Dynamic Scoping</a>
+                                        <a href="/pages/features/multi-agent-delegation">Multi-Agent Delegation <span class="badge">New</span></a>
+                                        <a href="/pages/features/proactive-monitoring">Proactive Monitoring <span class="badge">New</span></a>
+                                        <a href="/pages/features/skill-builder">Custom Skill Builder <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/#use-cases">Solutions</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Use Cases</h4>
+                                        <a href="/pages/features/personal-ai">Personal AI Assistant</a>
+                                        <a href="/pages/features/financial-agents">Financial Agents</a>
+                                        <a href="/pages/features/healthcare-ai">Healthcare AI</a>
+                                        <a href="/pages/features/enterprise-automation">Enterprise Automation</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Integrations</h4>
+                                        <a href="/pages/features/okta-integration">Okta Integration</a>
+                                        <a href="/pages/features/erc8004-bridge">ERC-8004 Bridge <span class="badge">New</span></a>
+                                        <a href="/pages/features/x402-payments">x402 Payments <span class="badge">New</span></a>
+                                        <a href="/pages/features/mcp-tool-servers">MCP Tool Servers <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/pages/docs">Developers</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Resources</h4>
+                                        <a href="/pages/docs">Documentation</a>
+                                        <a href="/pages/features/taas-api">API Reference (TaaS)</a>
+                                        <a href="/#demos">Live Demos</a>
+                                        <a href="/pages/features/sdk">SDK (JS / Python)</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Open Source</h4>
+                                        <a href="https://github.com/datopsai/dat-framework" target="_blank" rel="noopener">GitHub</a>
+                                        <a href="/pages/compare">Compare Platforms</a>
+                                        <a href="/#architecture">Architecture</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="/pages/registry">Trust Registry</a></li>
+                        <li><a href="/pages/enterprise">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="nav-actions">
+                    <a href="/pages/signup" class="btn btn-primary nav-cta">Get Started Free</a>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="careers-hero">
+        <div class="container">
+            <span class="section-label">Join Our Team</span>
+            <h1>Build the Future of <span class="gradient-text">AI Trust</span></h1>
+            <p>We're on a mission to make AI agents trustworthy, accountable, and safe. Join us in building the infrastructure that powers the agentic economy.</p>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+        <div class="container">
+            <div class="mission-content">
+                <h2>Our Mission</h2>
+                <p>As AI agents become more autonomous, the need for trust infrastructure becomes critical. We're building DAT - the identity, authorization, and audit layer that enables enterprises to deploy AI agents with confidence. Our technology answers the fundamental questions: Who is this agent? What can it do? Should we trust it? And did it behave?</p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🚀</div>
+                    <h3>Move Fast, Stay Safe</h3>
+                    <p>We ship quickly but thoughtfully. In the trust space, reliability matters as much as speed.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🔬</div>
+                    <h3>Deep Technical Work</h3>
+                    <p>We tackle hard problems in cryptography, ML, and distributed systems. Curiosity is our compass.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Build in the Open</h3>
+                    <p>We believe in transparency. Our core platform is open source and we share what we learn.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Open Positions Section -->
+    <section class="openings-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Open Positions</h2>
+            </div>
+
+            <div class="no-openings-card">
+                <div class="no-openings-icon">🌱</div>
+                <h3>We're Just Getting Started</h3>
+                <p>We don't have any open positions right now, but we're always interested in meeting talented people who are passionate about AI safety, identity systems, and building trust infrastructure.</p>
+                <p>If that sounds like you, drop us a line:</p>
+                <a href="mailto:careers@datops.ai" class="email-link">
+                    <span>📧</span>
+                    careers@datops.ai
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Perks Section -->
+    <section class="perks-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why DatOps?</h2>
+            </div>
+
+            <div class="perks-grid">
+                <div class="perk-item">
+                    <div class="perk-icon">🌍</div>
+                    <h4>Remote-First</h4>
+                    <p>Work from anywhere</p>
+                </div>
+                <div class="perk-item">
+                    <div class="perk-icon">📈</div>
+                    <h4>Equity</h4>
+                    <p>Own what you build</p>
+                </div>
+                <div class="perk-item">
+                    <div class="perk-icon">🎯</div>
+                    <h4>Impact</h4>
+                    <p>Shape the AI future</p>
+                </div>
+                <div class="perk-item">
+                    <div class="perk-icon">📚</div>
+                    <h4>Learning</h4>
+                    <p>Conference & course budget</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield"><span class="logo-text">DAT Framework</span>
+                        
+                    </a>
+                    <p>The identity and trust infrastructure for AI agents.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/datopsai/dat-framework" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                            </svg>
+                        </a>
+                        <a href="https://x.com/DatOpsAI" aria-label="X">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="/#features">Features</a></li>
+                        <li><a href="docs">Documentation</a></li>
+                        <li><a href="enterprise">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Developers</h4>
+                    <ul>
+                        <li><a href="docs">Documentation</a></li>
+                        <li><a href="/#demos">Live Demos</a></li>
+                        <li><a href="https://github.com/datopsai/dat-framework">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about">About</a></li>
+                        <li><a href="blog">Blog</a></li>
+                        <li><a href="careers">Careers</a></li>
+                        <li><a href="enterprise#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DatOps, Inc. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="privacy">Privacy Policy</a>
+                    <a href="terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js?v=9"></script>
+</body>
+</html>

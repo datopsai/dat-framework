@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Analytics - DAT Platform</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+  <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+  <script src="../js/auth-guard.js?v=4"></script>
+  <link rel="stylesheet" href="../css/style.css?v=2">
+  <link rel="stylesheet" href="../css/dashboard.css?v=21">
+  <link rel="stylesheet" href="../css/dashboard-components.css?v=9">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* Analytics page specific styles — shared styles in dashboard-components.css */
+
+    /* Override: center-align page header items (shared uses flex-start) */
+    .page-header {
+      align-items: center;
+    }
+
+    /* Date Filter Buttons */
+    .date-filter {
+      display: flex;
+      gap: var(--space-sm);
+    }
+
+    /* Stat bar uses shared styles from dashboard.css (.stat-bar, .stat-bar-item, etc.) */
+
+    /* Charts Grid & Cards */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .chart-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-lg);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .chart-header h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .chart-body {
+      padding: var(--space-lg);
+    }
+
+    /* Analytics Empty State */
+    .empty-analytics {
+      text-align: center;
+      padding: var(--space-3xl);
+    }
+
+    .empty-analytics-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto var(--space-lg);
+      background: var(--color-bg-tertiary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-analytics-icon svg {
+      width: 32px;
+      height: 32px;
+      color: var(--color-text-tertiary);
+    }
+
+    .empty-analytics h4 {
+      font-size: 1.125rem;
+      margin-bottom: var(--space-sm);
+    }
+
+    .empty-analytics p {
+      color: var(--color-text-tertiary);
+      max-width: 400px;
+      margin: 0 auto var(--space-lg);
+    }
+
+    /* Bar Chart */
+    .bar-chart-wrapper {
+      position: relative;
+    }
+
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 200px;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+      position: relative;
+    }
+
+    .bar-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--space-sm);
+      height: 100%;
+    }
+
+    .bar-container {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      width: 100%;
+      max-width: 40px;
+    }
+
+    .bar {
+      width: 100%;
+      background: var(--gradient-primary);
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      transition: height var(--transition-base);
+      min-height: 4px;
+    }
+
+    /* Forecast bars */
+    .bar.forecast {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(99, 102, 241, 0.25),
+        rgba(99, 102, 241, 0.25) 3px,
+        transparent 3px,
+        transparent 6px
+      );
+      border: 1px dashed rgba(99, 102, 241, 0.4);
+      border-bottom: none;
+    }
+
+    .bar-label {
+      font-size: 0.75rem;
+      color: var(--color-text-tertiary);
+    }
+
+    .bar-label.forecast-label {
+      color: rgba(99, 102, 241, 0.6);
+      font-style: italic;
+    }
+
+    /* Tier limit line */
+    .tier-limit-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 2px dashed rgba(245, 158, 11, 0.5);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .tier-limit-label {
+      position: absolute;
+      right: 0;
+      transform: translateY(-100%);
+      font-size: 0.625rem;
+      font-weight: 600;
+      color: #f59e0b;
+      background: var(--color-surface);
+      padding: 1px 6px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    /* Forecast legend */
+    .chart-forecast-legend {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      padding: var(--space-sm) var(--space-lg) 0;
+      font-size: 0.75rem;
+      color: var(--color-text-tertiary);
+    }
+    .chart-forecast-legend .legend-swatch {
+      display: inline-block;
+      width: 16px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .chart-forecast-legend .legend-swatch.actual {
+      background: var(--gradient-primary);
+    }
+    .chart-forecast-legend .legend-swatch.projected {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(99, 102, 241, 0.25),
+        rgba(99, 102, 241, 0.25) 2px,
+        transparent 2px,
+        transparent 4px
+      );
+      border: 1px dashed rgba(99, 102, 241, 0.4);
+    }
+
+    /* Donut Chart */
+    .donut-chart {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+    }
+
+    .donut {
+      position: relative;
+      width: 160px;
+      height: 160px;
+    }
+
+    .donut svg {
+      transform: rotate(-90deg);
+    }
+
+    .donut-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+
+    .donut-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .donut-label {
+      font-size: 0.75rem;
+      color: var(--color-text-tertiary);
+    }
+
+    .donut-legend {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .legend-text {
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
+    }
+
+    .legend-value {
+      margin-left: auto;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    /* Activity Table */
+    .activity-table-container {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .activity-table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-lg);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .activity-table-header h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .activity-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .activity-table th {
+      text-align: left;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--color-bg-tertiary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-tertiary);
+    }
+
+    .activity-table td {
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 1px solid var(--color-border);
+      font-size: 0.875rem;
+    }
+
+    .activity-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .activity-table tr:hover td {
+      background: var(--color-bg-tertiary);
+    }
+
+    /* Responsive */
+    @media (max-width: 1280px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+
+      .date-filter {
+        flex-wrap: wrap;
+      }
+
+      .donut-chart {
+        flex-direction: column;
+      }
+
+      .activity-table-container {
+        overflow-x: auto;
+      }
+
+      .activity-table {
+        min-width: 600px;
+      }
+    }
+  </style>
+</head>
+<body class="dashboard-page">
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <a href="/" class="logo">
+          <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield"><span class="logo-text">DAT Framework</span>
+          
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <span class="nav-section-title">
+            Overview
+            <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+          <div class="nav-section-items">
+          <a href="dashboard" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"/>
+              <rect x="14" y="3" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+            </svg>
+            Dashboard
+          </a>
+          <a href="dashboard-analytics" class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10"/>
+              <line x1="12" y1="20" x2="12" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+            Analytics
+          </a>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <span class="nav-section-title">
+            Agents
+            <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+          <div class="nav-section-items">
+          <a href="dashboard-agents" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            My Agents
+            <span class="nav-badge" id="agents-badge">0</span>
+          </a>
+          <a href="dashboard-register" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="16"/>
+              <line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+            Register Agent
+          </a>
+          <a href="dashboard-investigations" class="nav-item" data-admin-only>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            Investigations
+          </a>
+          <a href="dashboard-approvals" class="nav-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 11l3 3L22 4"/>
+                  <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+              </svg>
+              Approvals
+          </a>
+          <a href="dashboard-agent" class="nav-item" data-platform-admin>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="4" width="16" height="16" rx="2"/>
+                  <path d="M9 9h6v6H9z"/>
+                  <line x1="9" y1="1" x2="9" y2="4"/>
+                  <line x1="15" y1="1" x2="15" y2="4"/>
+                  <line x1="9" y1="20" x2="9" y2="23"/>
+                  <line x1="15" y1="20" x2="15" y2="23"/>
+                  <line x1="20" y1="9" x2="23" y2="9"/>
+                  <line x1="20" y1="15" x2="23" y2="15"/>
+                  <line x1="1" y1="9" x2="4" y2="9"/>
+                  <line x1="1" y1="15" x2="4" y2="15"/>
+              </svg>
+              Agent Framework
+          </a>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <span class="nav-section-title">
+            Developer
+            <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+          <div class="nav-section-items">
+          <a href="dashboard-keys" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+            </svg>
+            API Keys
+          </a>
+          <a href="dashboard-webhooks" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/>
+            </svg>
+            Webhooks
+          </a>
+          <a href="dashboard-audit" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+              <path d="M14 2v6h6"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <line x1="10" y1="9" x2="8" y2="9"/>
+            </svg>
+            Audit Logs
+          </a>
+          <a href="dashboard-compliance" class="nav-item" data-admin-only>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+              <rect x="9" y="3" width="6" height="4" rx="1"/>
+              <path d="M9 14l2 2 4-4"/>
+            </svg>
+            Compliance
+          </a>
+          <a href="dashboard-security" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Security Events
+          </a>
+          <a href="dashboard-bridge" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 4h12M6 4v16M18 4v16M6 12h12"/>
+            </svg>
+            ERC-8004 Bridge
+          </a>
+          <a href="dashboard-ml-pipeline" class="nav-item" data-platform-admin>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 20h.01"/>
+              <path d="M7 20v-4"/>
+              <path d="M12 20v-8"/>
+              <path d="M17 20V8"/>
+              <path d="M22 4v16"/>
+            </svg>
+            ML Pipeline
+          </a>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <span class="nav-section-title">
+            Account
+            <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+          <div class="nav-section-items">
+          <a href="dashboard-profile" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            Profile
+          </a>
+          <a href="dashboard-team" class="nav-item" data-admin-only>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Team
+          </a>
+          <a href="dashboard-roles" class="nav-item" data-admin-only>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+            </svg>
+            Roles &amp; Permissions
+          </a>
+          <a href="dashboard-settings" class="nav-item" data-admin-only>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+            </svg>
+            Settings
+          </a>
+          <a href="dashboard-settings#integrations" class="nav-item" data-admin-only>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+              <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+              <line x1="6" y1="6" x2="6.01" y2="6"/>
+              <line x1="6" y1="18" x2="6.01" y2="18"/>
+            </svg>
+            Integrations
+          </a>
+          <a href="dashboard-settings#governance" class="nav-item" data-admin-only>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Governance
+          </a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-menu">
+          <div class="user-avatar" id="userAvatar">--</div>
+          <div class="user-info">
+            <span class="user-name" id="userName">Loading...</span>
+            <span class="user-org" id="userOrg">Loading...</span>
+          </div>
+          <button class="user-menu-btn" id="userMenuBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <header class="dashboard-header">
+        <div class="header-left">
+          <button class="mobile-menu-toggle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <h1>Analytics</h1>
+        </div>
+        <div class="header-right">
+          <div class="network-badge">
+            <span class="network-dot"></span>
+            Testnet
+          </div>
+          <div class="global-search">
+            <svg class="global-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" class="global-search-input" id="globalSearchInput" placeholder="Search..." autocomplete="off" />
+            <span class="global-search-shortcut" id="searchShortcutHint"></span>
+            <div class="global-search-results" id="globalSearchResults"></div>
+          </div>
+          <button class="header-btn" id="themeToggleBtn" title="Toggle theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+        <!-- Page Header -->
+        <div class="page-header">
+          <nav class="breadcrumb">
+            <a href="/pages/dashboard" class="breadcrumb-link">Dashboard</a>
+            <span class="breadcrumb-sep">&rsaquo;</span>
+            <span class="breadcrumb-current">Analytics</span>
+          </nav>
+          <div>
+            <h1>Platform Analytics</h1>
+            <p>Monitor your API usage and agent performance</p>
+          </div>
+          <div class="date-filter">
+            <button class="date-btn">Today</button>
+            <button class="date-btn active">7 Days</button>
+            <button class="date-btn">30 Days</button>
+            <button class="date-btn">90 Days</button>
+          </div>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stat-bar">
+          <div class="stat-bar-item blue">
+            <div class="stat-bar-dot"></div>
+            <div class="stat-bar-content">
+              <span class="stat-value" id="totalRequests">0</span>
+              <span class="stat-label">API Requests</span>
+            </div>
+          </div>
+          <div class="stat-bar-item green">
+            <div class="stat-bar-dot"></div>
+            <div class="stat-bar-content">
+              <span class="stat-value" id="successRate">0%</span>
+              <span class="stat-label">Success Rate</span>
+            </div>
+          </div>
+          <div class="stat-bar-item purple">
+            <div class="stat-bar-dot"></div>
+            <div class="stat-bar-content">
+              <span class="stat-value" id="totalCredentials">0</span>
+              <span class="stat-label">Credentials Issued</span>
+            </div>
+          </div>
+          <div class="stat-bar-item orange">
+            <div class="stat-bar-dot"></div>
+            <div class="stat-bar-content">
+              <span class="stat-value" id="activeAgents">0</span>
+              <span class="stat-label">Active Agents</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+          <!-- Request Volume Chart -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3>Activity Overview</h3>
+              <span style="font-size: 0.8125rem; color: var(--color-text-tertiary);">Last 7 days</span>
+            </div>
+            <div class="chart-body" id="activityChartContainer">
+              <div class="empty-analytics">
+                <div class="empty-analytics-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"/>
+                    <line x1="12" y1="20" x2="12" y2="4"/>
+                    <line x1="6" y1="20" x2="6" y2="14"/>
+                  </svg>
+                </div>
+                <h4>No Activity Data</h4>
+                <p>Register agents and make API calls to see your activity trends here.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Distribution Chart -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3>Agent Distribution</h3>
+            </div>
+            <div class="chart-body" id="distributionChartContainer">
+              <div class="empty-analytics">
+                <div class="empty-analytics-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                  </svg>
+                </div>
+                <h4>No Agents</h4>
+                <p>Register your first agent to see distribution data.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Analytics Charts -->
+        <div class="charts-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: var(--space-xl);">
+          <!-- Trust Score Over Time -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3>Trust Score Trend</h3>
+              <span style="font-size: 0.8125rem; color: var(--color-text-tertiary);">Last 30 days</span>
+            </div>
+            <div class="chart-body" id="trustTrendChart">
+              <div style="height: 140px; display: flex; align-items: flex-end; gap: 2px; padding-top: var(--space-md);" id="trustTrendBars"></div>
+              <div style="display: flex; justify-content: space-between; margin-top: 8px;">
+                <span style="font-size: 0.6875rem; color: var(--color-text-tertiary);">30d ago</span>
+                <span style="font-size: 0.6875rem; color: var(--color-text-tertiary);">Today</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Anomalies (24h) -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3>Anomalies (24h)</h3>
+              <span id="anomalyChartStatus" style="font-size: 0.75rem; padding: 2px 8px; border-radius: 12px; background: rgba(16,185,129,0.1); color: var(--color-success);">Normal</span>
+            </div>
+            <div class="chart-body" id="anomalyChart">
+              <div style="display: flex; align-items: center; justify-content: center; gap: var(--space-xl); padding: var(--space-lg) 0;">
+                <div id="anomalyRing" style="position: relative; width: 100px; height: 100px;"></div>
+                <div id="anomalyLegend" style="display: flex; flex-direction: column; gap: 10px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Agents by Trust -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3>Top Agents</h3>
+              <span style="font-size: 0.8125rem; color: var(--color-text-tertiary);">By Trust Score</span>
+            </div>
+            <div class="chart-body" id="topAgentsChart">
+              <div id="topAgentsList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity Table -->
+        <div class="activity-table-container">
+          <div class="activity-table-header">
+            <h3>Recent Activity</h3>
+            <a href="dashboard-audit" class="card-link">View all logs</a>
+          </div>
+          <div id="activityTableBody">
+            <div class="empty-analytics" style="padding: var(--space-xl);">
+              <div class="empty-analytics-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                  <path d="M14 2v6h6"/>
+                </svg>
+              </div>
+              <h4>No Recent Activity</h4>
+              <p>Activity will appear here once you start using the platform.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Platform Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-left">
+                <span class="footer-version">DAT Platform v2.2.0</span>
+                <span class="footer-separator">|</span>
+                <span class="footer-env">Testnet</span>
+            </div>
+            <div class="footer-badges">
+                <span class="compliance-badge" title="W3C DID Method Specification Compliant">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    W3C DID
+                </span>
+                <span class="compliance-badge" title="ERC-8004 On-Chain Reputation Bridge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M6 4h12M6 4v16M18 4v16M6 12h12"/></svg>
+                    ERC-8004
+                </span>
+                <span class="compliance-badge" title="Ed25519 Cryptographic Signatures">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                    Ed25519
+                </span>
+            </div>
+            <div class="footer-right">
+                <span class="footer-copyright">&copy; 2026 DatOps, Inc.</span>
+            </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/dashboard-modal.js?v=1"></script>
+    <script src="../js/dashboard-theme.js?v=1"></script>
+    <script src="../js/dashboard-sidebar.js?v=1"></script>
+    <script src="../js/dashboard-search.js?v=1"></script>
+    <script src="../js/api.js?v=21"></script>
+  <script src="../js/dashboard.js?v=19"></script>
+    <script src="../js/session-timeout.js?v=2"></script>
+  <script src="../js/dashboard-analytics.js?v=2"></script>
+  <script src="../js/dashboard-charts.js?v=5"></script>
+</body>
+</html>

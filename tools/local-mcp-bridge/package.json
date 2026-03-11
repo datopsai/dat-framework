@@ -1,0 +1,14 @@
+{
+  "name": "dat-local-mcp-bridge",
+  "version": "1.4.0",
+  "description": "Lightweight local MCP bridge for DAT agent — exposes laptop tools via Connected Apps protocol",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@ngrok/ngrok": "^1.7.0",
+    "express": "^5.1.0",
+    "open": "^10.1.0"
+  }
+}

@@ -1,0 +1,97 @@
+// ============================================================================
+// Email MCP Service — Prisma Schema
+// Database: dat_email_mcp
+// ============================================================================
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================================
+// Email Connection — stores OAuth tokens or IMAP credentials per org+provider
+// ============================================================================
+
+model EmailConnection {
+  id                    String    @id @default(uuid())
+  organizationDid       String    @map("organization_did")
+  provider              String    // "microsoft" | "google" | "imap"
+
+  // User identity
+  userEmail             String?   @map("user_email")
+  displayName           String?   @map("display_name")
+
+  // OAuth tokens (Microsoft/Google) — encrypted AES-256-GCM
+  accessTokenEncrypted  String?   @map("access_token_encrypted") @db.Text
+  refreshTokenEncrypted String?   @map("refresh_token_encrypted") @db.Text
+  tokenExpiresAt        DateTime? @map("token_expires_at")
+  scopes                String?
+
+  // IMAP/SMTP credentials — encrypted
+  imapHost              String?   @map("imap_host")
+  imapPort              Int?      @map("imap_port")
+  smtpHost              String?   @map("smtp_host")
+  smtpPort              Int?      @map("smtp_port")
+  credentialsEncrypted  String?   @map("credentials_encrypted") @db.Text
+
+  // Connection state
+  status                String    @default("active")
+  lastError             String?   @map("last_error")
+  lastUsedAt            DateTime? @map("last_used_at")
+  connectedAppId        String?   @map("connected_app_id")
+
+  // Calendar support
+  calendarEnabled       Boolean   @default(false) @map("calendar_enabled")
+
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+
+  @@unique([organizationDid, provider])
+  @@map("email_connections")
+}
+
+// ============================================================================
+// OAuth State — stores PKCE state during OAuth redirect flow
+// ============================================================================
+
+model OAuthState {
+  id           String   @id @default(uuid())
+  state        String   @unique
+  orgDid       String   @map("org_did")
+  provider     String
+  codeVerifier String   @map("code_verifier") @db.Text
+  redirectUrl  String?  @map("redirect_url")
+  expiresAt    DateTime @map("expires_at")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("oauth_states")
+}
+
+// ============================================================================
+// OAuth Provider Config — stores Azure/Google OAuth app credentials per org
+// Follows the BYOK pattern (encrypted at rest, admin-only CRUD)
+// ============================================================================
+
+model OAuthProviderConfig {
+  id                    String    @id @default(uuid())
+  organizationDid       String    @map("organization_did")
+  provider              String    // "microsoft" | "google"
+
+  clientIdEncrypted     String    @map("client_id_encrypted") @db.Text
+  clientSecretEncrypted String    @map("client_secret_encrypted") @db.Text
+  tenantId              String?   @map("tenant_id")   // Microsoft only, defaults to "common"
+  redirectUri           String?   @map("redirect_uri") // Optional override
+
+  enabled               Boolean   @default(true)
+  lastValidatedAt       DateTime? @map("last_validated_at")
+
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+
+  @@unique([organizationDid, provider])
+  @@map("oauth_provider_configs")
+}

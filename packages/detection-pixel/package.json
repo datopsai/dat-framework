@@ -1,0 +1,15 @@
+{
+  "name": "@dat/detection-pixel",
+  "version": "1.0.0",
+  "description": "DAT Agent Detection Pixel - Free AI Agent Traffic Detection",
+  "main": "dist/dat-detect.min.js",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --minify --outfile=dist/dat-detect.min.js --format=iife --global-name=DAT",
+    "build:dev": "esbuild src/index.ts --bundle --outfile=dist/dat-detect.js --format=iife --global-name=DAT --sourcemap",
+    "watch": "esbuild src/index.ts --bundle --outfile=dist/dat-detect.js --format=iife --global-name=DAT --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.19.8",
+    "typescript": "^5.3.0"
+  }
+}

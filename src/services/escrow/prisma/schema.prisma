@@ -1,0 +1,181 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Organization bond (reputation-backed deposit)
+model Bond {
+  id              String    @id @default(uuid())
+  organizationDid String    @map("organization_did")
+  agentDid        String?   @map("agent_did")
+
+  // Amount
+  amount          Decimal   @db.Decimal(18, 4)
+  currency        String    @default("DAT_CREDIT")
+
+  // Status
+  status          String    @default("active") // active, locked, depleted, released
+  lockedAmount    Decimal   @default(0) @map("locked_amount") @db.Decimal(18, 4)
+  availableAmount Decimal   @map("available_amount") @db.Decimal(18, 4)
+
+  // Provider
+  providerType    String    @default("internal") @map("provider_type") // internal, evm
+  providerRef     String?   @map("provider_ref") // External reference (tx hash for EVM)
+
+  // Lifecycle
+  depositedAt     DateTime  @default(now()) @map("deposited_at")
+  releasedAt      DateTime? @map("released_at")
+
+  metadata        Json?
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  escrows         Escrow[]
+  slashEvents     SlashEvent[]
+  transactions    BondTransaction[]
+
+  @@index([organizationDid])
+  @@index([agentDid])
+  @@index([status])
+  @@map("bonds")
+}
+
+// Escrow for a specific high-risk operation
+model Escrow {
+  id              String    @id @default(uuid())
+  bondId          String    @map("bond_id")
+  agentDid        String    @map("agent_did")
+
+  // Action context
+  actionType      String    @map("action_type") // transaction, tool_call, etc.
+  actionName      String    @map("action_name")
+  actionAmount    Decimal?  @map("action_amount") @db.Decimal(18, 4)
+  actionCurrency  String?   @map("action_currency")
+
+  // Escrow amount
+  escrowAmount    Decimal   @map("escrow_amount") @db.Decimal(18, 4)
+  escrowCurrency  String    @default("DAT_CREDIT") @map("escrow_currency")
+
+  // Lifecycle: created -> locked -> releasing -> released / slashed
+  status          String    @default("created")
+
+  // Cooldown
+  cooldownPeriod  Int       @map("cooldown_period") // Cooldown in seconds
+  lockExpiresAt   DateTime? @map("lock_expires_at") // When cooldown ends
+
+  // Release/slash
+  releasedAt      DateTime? @map("released_at")
+  slashedAt       DateTime? @map("slashed_at")
+  slashEventId    String?   @map("slash_event_id")
+
+  // Audit
+  authorizationId String?   @map("authorization_id") // Link to authorization decision
+  auditTrailHash  String?   @map("audit_trail_hash") // Hash chain reference
+
+  metadata        Json?
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  bond            Bond      @relation(fields: [bondId], references: [id])
+
+  @@index([bondId])
+  @@index([agentDid])
+  @@index([status])
+  @@index([lockExpiresAt])
+  @@map("escrows")
+}
+
+// Slashing event
+model SlashEvent {
+  id                String    @id @default(uuid())
+  bondId            String    @map("bond_id")
+  agentDid          String    @map("agent_did")
+
+  // Proposal
+  proposerDid       String    @map("proposer_did") // Who proposed the slash
+  proposalReason    String    @map("proposal_reason")
+  evidenceHash      String    @map("evidence_hash") // Reference to audit storage evidence
+  evidencePath      String?   @map("evidence_path") // S3/MinIO path
+
+  // DVN vote (if applicable)
+  dvnRoundId        String?   @map("dvn_round_id") // DVN verification round for slash vote
+
+  // Amount
+  slashAmount       Decimal   @map("slash_amount") @db.Decimal(18, 4)
+  slashPercentage   Decimal   @map("slash_percentage") @db.Decimal(5, 2) // Percentage of bond slashed
+
+  // Lifecycle: proposed -> voting -> approved/rejected -> executed
+  status            String    @default("proposed")
+
+  // Execution
+  executedAt        DateTime? @map("executed_at")
+  executedBy        String?   @map("executed_by") // System or DVN
+
+  // Impacts
+  trustScoreImpact  Decimal?  @map("trust_score_impact") @db.Decimal(5, 2)
+  reputationSignalId String?  @map("reputation_signal_id") // Link to reputation trust signal
+
+  metadata          Json?
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  bond              Bond      @relation(fields: [bondId], references: [id])
+
+  @@index([bondId])
+  @@index([agentDid])
+  @@index([status])
+  @@map("slash_events")
+}
+
+// Escrow provider configuration
+model EscrowProviderConfig {
+  id              String    @id @default(uuid())
+  providerType    String    @unique @map("provider_type") // internal, evm
+
+  enabled         Boolean   @default(true)
+
+  // Provider-specific config
+  config          Json      @default("{}") // For EVM: contract address, chain ID, etc.
+
+  // Default cooldown periods per risk level (in seconds)
+  cooldownLow     Int       @default(86400)    @map("cooldown_low")    // 24 hours
+  cooldownMedium  Int       @default(259200)   @map("cooldown_medium") // 3 days
+  cooldownHigh    Int       @default(604800)   @map("cooldown_high")   // 7 days
+  cooldownCritical Int      @default(2592000)  @map("cooldown_critical") // 30 days
+
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  @@map("escrow_provider_configs")
+}
+
+// Transaction log for bond balance changes
+model BondTransaction {
+  id              String    @id @default(uuid())
+  bondId          String    @map("bond_id")
+
+  type            String    // deposit, lock, unlock, slash, release, refund
+  amount          Decimal   @db.Decimal(18, 4)
+  currency        String
+
+  // References
+  escrowId        String?   @map("escrow_id")
+  slashEventId    String?   @map("slash_event_id")
+
+  // Balances after transaction
+  balanceAfter    Decimal   @map("balance_after") @db.Decimal(18, 4)
+  lockedAfter     Decimal   @map("locked_after") @db.Decimal(18, 4)
+
+  description     String?
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  bond            Bond      @relation(fields: [bondId], references: [id])
+
+  @@index([bondId])
+  @@index([type])
+  @@index([createdAt])
+  @@map("bond_transactions")
+}

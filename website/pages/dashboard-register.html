@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Register Agent - DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <script src="../js/auth-guard.js?v=4"></script>
+    <link rel="stylesheet" href="../css/style.css?v=2">
+    <link rel="stylesheet" href="../css/dashboard.css?v=21">
+    <link rel="stylesheet" href="../css/dashboard-components.css?v=9">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <a href="/" class="logo">
+                    <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield"><span class="logo-text">DAT Framework</span>
+                    
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Overview
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        Dashboard
+                    </a>
+                    <a href="dashboard-analytics" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                        Analytics
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Agents
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-agents" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        My Agents
+                        <span class="nav-badge" id="agents-badge">0</span>
+                    </a>
+                    <a href="dashboard-register" class="nav-item active">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="16"/>
+                            <line x1="8" y1="12" x2="16" y2="12"/>
+                        </svg>
+                        Register Agent
+                    </a>
+                    <a href="dashboard-investigations" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        Investigations
+                    </a>
+                    <a href="dashboard-approvals" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                        </svg>
+                        Approvals
+                    </a>
+                    <a href="dashboard-agent" class="nav-item" data-platform-admin>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="4" y="4" width="16" height="16" rx="2"/>
+                            <path d="M9 9h6v6H9z"/>
+                            <line x1="9" y1="1" x2="9" y2="4"/>
+                            <line x1="15" y1="1" x2="15" y2="4"/>
+                            <line x1="9" y1="20" x2="9" y2="23"/>
+                            <line x1="15" y1="20" x2="15" y2="23"/>
+                            <line x1="20" y1="9" x2="23" y2="9"/>
+                            <line x1="20" y1="15" x2="23" y2="15"/>
+                            <line x1="1" y1="9" x2="4" y2="9"/>
+                            <line x1="1" y1="15" x2="4" y2="15"/>
+                        </svg>
+                        Agent Framework
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Developer
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-keys" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                        </svg>
+                        API Keys
+                    </a>
+                    <a href="dashboard-webhooks" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/>
+                        </svg>
+                        Webhooks
+                    </a>
+                    <a href="dashboard-audit" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <path d="M14 2v6h6"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <line x1="10" y1="9" x2="8" y2="9"/>
+                        </svg>
+                        Audit Logs
+                    </a>
+                    <a href="dashboard-compliance" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                            <rect x="9" y="3" width="6" height="4" rx="1"/>
+                            <path d="M9 14l2 2 4-4"/>
+                        </svg>
+                        Compliance
+                    </a>
+                    <a href="dashboard-security" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        Security Events
+                    </a>
+                    <a href="dashboard-bridge" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 4h12M6 4v16M18 4v16M6 12h12"/>
+                        </svg>
+                        ERC-8004 Bridge
+                    </a>
+                    <a href="dashboard-ml-pipeline" class="nav-item" data-platform-admin>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 20h.01"/>
+                            <path d="M7 20v-4"/>
+                            <path d="M12 20v-8"/>
+                            <path d="M17 20V8"/>
+                            <path d="M22 4v16"/>
+                        </svg>
+                        ML Pipeline
+                    </a>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">
+                        Account
+                        <svg class="nav-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <div class="nav-section-items">
+                    <a href="dashboard-profile" class="nav-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        Profile
+                    </a>
+                    <a href="dashboard-team" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        Team
+                    </a>
+                    <a href="dashboard-roles" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                        Roles &amp; Permissions
+                    </a>
+                    <a href="dashboard-settings" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+                        </svg>
+                        Settings
+                    </a>
+                    <a href="dashboard-settings#integrations" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                            <line x1="6" y1="6" x2="6.01" y2="6"/>
+                            <line x1="6" y1="18" x2="6.01" y2="18"/>
+                        </svg>
+                        Integrations
+                    </a>
+                    <a href="dashboard-settings#governance" class="nav-item" data-admin-only>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        Governance
+                    </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-menu">
+                    <div class="user-avatar" id="userAvatar">--</div>
+                    <div class="user-info">
+                        <span class="user-name" id="userName">Loading...</span>
+                        <span class="user-org" id="userOrg">Loading...</span>
+                    </div>
+                    <button class="user-menu-btn" id="userMenuBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                    <h1>Register New Agent</h1>
+                </div>
+                <div class="header-right">
+                    <div class="network-badge">
+                        <span class="network-dot"></span>
+                        Testnet
+                    </div>
+                    <div class="global-search">
+                        <svg class="global-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text" class="global-search-input" id="globalSearchInput" placeholder="Search..." autocomplete="off" />
+                        <span class="global-search-shortcut" id="searchShortcutHint"></span>
+                        <div class="global-search-results" id="globalSearchResults"></div>
+                    </div>
+                    <button class="header-btn" id="themeToggleBtn" title="Toggle theme">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <nav class="breadcrumb" style="margin-bottom: var(--space-md);">
+                    <a href="/pages/dashboard" class="breadcrumb-link">Dashboard</a>
+                    <span class="breadcrumb-sep">&rsaquo;</span>
+                    <a href="/pages/dashboard-agents" class="breadcrumb-link">My Agents</a>
+                    <span class="breadcrumb-sep">&rsaquo;</span>
+                    <span class="breadcrumb-current">Register Agent</span>
+                </nav>
+                <div class="register-container">
+                    <!-- Progress Steps -->
+                    <div class="register-steps">
+                        <div class="step active" data-step="1">
+                            <div class="step-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </div>
+                            <span class="step-label">Basic Info</span>
+                            <span class="step-num">1</span>
+                        </div>
+                        <div class="step-connector"><div class="step-connector-fill"></div></div>
+                        <div class="step" data-step="2">
+                            <div class="step-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                    <path d="M2 17l10 5 10-5"/>
+                                    <path d="M2 12l10 5 10-5"/>
+                                </svg>
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </div>
+                            <span class="step-label">Capabilities</span>
+                            <span class="step-num">2</span>
+                        </div>
+                        <div class="step-connector"><div class="step-connector-fill"></div></div>
+                        <div class="step" data-step="3">
+                            <div class="step-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/>
+                                    <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
+                                </svg>
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </div>
+                            <span class="step-label">Endpoints</span>
+                            <span class="step-num">3</span>
+                        </div>
+                        <div class="step-connector"><div class="step-connector-fill"></div></div>
+                        <div class="step" data-step="4">
+                            <div class="step-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 11l3 3L22 4"/>
+                                    <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                                </svg>
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </div>
+                            <span class="step-label">Review</span>
+                            <span class="step-num">4</span>
+                        </div>
+                    </div>
+
+                    <!-- Registration Form -->
+                    <form id="registerForm" class="register-form">
+                        <!-- Step 1: Basic Info -->
+                        <div class="form-step active" data-step="1">
+                            <div class="form-section">
+                                <h3>Basic Information</h3>
+                                <p class="section-desc">Provide basic details about your AI agent.</p>
+
+                                <div class="form-group">
+                                    <label for="agentName">Agent Name *</label>
+                                    <input type="text" id="agentName" name="name" placeholder="e.g., Customer Support Bot" required>
+                                    <span class="form-hint">A descriptive name for your agent</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="agentDescription">Description</label>
+                                    <textarea id="agentDescription" name="description" rows="3" placeholder="Describe what your agent does..."></textarea>
+                                    <span class="form-hint">Brief description of the agent's purpose and capabilities</span>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="agentVersion">Version *</label>
+                                        <input type="text" id="agentVersion" name="version" placeholder="1.0.0" value="1.0.0" required pattern="^\d+\.\d+\.\d+$">
+                                        <span class="form-hint">Semantic version (e.g., 1.0.0)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Capabilities -->
+                        <div class="form-step" data-step="2">
+                            <div class="form-section">
+                                <h3>Capabilities</h3>
+                                <p class="section-desc">Define what your agent can do.</p>
+
+                                <div class="form-group">
+                                    <label>Supported Protocols *</label>
+                                    <p class="field-hint">Select all protocols your agent supports (click to add, click again to remove)</p>
+                                    <div class="protocol-selector">
+                                        <div class="selected-protocols" id="selectedProtocols">
+                                            <span class="protocol-tag" data-value="mcp-1.0">
+                                                MCP 1.0
+                                                <button type="button" class="remove-protocol-btn">&times;</button>
+                                            </span>
+                                            <input type="text" class="protocol-input" id="protocolInput" placeholder="Click to add protocols..." readonly>
+                                        </div>
+                                        <div class="protocol-dropdown" id="protocolDropdown">
+                                            <div class="protocol-search">
+                                                <input type="text" id="protocolSearch" placeholder="Search protocols...">
+                                            </div>
+                                            <div class="protocol-list" id="protocolList">
+                                                <!-- Agent Communication Protocols -->
+                                                <div class="protocol-category">Agent Communication</div>
+                                                <div class="protocol-option selected" data-value="mcp-1.0">
+                                                    <span class="protocol-name">MCP 1.0</span>
+                                                    <span class="protocol-desc">Model Context Protocol - Anthropic's standard</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="a2a-1.0">
+                                                    <span class="protocol-name">A2A 1.0</span>
+                                                    <span class="protocol-desc">Agent-to-Agent Protocol - Google's standard</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="acp-1.0">
+                                                    <span class="protocol-name">ACP 1.0</span>
+                                                    <span class="protocol-desc">Agent Communication Protocol</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="anp-1.0">
+                                                    <span class="protocol-name">ANP 1.0</span>
+                                                    <span class="protocol-desc">Agent Negotiation Protocol</span>
+                                                </div>
+
+                                                <!-- LLM Provider Protocols -->
+                                                <div class="protocol-category">LLM Provider APIs</div>
+                                                <div class="protocol-option" data-value="openai-functions">
+                                                    <span class="protocol-name">OpenAI Functions</span>
+                                                    <span class="protocol-desc">OpenAI Function Calling API</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="openai-assistants">
+                                                    <span class="protocol-name">OpenAI Assistants</span>
+                                                    <span class="protocol-desc">OpenAI Assistants API v2</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="anthropic-tools">
+                                                    <span class="protocol-name">Anthropic Tools</span>
+                                                    <span class="protocol-desc">Anthropic Tool Use API</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="google-gemini">
+                                                    <span class="protocol-name">Google Gemini</span>
+                                                    <span class="protocol-desc">Google Gemini Function Calling</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="azure-openai">
+                                                    <span class="protocol-name">Azure OpenAI</span>
+                                                    <span class="protocol-desc">Azure OpenAI Service</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="aws-bedrock">
+                                                    <span class="protocol-name">AWS Bedrock</span>
+                                                    <span class="protocol-desc">Amazon Bedrock Agents</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="cohere-coral">
+                                                    <span class="protocol-name">Cohere Coral</span>
+                                                    <span class="protocol-desc">Cohere Command with Tools</span>
+                                                </div>
+
+                                                <!-- Agent Frameworks -->
+                                                <div class="protocol-category">Agent Frameworks</div>
+                                                <div class="protocol-option" data-value="langchain">
+                                                    <span class="protocol-name">LangChain</span>
+                                                    <span class="protocol-desc">LangChain Agent Protocol</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="langgraph">
+                                                    <span class="protocol-name">LangGraph</span>
+                                                    <span class="protocol-desc">LangGraph Stateful Agents</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="llamaindex">
+                                                    <span class="protocol-name">LlamaIndex</span>
+                                                    <span class="protocol-desc">LlamaIndex Agent Protocol</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="autogen">
+                                                    <span class="protocol-name">AutoGen</span>
+                                                    <span class="protocol-desc">Microsoft AutoGen Framework</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="crewai">
+                                                    <span class="protocol-name">CrewAI</span>
+                                                    <span class="protocol-desc">CrewAI Multi-Agent Framework</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="autogpt">
+                                                    <span class="protocol-name">AutoGPT</span>
+                                                    <span class="protocol-desc">AutoGPT Autonomous Agent</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="babyagi">
+                                                    <span class="protocol-name">BabyAGI</span>
+                                                    <span class="protocol-desc">BabyAGI Task Management</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="semantic-kernel">
+                                                    <span class="protocol-name">Semantic Kernel</span>
+                                                    <span class="protocol-desc">Microsoft Semantic Kernel</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="haystack">
+                                                    <span class="protocol-name">Haystack</span>
+                                                    <span class="protocol-desc">deepset Haystack Agents</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="dspy">
+                                                    <span class="protocol-name">DSPy</span>
+                                                    <span class="protocol-desc">Stanford DSPy Framework</span>
+                                                </div>
+
+                                                <!-- Communication Protocols -->
+                                                <div class="protocol-category">Communication Protocols</div>
+                                                <div class="protocol-option" data-value="http-rest">
+                                                    <span class="protocol-name">HTTP/REST</span>
+                                                    <span class="protocol-desc">RESTful API over HTTP/HTTPS</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="graphql">
+                                                    <span class="protocol-name">GraphQL</span>
+                                                    <span class="protocol-desc">GraphQL Query Language</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="grpc">
+                                                    <span class="protocol-name">gRPC</span>
+                                                    <span class="protocol-desc">High-performance RPC Framework</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="websocket">
+                                                    <span class="protocol-name">WebSocket</span>
+                                                    <span class="protocol-desc">Real-time Bidirectional Communication</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="sse">
+                                                    <span class="protocol-name">SSE</span>
+                                                    <span class="protocol-desc">Server-Sent Events Streaming</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="mqtt">
+                                                    <span class="protocol-name">MQTT</span>
+                                                    <span class="protocol-desc">Message Queue Telemetry Transport</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="amqp">
+                                                    <span class="protocol-name">AMQP</span>
+                                                    <span class="protocol-desc">Advanced Message Queuing Protocol</span>
+                                                </div>
+
+                                                <!-- Data & Schema Protocols -->
+                                                <div class="protocol-category">Data & Schema</div>
+                                                <div class="protocol-option" data-value="json-schema">
+                                                    <span class="protocol-name">JSON Schema</span>
+                                                    <span class="protocol-desc">JSON Schema Validation</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="openapi-3.0">
+                                                    <span class="protocol-name">OpenAPI 3.0</span>
+                                                    <span class="protocol-desc">OpenAPI Specification</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="json-rpc">
+                                                    <span class="protocol-name">JSON-RPC 2.0</span>
+                                                    <span class="protocol-desc">JSON Remote Procedure Call</span>
+                                                </div>
+
+                                                <!-- Identity & Auth -->
+                                                <div class="protocol-category">Identity & Auth</div>
+                                                <div class="protocol-option" data-value="oauth2">
+                                                    <span class="protocol-name">OAuth 2.0</span>
+                                                    <span class="protocol-desc">OAuth 2.0 Authorization</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="did-web">
+                                                    <span class="protocol-name">DID:Web</span>
+                                                    <span class="protocol-desc">Decentralized Identifiers (Web)</span>
+                                                </div>
+                                                <div class="protocol-option" data-value="verifiable-credentials">
+                                                    <span class="protocol-name">Verifiable Credentials</span>
+                                                    <span class="protocol-desc">W3C Verifiable Credentials</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" name="protocols" id="protocolsHidden" value="mcp-1.0">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Actions *</label>
+                                    <p class="field-hint">Select all actions your agent can perform (risk levels are predefined for security)</p>
+                                    <div class="action-selector">
+                                        <div class="selected-actions" id="selectedActions">
+                                            <input type="text" class="action-input" id="actionInput" placeholder="Click to add actions..." readonly>
+                                        </div>
+                                        <div class="action-dropdown" id="actionDropdown">
+                                            <div class="action-search">
+                                                <input type="text" id="actionSearch" placeholder="Search actions...">
+                                            </div>
+                                            <div class="action-list" id="actionList">
+                                                <!-- Data & Information -->
+                                                <div class="action-category">Data & Information</div>
+                                                <div class="action-option" data-value="search" data-risk="low">
+                                                    <div class="action-info">
+                                                        <span class="action-name">search</span>
+                                                        <span class="action-desc">Search and retrieve information</span>
+                                                    </div>
+                                                    <span class="risk-badge low">Low</span>
+                                                </div>
+                                                <div class="action-option" data-value="read_data" data-risk="low">
+                                                    <div class="action-info">
+                                                        <span class="action-name">read_data</span>
+                                                        <span class="action-desc">Read and retrieve data</span>
+                                                    </div>
+                                                    <span class="risk-badge low">Low</span>
+                                                </div>
+                                                <div class="action-option" data-value="analyze" data-risk="low">
+                                                    <div class="action-info">
+                                                        <span class="action-name">analyze</span>
+                                                        <span class="action-desc">Analyze data and generate insights</span>
+                                                    </div>
+                                                    <span class="risk-badge low">Low</span>
+                                                </div>
+                                                <div class="action-option" data-value="summarize" data-risk="low">
+                                                    <div class="action-info">
+                                                        <span class="action-name">summarize</span>
+                                                        <span class="action-desc">Summarize content or data</span>
+                                                    </div>
+                                                    <span class="risk-badge low">Low</span>
+                                                </div>
+                                                <div class="action-option" data-value="translate" data-risk="low">
+                                                    <div class="action-info">
+                                                        <span class="action-name">translate</span>
+                                                        <span class="action-desc">Translate text between languages</span>
+                                                    </div>
+                                                    <span class="risk-badge low">Low</span>
+                                                </div>
+                                                <div class="action-option" data-value="generate_report" data-risk="low">
+                                                    <div class="action-info">
+                                                        <span class="action-name">generate_report</span>
+                                                        <span class="action-desc">Generate reports and documents</span>
+                                                    </div>
+                                                    <span class="risk-badge low">Low</span>
+                                                </div>
+
+                                                <!-- Content Creation -->
+                                                <div class="action-category">Content Creation</div>
+                                                <div class="action-option" data-value="generate_text" data-risk="low">
+                                                    <div class="action-info">
+                                                        <span class="action-name">generate_text</span>
+                                                        <span class="action-desc">Generate text content</span>
+                                                    </div>
+                                                    <span class="risk-badge low">Low</span>
+                                                </div>
+                                                <div class="action-option" data-value="generate_code" data-risk="medium">
+                                                    <div class="action-info">
+                                                        <span class="action-name">generate_code</span>
+                                                        <span class="action-desc">Generate or modify code</span>
+                                                    </div>
+                                                    <span class="risk-badge medium">Medium</span>
+                                                </div>
+                                                <div class="action-option" data-value="generate_image" data-risk="medium">
+                                                    <div class="action-info">
+                                                        <span class="action-name">generate_image</span>
+                                                        <span class="action-desc">Generate images or graphics</span>
+                                                    </div>
+                                                    <span class="risk-badge medium">Medium</span>
+                                                </div>
+                                                <div class="action-option" data-value="edit_content" data-risk="medium">
+                                                    <div class="action-info">
+                                                        <span class="action-name">edit_content</span>
+                                                        <span class="action-desc">Edit or modify existing content</span>
+                                                    </div>
+                                                    <span class="risk-badge medium">Medium</span>
+                                                </div>
+
+                                                <!-- Communication -->
+                                                <div class="action-category">Communication</div>
+                                                <div class="action-option" data-value="send_message" data-risk="medium">
+                                                    <div class="action-info">
+                                                        <span class="action-name">send_message</span>
+                                                        <span class="action-desc">Send messages or notifications</span>
+                                                    </div>
+                                                    <span class="risk-badge medium">Medium</span>
+                                                </div>
+                                                <div class="action-option" data-value="send_email" data-risk="high">
+                                                    <div class="action-info">
+                                                        <span class="action-name">send_email</span>
+                                                        <span class="action-desc">Send emails on behalf of user</span>
+                                                    </div>
+                                                    <span class="risk-badge high">High</span>
+                                                </div>
+                                                <div class="action-option" data-value="schedule_meeting" data-risk="medium">
+                                                    <div class="action-info">
+                                                        <span class="action-name">schedule_meeting</span>
+                                                        <span class="action-desc">Schedule calendar events</span>
+                                                    </div>
+                                                    <span class="risk-badge medium">Medium</span>
+                                                </div>
+                                                <div class="action-option" data-value="make_call" data-risk="high">
+                                                    <div class="action-info">
+                                                        <span class="action-name">make_call</span>
+                                                        <span class="action-desc">Make phone or video calls</span>
+                                                    </div>
+                                                    <span class="risk-badge high">High</span>
+                                                </div>
+
+                                                <!-- Data Management -->
+                                                <div class="action-category">Data Management</div>
+                                                <div class="action-option" data-value="create_record" data-risk="medium">
+                                                    <div class="action-info">
+                                                        <span class="action-name">create_record</span>
+                                                        <span class="action-desc">Create new data records</span>
+                                                    </div>
+                                                    <span class="risk-badge medium">Medium</span>
+                                                </div>
+                                                <div class="action-option" data-value="update_record" data-risk="medium">
+                                                    <div class="action-info">
+                                                        <span class="action-name">update_record</span>
+                                                        <span class="action-desc">Update existing records</span>
+                                                    </div>
+                                                    <span class="risk-badge medium">Medium</span>
+                                                </div>
+                                                <div class="action-option" data-value="delete_record" data-risk="high">
+                                                    <div class="action-info">
+                                                        <span class="action-name">delete_record</span>
+                                                        <span class="action-desc">Delete data records</span>
+                                                    </div>
+                                                    <span class="risk-badge high">High</span>
+                                                </div>
+                                                <div class="action-option" data-value="export_data" data-risk="high">
+                                                    <div class="action-info">
+                                                        <span class="action-name">export_data</span>
+                                                        <span class="action-desc">Export data to external formats</span>
+                                                    </div>
+                                                    <span class="risk-badge high">High</span>
+                                                </div>
+                                                <div class="action-option" data-value="import_data" data-risk="medium">
+                                                    <div class="action-info">
+                                                        <span class="action-name">import_data</span>
+                                                        <span class="action-desc">Import data from external sources</span>
+                                                    </div>
+                                                    <span class="risk-badge medium">Medium</span>
+                                                </div>
+
+                                                <!-- File Operations -->
+                                                <div class="action-category">File Operations</div>
+                                                <div class="action-option" data-value="read_file" data-risk="low">
+                                                    <div class="action-info">
+                                                        <span class="action-name">read_file</span>
+                                                        <span class="action-desc">Read file contents</span>
+                                                    </div>
+                                                    <span class="risk-badge low">Low</span>
+                                                </div>
+                                                <div class="action-option" data-value="write_file" data-risk="high">
+                                                    <div class="action-info">
+                                                        <span class="action-name">write_file</span>
+                                                        <span class="action-desc">Create or modify files</span>
+                                                    </div>
+                                                    <span class="risk-badge high">High</span>
+                                                </div>
+                                                <div class="action-option" data-value="delete_file" data-risk="critical">
+                                                    <div class="action-info">
+                                                        <span class="action-name">delete_file</span>
+                                                        <span class="action-desc">Delete files</span>
+                                                    </div>
+                                                    <span class="risk-badge critical">Critical</span>
+                                                </div>
+                                                <div class="action-option" data-value="upload_file" data-risk="medium">
+                                                    <div class="action-info">
+                                                        <span class="action-name">upload_file</span>
+                                                        <span class="action-desc">Upload files to services</span>
+                                                    </div>
+                                                    <span class="risk-badge medium">Medium</span>
+                                                </div>
+                                                <div class="action-option" data-value="download_file" data-risk="medium">
+                                                    <div class="action-info">
+                                                        <span class="action-name">download_file</span>
+                                                        <span class="action-desc">Download files from services</span>
+                                                    </div>
+                                                    <span class="risk-badge medium">Medium</span>
+                                                </div>
+
+                                                <!-- External Services -->
+                                                <div class="action-category">External Services</div>
+                                                <div class="action-option" data-value="api_call" data-risk="medium">
+                                                    <div class="action-info">
+                                                        <span class="action-name">api_call</span>
+                                                        <span class="action-desc">Make external API calls</span>
+                                                    </div>
+                                                    <span class="risk-badge medium">Medium</span>
+                                                </div>
+                                                <div class="action-option" data-value="web_browse" data-risk="medium">
+                                                    <div class="action-info">
+                                                        <span class="action-name">web_browse</span>
+                                                        <span class="action-desc">Browse and interact with websites</span>
+                                                    </div>
+                                                    <span class="risk-badge medium">Medium</span>
+                                                </div>
+                                                <div class="action-option" data-value="web_scrape" data-risk="medium">
+                                                    <div class="action-info">
+                                                        <span class="action-name">web_scrape</span>
+                                                        <span class="action-desc">Extract data from websites</span>
+                                                    </div>
+                                                    <span class="risk-badge medium">Medium</span>
+                                                </div>
+                                                <div class="action-option" data-value="database_query" data-risk="medium">
+                                                    <div class="action-info">
+                                                        <span class="action-name">database_query</span>
+                                                        <span class="action-desc">Query databases</span>
+                                                    </div>
+                                                    <span class="risk-badge medium">Medium</span>
+                                                </div>
+                                                <div class="action-option" data-value="database_write" data-risk="high">
+                                                    <div class="action-info">
+                                                        <span class="action-name">database_write</span>
+                                                        <span class="action-desc">Write to databases</span>
+                                                    </div>
+                                                    <span class="risk-badge high">High</span>
+                                                </div>
+
+                                                <!-- Financial -->
+                                                <div class="action-category">Financial</div>
+                                                <div class="action-option" data-value="view_balance" data-risk="medium">
+                                                    <div class="action-info">
+                                                        <span class="action-name">view_balance</span>
+                                                        <span class="action-desc">View account balances</span>
+                                                    </div>
+                                                    <span class="risk-badge medium">Medium</span>
+                                                </div>
+                                                <div class="action-option" data-value="view_transactions" data-risk="medium">
+                                                    <div class="action-info">
+                                                        <span class="action-name">view_transactions</span>
+                                                        <span class="action-desc">View transaction history</span>
+                                                    </div>
+                                                    <span class="risk-badge medium">Medium</span>
+                                                </div>
+                                                <div class="action-option" data-value="make_payment" data-risk="critical">
+                                                    <div class="action-info">
+                                                        <span class="action-name">make_payment</span>
+                                                        <span class="action-desc">Execute payments or transfers</span>
+                                                    </div>
+                                                    <span class="risk-badge critical">Critical</span>
+                                                </div>
+                                                <div class="action-option" data-value="create_invoice" data-risk="high">
+                                                    <div class="action-info">
+                                                        <span class="action-name">create_invoice</span>
+                                                        <span class="action-desc">Create invoices or bills</span>
+                                                    </div>
+                                                    <span class="risk-badge high">High</span>
+                                                </div>
+                                                <div class="action-option" data-value="place_order" data-risk="critical">
+                                                    <div class="action-info">
+                                                        <span class="action-name">place_order</span>
+                                                        <span class="action-desc">Place orders or purchases</span>
+                                                    </div>
+                                                    <span class="risk-badge critical">Critical</span>
+                                                </div>
+
+                                                <!-- System & Admin -->
+                                                <div class="action-category">System & Admin</div>
+                                                <div class="action-option" data-value="execute_command" data-risk="critical">
+                                                    <div class="action-info">
+                                                        <span class="action-name">execute_command</span>
+                                                        <span class="action-desc">Execute system commands</span>
+                                                    </div>
+                                                    <span class="risk-badge critical">Critical</span>
+                                                </div>
+                                                <div class="action-option" data-value="manage_users" data-risk="critical">
+                                                    <div class="action-info">
+                                                        <span class="action-name">manage_users</span>
+                                                        <span class="action-desc">Create/modify/delete users</span>
+                                                    </div>
+                                                    <span class="risk-badge critical">Critical</span>
+                                                </div>
+                                                <div class="action-option" data-value="manage_permissions" data-risk="critical">
+                                                    <div class="action-info">
+                                                        <span class="action-name">manage_permissions</span>
+                                                        <span class="action-desc">Modify access permissions</span>
+                                                    </div>
+                                                    <span class="risk-badge critical">Critical</span>
+                                                </div>
+                                                <div class="action-option" data-value="view_logs" data-risk="low">
+                                                    <div class="action-info">
+                                                        <span class="action-name">view_logs</span>
+                                                        <span class="action-desc">View system or audit logs</span>
+                                                    </div>
+                                                    <span class="risk-badge low">Low</span>
+                                                </div>
+                                                <div class="action-option" data-value="configure_settings" data-risk="high">
+                                                    <div class="action-info">
+                                                        <span class="action-name">configure_settings</span>
+                                                        <span class="action-desc">Modify system settings</span>
+                                                    </div>
+                                                    <span class="risk-badge high">High</span>
+                                                </div>
+
+                                                <!-- Automation & Workflow -->
+                                                <div class="action-category">Automation & Workflow</div>
+                                                <div class="action-option" data-value="create_task" data-risk="low">
+                                                    <div class="action-info">
+                                                        <span class="action-name">create_task</span>
+                                                        <span class="action-desc">Create tasks or to-dos</span>
+                                                    </div>
+                                                    <span class="risk-badge low">Low</span>
+                                                </div>
+                                                <div class="action-option" data-value="update_task" data-risk="low">
+                                                    <div class="action-info">
+                                                        <span class="action-name">update_task</span>
+                                                        <span class="action-desc">Update task status</span>
+                                                    </div>
+                                                    <span class="risk-badge low">Low</span>
+                                                </div>
+                                                <div class="action-option" data-value="trigger_workflow" data-risk="medium">
+                                                    <div class="action-info">
+                                                        <span class="action-name">trigger_workflow</span>
+                                                        <span class="action-desc">Trigger automated workflows</span>
+                                                    </div>
+                                                    <span class="risk-badge medium">Medium</span>
+                                                </div>
+                                                <div class="action-option" data-value="schedule_job" data-risk="medium">
+                                                    <div class="action-info">
+                                                        <span class="action-name">schedule_job</span>
+                                                        <span class="action-desc">Schedule recurring jobs</span>
+                                                    </div>
+                                                    <span class="risk-badge medium">Medium</span>
+                                                </div>
+                                                <div class="action-option" data-value="deploy" data-risk="critical">
+                                                    <div class="action-info">
+                                                        <span class="action-name">deploy</span>
+                                                        <span class="action-desc">Deploy code or configurations</span>
+                                                    </div>
+                                                    <span class="risk-badge critical">Critical</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" name="actions" id="actionsHidden" value="">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Data Access</label>
+                                    <p class="field-hint">Select the types of data your agent can access (sensitivity levels are predefined)</p>
+                                    <div class="data-access-selector">
+                                        <div class="selected-data-access" id="selectedDataAccess">
+                                            <input type="text" class="data-access-input" id="dataAccessInput" placeholder="Click to add data types..." readonly>
+                                        </div>
+                                        <div class="data-access-dropdown" id="dataAccessDropdown">
+                                            <div class="data-access-search">
+                                                <input type="text" id="dataAccessSearch" placeholder="Search data types...">
+                                            </div>
+                                            <div class="data-access-list" id="dataAccessList">
+                                                <!-- User Data -->
+                                                <div class="data-access-category">User Data</div>
+                                                <div class="data-access-option" data-value="user_profile" data-sensitivity="low">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">user_profile</span>
+                                                        <span class="data-access-desc">Basic user profile information</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge low">Low</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="user_preferences" data-sensitivity="low">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">user_preferences</span>
+                                                        <span class="data-access-desc">User settings and preferences</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge low">Low</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="contact_info" data-sensitivity="medium">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">contact_info</span>
+                                                        <span class="data-access-desc">Email, phone, address</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge medium">Medium</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="authentication" data-sensitivity="critical">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">authentication</span>
+                                                        <span class="data-access-desc">Login credentials and tokens</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge critical">Critical</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="personal_identifiers" data-sensitivity="high">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">personal_identifiers</span>
+                                                        <span class="data-access-desc">SSN, passport, ID numbers</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge high">High</span>
+                                                </div>
+
+                                                <!-- Business Data -->
+                                                <div class="data-access-category">Business Data</div>
+                                                <div class="data-access-option" data-value="order_history" data-sensitivity="medium">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">order_history</span>
+                                                        <span class="data-access-desc">Past orders and purchases</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge medium">Medium</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="transaction_history" data-sensitivity="high">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">transaction_history</span>
+                                                        <span class="data-access-desc">Financial transaction records</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge high">High</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="billing_info" data-sensitivity="high">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">billing_info</span>
+                                                        <span class="data-access-desc">Billing addresses and details</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge high">High</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="payment_methods" data-sensitivity="critical">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">payment_methods</span>
+                                                        <span class="data-access-desc">Credit cards, bank accounts</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge critical">Critical</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="inventory" data-sensitivity="medium">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">inventory</span>
+                                                        <span class="data-access-desc">Product and stock information</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge medium">Medium</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="pricing" data-sensitivity="medium">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">pricing</span>
+                                                        <span class="data-access-desc">Product pricing and discounts</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge medium">Medium</span>
+                                                </div>
+
+                                                <!-- Content & Documents -->
+                                                <div class="data-access-category">Content & Documents</div>
+                                                <div class="data-access-option" data-value="documents" data-sensitivity="medium">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">documents</span>
+                                                        <span class="data-access-desc">User documents and files</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge medium">Medium</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="emails" data-sensitivity="high">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">emails</span>
+                                                        <span class="data-access-desc">Email messages and attachments</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge high">High</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="messages" data-sensitivity="medium">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">messages</span>
+                                                        <span class="data-access-desc">Chat and messaging history</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge medium">Medium</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="calendar" data-sensitivity="medium">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">calendar</span>
+                                                        <span class="data-access-desc">Calendar events and schedules</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge medium">Medium</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="notes" data-sensitivity="low">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">notes</span>
+                                                        <span class="data-access-desc">User notes and memos</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge low">Low</span>
+                                                </div>
+
+                                                <!-- Analytics & Metrics -->
+                                                <div class="data-access-category">Analytics & Metrics</div>
+                                                <div class="data-access-option" data-value="usage_analytics" data-sensitivity="low">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">usage_analytics</span>
+                                                        <span class="data-access-desc">Aggregated usage statistics</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge low">Low</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="activity_logs" data-sensitivity="medium">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">activity_logs</span>
+                                                        <span class="data-access-desc">User activity and audit logs</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge medium">Medium</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="behavior_data" data-sensitivity="medium">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">behavior_data</span>
+                                                        <span class="data-access-desc">User behavior and patterns</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge medium">Medium</span>
+                                                </div>
+
+                                                <!-- Location & Device -->
+                                                <div class="data-access-category">Location & Device</div>
+                                                <div class="data-access-option" data-value="location" data-sensitivity="high">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">location</span>
+                                                        <span class="data-access-desc">GPS and location data</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge high">High</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="device_info" data-sensitivity="low">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">device_info</span>
+                                                        <span class="data-access-desc">Device type and specifications</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge low">Low</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="browser_data" data-sensitivity="medium">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">browser_data</span>
+                                                        <span class="data-access-desc">Browser history and cookies</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge medium">Medium</span>
+                                                </div>
+
+                                                <!-- Healthcare -->
+                                                <div class="data-access-category">Healthcare</div>
+                                                <div class="data-access-option" data-value="health_records" data-sensitivity="critical">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">health_records</span>
+                                                        <span class="data-access-desc">Medical records and history</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge critical">Critical</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="fitness_data" data-sensitivity="medium">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">fitness_data</span>
+                                                        <span class="data-access-desc">Fitness and wellness metrics</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge medium">Medium</span>
+                                                </div>
+
+                                                <!-- System -->
+                                                <div class="data-access-category">System</div>
+                                                <div class="data-access-option" data-value="system_config" data-sensitivity="high">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">system_config</span>
+                                                        <span class="data-access-desc">System configuration settings</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge high">High</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="api_keys" data-sensitivity="critical">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">api_keys</span>
+                                                        <span class="data-access-desc">API keys and secrets</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge critical">Critical</span>
+                                                </div>
+                                                <div class="data-access-option" data-value="database" data-sensitivity="critical">
+                                                    <div class="data-access-info">
+                                                        <span class="data-access-name">database</span>
+                                                        <span class="data-access-desc">Direct database access</span>
+                                                    </div>
+                                                    <span class="sensitivity-badge critical">Critical</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" name="dataAccess" id="dataAccessHidden" value="">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Endpoints -->
+                        <div class="form-step" data-step="3">
+                            <div class="form-section">
+                                <h3>Endpoints</h3>
+                                <p class="section-desc">Configure your agent's communication endpoints.</p>
+
+                                <div class="form-group">
+                                    <label for="primaryEndpoint">Primary Endpoint URL *</label>
+                                    <input type="url" id="primaryEndpoint" name="primaryEndpoint" placeholder="https://api.example.com/agent" required>
+                                    <span class="form-hint">The main URL where your agent receives requests</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="healthEndpoint">Health Check URL</label>
+                                    <input type="url" id="healthEndpoint" name="healthEndpoint" placeholder="https://api.example.com/agent/health">
+                                    <span class="form-hint">URL for health check monitoring</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="webhookEndpoint">Webhook URL</label>
+                                    <input type="url" id="webhookEndpoint" name="webhookEndpoint" placeholder="https://api.example.com/agent/webhook">
+                                    <span class="form-hint">URL for receiving webhook notifications</span>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Compliance</h3>
+                                <p class="section-desc">Indicate compliance with data protection regulations.</p>
+
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="gdpr" id="gdpr">
+                                        <span class="checkmark"></span>
+                                        GDPR Compliant
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="ccpa" id="ccpa">
+                                        <span class="checkmark"></span>
+                                        CCPA Compliant
+                                    </label>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="euAiActRisk">EU AI Act Risk Category</label>
+                                    <select id="euAiActRisk" name="euAiActRisk">
+                                        <option value="">Select risk category</option>
+                                        <option value="minimal">Minimal Risk</option>
+                                        <option value="limited">Limited Risk</option>
+                                        <option value="high">High Risk</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Review -->
+                        <div class="form-step" data-step="4">
+                            <div class="form-section">
+                                <h3>Review & Submit</h3>
+                                <p class="section-desc">Review your agent details before registration.</p>
+
+                                <div class="review-card">
+                                    <h4>Basic Information</h4>
+                                    <div class="review-grid">
+                                        <div class="review-item">
+                                            <span class="review-label">Name</span>
+                                            <span class="review-value" id="reviewName">-</span>
+                                        </div>
+                                        <div class="review-item">
+                                            <span class="review-label">Version</span>
+                                            <span class="review-value" id="reviewVersion">-</span>
+                                        </div>
+                                        <div class="review-item full-width">
+                                            <span class="review-label">Description</span>
+                                            <span class="review-value" id="reviewDescription">-</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="review-card">
+                                    <h4>Capabilities</h4>
+                                    <div class="review-grid">
+                                        <div class="review-item">
+                                            <span class="review-label">Protocols</span>
+                                            <span class="review-value" id="reviewProtocols">-</span>
+                                        </div>
+                                        <div class="review-item">
+                                            <span class="review-label">Actions</span>
+                                            <span class="review-value" id="reviewActions">-</span>
+                                        </div>
+                                        <div class="review-item full-width">
+                                            <span class="review-label">Data Access</span>
+                                            <span class="review-value" id="reviewDataAccess">-</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="review-card">
+                                    <h4>Endpoints</h4>
+                                    <div class="review-grid">
+                                        <div class="review-item full-width">
+                                            <span class="review-label">Primary Endpoint</span>
+                                            <span class="review-value code" id="reviewEndpoint">-</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="acceptTerms" id="acceptTerms" required>
+                                        <span class="checkmark"></span>
+                                        I confirm that the information provided is accurate and I agree to the <a href="terms">Terms of Service</a>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Navigation -->
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" id="prevBtn" style="display: none;">
+                                Previous
+                            </button>
+                            <button type="button" class="btn btn-primary" id="nextBtn">
+                                Next
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none;">
+                                Register Agent
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <style>
+        /* Register page specific styles — shared styles in dashboard-components.css */
+
+        /* --- Layout --- */
+        .register-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- Wizard Steps --- */
+        .register-steps {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-2xl);
+            padding: var(--space-lg) var(--space-xl);
+            background: var(--glass-bg, rgba(30, 30, 46, 0.85));
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.10));
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--color-text-tertiary);
+            position: relative;
+            cursor: default;
+            transition: color 0.3s ease;
+        }
+
+        .step-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--color-bg-tertiary);
+            border: 2px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .step-icon svg {
+            width: 22px;
+            height: 22px;
+            transition: all 0.3s ease;
+        }
+
+        .step-icon .check-icon {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            stroke: white;
+        }
+
+        .step-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            transition: color 0.3s ease;
+        }
+
+        .step-num {
+            display: none;
+            font-size: 0.65rem;
+            font-weight: 700;
+            opacity: 0.5;
+        }
+
+        /* Active Step */
+        .step.active { color: var(--color-primary-light); }
+
+        .step.active .step-icon {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(139, 92, 246, 0.15));
+            border-color: var(--color-primary);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.25), 0 0 40px rgba(59, 130, 246, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .step.active .step-icon svg:not(.check-icon) {
+            stroke: var(--color-primary-light);
+            filter: drop-shadow(0 0 4px rgba(59, 130, 246, 0.4));
+        }
+
+        .step.active .step-label {
+            color: var(--color-primary-light);
+            font-weight: 600;
+        }
+
+        /* Completed Step */
+        .step.completed { color: var(--color-success); }
+
+        .step.completed .step-icon {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(52, 211, 153, 0.1));
+            border-color: var(--color-success);
+            box-shadow: 0 0 16px rgba(16, 185, 129, 0.2);
+        }
+
+        .step.completed .step-icon svg:not(.check-icon) {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        .step.completed .step-icon .check-icon {
+            opacity: 1;
+            transform: scale(1);
+            stroke: var(--color-success);
+        }
+
+        .step.completed .step-label {
+            color: var(--color-success);
+        }
+
+        /* Connector Line */
+        .step-connector {
+            flex: 1;
+            height: 2px;
+            background: var(--color-border);
+            margin: 0 var(--space-md);
+            max-width: 80px;
+            min-width: 32px;
+            border-radius: 1px;
+            position: relative;
+            overflow: hidden;
+            align-self: center;
+            margin-bottom: 26px;
+        }
+
+        .step-connector-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--color-success), var(--color-primary));
+            border-radius: 1px;
+            transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Fill connectors for completed steps */
+        .step.completed + .step-connector .step-connector-fill {
+            width: 100%;
+        }
+
+        /* --- Registration Form Structure --- */
+        .register-form {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+        }
+
+        .form-step {
+            display: none;
+            padding: var(--space-xl);
+        }
+
+        .form-step.active { display: block; }
+
+        .form-section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .form-section:last-child { margin-bottom: 0; }
+
+        .form-section h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .section-desc {
+            color: var(--color-text-tertiary);
+            font-size: 0.875rem;
+            margin-bottom: var(--space-lg);
+        }
+
+        /* --- Form Groups (override shared .form-group base) --- */
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-group label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: var(--space-sm);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: var(--space-sm) var(--space-md);
+            background: var(--color-bg-tertiary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            color: var(--color-text);
+            font-size: 0.9375rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .form-hint {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--color-text-tertiary);
+            margin-top: var(--space-xs);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-lg);
+        }
+
+        /* --- Capability Checkbox Cards --- */
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+        }
+
+        .checkbox-card {
+            display: block;
+            padding: var(--space-md);
+            background: var(--color-bg-tertiary);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .checkbox-card:hover { border-color: var(--color-primary); }
+        .checkbox-card input { display: none; }
+        .checkbox-card input:checked + .card-content { color: var(--color-primary-light); }
+
+        .checkbox-card:has(input:checked) {
+            border-color: var(--color-primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .checkbox-card .card-content strong {
+            display: block;
+            font-size: 0.9375rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        .checkbox-card .card-content span {
+            font-size: 0.75rem;
+            color: var(--color-text-tertiary);
+        }
+
+        /* --- Protocol Selector --- */
+        .field-hint {
+            font-size: 0.75rem;
+            color: var(--color-text-tertiary);
+            margin-bottom: var(--space-sm);
+        }
+
+        .protocol-selector { position: relative; }
+
+        .selected-protocols {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+            padding: var(--space-sm);
+            background: var(--color-bg-tertiary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            min-height: 48px;
+            cursor: pointer;
+            transition: border-color var(--transition-fast);
+        }
+
+        .selected-protocols:hover,
+        .selected-protocols:focus-within { border-color: var(--color-primary); }
+
+        .protocol-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: 4px 8px;
+            background: var(--color-primary);
+            color: white;
+            border-radius: var(--radius-sm);
+            font-size: 0.8125rem;
+            font-weight: 500;
+        }
+
+        .protocol-tag button {
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.7);
+            cursor: pointer;
+            font-size: 1rem;
+            line-height: 1;
+            padding: 0;
+            margin-left: 2px;
+        }
+
+        .protocol-tag button:hover { color: white; }
+
+        .protocol-input {
+            flex: 1;
+            min-width: 150px;
+            background: none;
+            border: none;
+            color: var(--color-text-tertiary);
+            font-size: 0.875rem;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .protocol-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            margin-top: var(--space-xs);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            z-index: 100;
+            max-height: 400px;
+            overflow: hidden;
+        }
+
+        .protocol-dropdown.show { display: block; }
+
+        .protocol-search {
+            padding: var(--space-sm);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .protocol-search input {
+            width: 100%;
+            padding: var(--space-sm);
+            background: var(--color-bg-tertiary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            color: var(--color-text);
+            font-size: 0.875rem;
+        }
+
+        .protocol-search input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .protocol-list {
+            max-height: 340px;
+            overflow-y: auto;
+        }
+
+        .protocol-category {
+            padding: var(--space-sm) var(--space-md);
+            font-size: 0.6875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-tertiary);
+            background: var(--color-bg-tertiary);
+            border-top: 1px solid var(--color-border);
+            position: sticky;
+            top: 0;
+        }
+
+        .protocol-category:first-child { border-top: none; }
+
+        .protocol-option {
+            display: flex;
+            flex-direction: column;
+            padding: var(--space-sm) var(--space-md);
+            cursor: pointer;
+            transition: background var(--transition-fast);
+            position: relative;
+        }
+
+        .protocol-option:hover { background: var(--color-bg-tertiary); }
+        .protocol-option.selected { background: rgba(99, 102, 241, 0.1); }
+        .protocol-option.selected .protocol-name { color: var(--color-primary-light); }
+
+        .protocol-option.selected::after {
+            content: '\2713';
+            position: absolute;
+            right: var(--space-md);
+            color: var(--color-primary);
+        }
+
+        .protocol-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .protocol-desc {
+            font-size: 0.75rem;
+            color: var(--color-text-tertiary);
+            margin-top: 2px;
+        }
+
+        .protocol-option.hidden { display: none; }
+
+        /* --- Action Selector --- */
+        .action-selector { position: relative; }
+
+        .selected-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+            padding: var(--space-sm);
+            background: var(--color-bg-tertiary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            min-height: 48px;
+            cursor: pointer;
+            transition: border-color var(--transition-fast);
+        }
+
+        .selected-actions:hover,
+        .selected-actions:focus-within { border-color: var(--color-primary); }
+
+        .action-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 0.8125rem;
+            font-weight: 500;
+        }
+
+        .action-tag.low { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+        .action-tag.medium { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+        .action-tag.high { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+        .action-tag.critical { background: rgba(139, 92, 246, 0.2); color: #8b5cf6; }
+
+        .action-tag button {
+            background: none;
+            border: none;
+            color: inherit;
+            opacity: 0.7;
+            cursor: pointer;
+            font-size: 1rem;
+            line-height: 1;
+            padding: 0;
+            margin-left: 2px;
+        }
+
+        .action-tag button:hover { opacity: 1; }
+
+        .action-input {
+            flex: 1;
+            min-width: 150px;
+            background: none;
+            border: none;
+            color: var(--color-text-tertiary);
+            font-size: 0.875rem;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .action-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            margin-top: var(--space-xs);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            z-index: 100;
+            max-height: 400px;
+            overflow: hidden;
+        }
+
+        .action-dropdown.show { display: block; }
+
+        .action-search {
+            padding: var(--space-sm);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .action-search input {
+            width: 100%;
+            padding: var(--space-sm);
+            background: var(--color-bg-tertiary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            color: var(--color-text);
+            font-size: 0.875rem;
+        }
+
+        .action-search input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .action-list {
+            max-height: 340px;
+            overflow-y: auto;
+        }
+
+        .action-category {
+            padding: var(--space-sm) var(--space-md);
+            font-size: 0.6875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-tertiary);
+            background: var(--color-bg-tertiary);
+            border-top: 1px solid var(--color-border);
+            position: sticky;
+            top: 0;
+        }
+
+        .action-category:first-child { border-top: none; }
+
+        .action-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-sm) var(--space-md);
+            cursor: pointer;
+            transition: background var(--transition-fast);
+        }
+
+        .action-option:hover { background: var(--color-bg-tertiary); }
+        .action-option.selected { background: rgba(99, 102, 241, 0.1); }
+        .action-option.selected .action-name { color: var(--color-primary-light); }
+        .action-option.hidden { display: none; }
+
+        .action-info { display: flex; flex-direction: column; }
+
+        .action-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-text);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .action-desc {
+            font-size: 0.75rem;
+            color: var(--color-text-tertiary);
+            margin-top: 2px;
+        }
+
+        /* --- Risk Badges --- */
+        .risk-badge {
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 0.6875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .risk-badge.low { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+        .risk-badge.medium { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+        .risk-badge.high { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+        .risk-badge.critical { background: rgba(139, 92, 246, 0.2); color: #8b5cf6; }
+
+        /* --- Data Access Selector --- */
+        .data-access-selector { position: relative; }
+
+        .selected-data-access {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+            padding: var(--space-sm);
+            background: var(--color-bg-tertiary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            min-height: 48px;
+            cursor: pointer;
+            transition: border-color var(--transition-fast);
+        }
+
+        .selected-data-access:hover,
+        .selected-data-access:focus-within { border-color: var(--color-primary); }
+
+        .data-access-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 0.8125rem;
+            font-weight: 500;
+        }
+
+        .data-access-tag.low { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+        .data-access-tag.medium { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+        .data-access-tag.high { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+        .data-access-tag.critical { background: rgba(139, 92, 246, 0.2); color: #8b5cf6; }
+
+        .data-access-tag button {
+            background: none;
+            border: none;
+            color: inherit;
+            opacity: 0.7;
+            cursor: pointer;
+            font-size: 1rem;
+            line-height: 1;
+            padding: 0;
+            margin-left: 2px;
+        }
+
+        .data-access-tag button:hover { opacity: 1; }
+
+        .data-access-input {
+            flex: 1;
+            min-width: 150px;
+            background: none;
+            border: none;
+            color: var(--color-text-tertiary);
+            font-size: 0.875rem;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .data-access-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            margin-top: var(--space-xs);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            z-index: 100;
+            max-height: 400px;
+            overflow: hidden;
+        }
+
+        .data-access-dropdown.show { display: block; }
+
+        .data-access-search {
+            padding: var(--space-sm);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .data-access-search input {
+            width: 100%;
+            padding: var(--space-sm);
+            background: var(--color-bg-tertiary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            color: var(--color-text);
+            font-size: 0.875rem;
+        }
+
+        .data-access-search input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .data-access-list {
+            max-height: 340px;
+            overflow-y: auto;
+        }
+
+        .data-access-category {
+            padding: var(--space-sm) var(--space-md);
+            font-size: 0.6875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-tertiary);
+            background: var(--color-bg-tertiary);
+            border-top: 1px solid var(--color-border);
+            position: sticky;
+            top: 0;
+        }
+
+        .data-access-category:first-child { border-top: none; }
+
+        .data-access-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-sm) var(--space-md);
+            cursor: pointer;
+            transition: background var(--transition-fast);
+        }
+
+        .data-access-option:hover { background: var(--color-bg-tertiary); }
+        .data-access-option.selected { background: rgba(99, 102, 241, 0.1); }
+        .data-access-option.selected .data-access-name { color: var(--color-primary-light); }
+        .data-access-option.hidden { display: none; }
+
+        .data-access-info { display: flex; flex-direction: column; }
+
+        .data-access-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-text);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .data-access-desc {
+            font-size: 0.75rem;
+            color: var(--color-text-tertiary);
+            margin-top: 2px;
+        }
+
+        /* --- Sensitivity Badges --- */
+        .sensitivity-badge {
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 0.6875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .sensitivity-badge.low { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+        .sensitivity-badge.medium { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+        .sensitivity-badge.high { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+        .sensitivity-badge.critical { background: rgba(139, 92, 246, 0.2); color: #8b5cf6; }
+
+        /* --- Buttons & Checkboxes --- */
+        .btn-icon {
+            padding: var(--space-sm);
+            background: none;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            color: var(--color-text-tertiary);
+            cursor: pointer;
+        }
+
+        .btn-icon:hover {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: var(--color-error);
+            color: var(--color-error);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            cursor: pointer;
+        }
+
+        .checkbox-label input[type="checkbox"] { width: auto; }
+
+        /* --- Review Cards (Step 4) --- */
+        .review-card {
+            padding: var(--space-lg);
+            background: var(--color-bg-tertiary);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-lg);
+        }
+
+        .review-card h4 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: var(--space-md);
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+        }
+
+        .review-item {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        .review-item.full-width { grid-column: span 2; }
+
+        .review-label {
+            font-size: 0.75rem;
+            color: var(--color-text-tertiary);
+        }
+
+        .review-value { font-weight: 500; }
+
+        .review-value.code {
+            font-family: var(--font-mono);
+            font-size: 0.8125rem;
+            word-break: break-all;
+        }
+
+        /* --- Form Actions Footer --- */
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--space-lg);
+            border-top: 1px solid var(--color-border);
+            background: var(--color-bg-tertiary);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .register-steps {
+                flex-wrap: wrap;
+                gap: var(--space-sm);
+                padding: var(--space-md);
+            }
+
+            .step-connector { display: none; }
+            .step-label { display: none; }
+            .step-num { display: block; }
+
+            .step-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 12px;
+            }
+            .step-icon svg { width: 18px; height: 18px; }
+
+            .checkbox-grid,
+            .form-row,
+            .review-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .review-item.full-width { grid-column: span 1; }
+        }
+    </style>
+
+    <script src="../js/dashboard-modal.js?v=1"></script>
+    <script src="../js/dashboard-theme.js?v=1"></script>
+    <script src="../js/dashboard-sidebar.js?v=1"></script>
+    <script src="../js/dashboard-search.js?v=1"></script>
+    <script src="../js/api.js?v=21"></script>
+    <script src="../js/dashboard.js?v=19"></script>
+    <script src="../js/session-timeout.js?v=2"></script>
+    <script src="../js/dashboard-register.js?v=1"></script>
+    <script src="../js/dashboard-charts.js?v=5"></script>
+</body>
+</html>

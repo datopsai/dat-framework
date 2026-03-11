@@ -1,0 +1,88 @@
+[
+  {
+    "type": "function",
+    "name": "registerAgent",
+    "inputs": [
+      { "name": "agentId", "type": "bytes32" },
+      { "name": "trustScore", "type": "uint256" }
+    ],
+    "outputs": [
+      { "name": "tokenId", "type": "uint256" }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "updateScore",
+    "inputs": [
+      { "name": "agentId", "type": "bytes32" },
+      { "name": "trustScore", "type": "uint256" },
+      { "name": "pillarScores", "type": "uint256[4]" }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "batchUpdateScores",
+    "inputs": [
+      { "name": "agentIds", "type": "bytes32[]" },
+      { "name": "scores", "type": "uint256[]" }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "getScore",
+    "inputs": [
+      { "name": "agentId", "type": "bytes32" }
+    ],
+    "outputs": [
+      { "name": "trustScore", "type": "uint256" },
+      { "name": "lastUpdated", "type": "uint256" }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getAgent",
+    "inputs": [
+      { "name": "agentId", "type": "bytes32" }
+    ],
+    "outputs": [
+      { "name": "tokenId", "type": "uint256" },
+      { "name": "trustScore", "type": "uint256" },
+      { "name": "registered", "type": "bool" },
+      { "name": "lastUpdated", "type": "uint256" }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "event",
+    "name": "AgentRegistered",
+    "inputs": [
+      { "name": "agentId", "type": "bytes32", "indexed": true },
+      { "name": "tokenId", "type": "uint256", "indexed": false },
+      { "name": "trustScore", "type": "uint256", "indexed": false }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "ScoreUpdated",
+    "inputs": [
+      { "name": "agentId", "type": "bytes32", "indexed": true },
+      { "name": "trustScore", "type": "uint256", "indexed": false },
+      { "name": "timestamp", "type": "uint256", "indexed": false }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "BatchUpdated",
+    "inputs": [
+      { "name": "batchId", "type": "bytes32", "indexed": true },
+      { "name": "count", "type": "uint256", "indexed": false },
+      { "name": "timestamp", "type": "uint256", "indexed": false }
+    ]
+  }
+]

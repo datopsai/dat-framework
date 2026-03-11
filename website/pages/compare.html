@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="See how DAT Platform compares to other AI agent platforms like Agentgateway, TrueFoundry, Azure API Center, and LiteLLM.">
+    <meta property="og:title" content="Compare DAT Platform — AI Agent Trust Infrastructure">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://www.datops.ai/images/og-card.png?v=2">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://www.datops.ai/images/og-card.png?v=2">
+    <title>Compare - DAT Platform vs Other AI Agent Platforms</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <link rel="stylesheet" href="../css/style.css?v=24">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Compare Page Styles */
+        .compare-hero {
+            padding: 8rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .compare-hero .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+        }
+
+        .compare-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .compare-hero h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .compare-hero .lead {
+            font-size: 1.25rem;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Core Difference Section */
+        .core-difference {
+            padding: 5rem 0;
+            background: var(--color-surface);
+        }
+
+        .difference-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .difference-visual {
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+        }
+
+        .analogy-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .analogy-card {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+        }
+
+        .analogy-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .analogy-icon.others {
+            background: rgba(156, 163, 175, 0.1);
+            color: #9ca3af;
+        }
+
+        .analogy-icon.dat {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--color-primary-light);
+        }
+
+        .analogy-icon svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .analogy-content h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .analogy-content p {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+
+        .difference-text h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .difference-text p {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-box {
+            padding: 1.5rem;
+            background: rgba(99, 102, 241, 0.05);
+            border-left: 4px solid var(--color-primary);
+            border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+        }
+
+        .highlight-box p {
+            color: var(--color-text);
+            font-weight: 500;
+            margin: 0;
+            font-style: italic;
+        }
+
+        /* Comparison Table Section */
+        .comparison-section {
+            padding: 5rem 0;
+        }
+
+        .comparison-section .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        .comparison-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .comparison-section .section-desc {
+            color: var(--color-text-secondary);
+        }
+
+        .comparison-table-wrapper {
+            overflow-x: auto;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            background: var(--color-surface);
+        }
+
+        .comparison-table {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .comparison-table th {
+            background: var(--color-bg-tertiary);
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--color-text);
+        }
+
+        .comparison-table th:first-child {
+            border-radius: var(--radius-xl) 0 0 0;
+        }
+
+        .comparison-table th:last-child {
+            border-radius: 0 var(--radius-xl) 0 0;
+        }
+
+        .comparison-table th.dat-col {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:hover td {
+            background: var(--color-bg-tertiary);
+        }
+
+        .comparison-table td:first-child {
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .comparison-table td {
+            color: var(--color-text-secondary);
+            font-size: 0.9375rem;
+        }
+
+        .comparison-table td.dat-col {
+            background: rgba(99, 102, 241, 0.03);
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        .check-icon {
+            color: var(--color-success);
+        }
+
+        .x-icon {
+            color: var(--color-text-tertiary);
+        }
+
+        .partial-icon {
+            color: var(--color-warning);
+        }
+
+        /* Competitor Cards Section */
+        .competitors-section {
+            padding: 5rem 0;
+            background: var(--color-surface);
+        }
+
+        .competitors-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .competitor-card {
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            transition: all var(--transition-base);
+        }
+
+        .competitor-card:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+
+        .competitor-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .competitor-logo {
+            width: 48px;
+            height: 48px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--color-text-secondary);
+        }
+
+        .competitor-header h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .competitor-header span {
+            font-size: 0.8125rem;
+            color: var(--color-text-tertiary);
+        }
+
+        .competitor-desc {
+            color: var(--color-text-secondary);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .competitor-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .comp-column {
+            padding: 1rem;
+            border-radius: var(--radius-lg);
+            font-size: 0.8125rem;
+        }
+
+        .comp-column.them {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+        }
+
+        .comp-column.dat {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .comp-column h5 {
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-tertiary);
+            margin-bottom: 0.5rem;
+        }
+
+        .comp-column.dat h5 {
+            color: var(--color-primary-light);
+        }
+
+        .comp-column p {
+            color: var(--color-text-secondary);
+            line-height: 1.5;
+        }
+
+        .comp-column.dat p {
+            color: var(--color-text);
+        }
+
+        /* Architecture Section */
+        .architecture-section {
+            padding: 5rem 0;
+        }
+
+        .architecture-diagram {
+            max-width: 800px;
+            margin: 3rem auto 0;
+        }
+
+        .arch-layer {
+            padding: 1.5rem 2rem;
+            border: 1px solid var(--color-border);
+            text-align: center;
+            margin-bottom: -1px;
+        }
+
+        .arch-layer:first-child {
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        }
+
+        .arch-layer:last-child {
+            border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+        }
+
+        .arch-layer h4 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .arch-layer p {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+
+        .arch-layer.app {
+            background: var(--color-surface);
+        }
+
+        .arch-layer.gateway {
+            background: var(--color-bg-tertiary);
+        }
+
+        .arch-layer.dat {
+            background: var(--gradient-primary);
+            border-color: var(--color-primary);
+        }
+
+        .arch-layer.dat h4,
+        .arch-layer.dat p {
+            color: white;
+        }
+
+        .arch-layer.infra {
+            background: var(--color-surface);
+        }
+
+        /* Unique Features Section */
+        .unique-section {
+            padding: 5rem 0;
+            background: var(--color-surface);
+        }
+
+        .unique-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .unique-card {
+            padding: 2rem;
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+        }
+
+        .unique-card .icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--color-primary-light);
+        }
+
+        .unique-card .icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .unique-card h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .unique-card p {
+            color: var(--color-text-secondary);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .compare-cta {
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .compare-cta h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .compare-cta p {
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .difference-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .competitors-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .unique-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .competitor-comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <!-- Header: Two-layer Okta-style -->
+    <header class="site-header">
+        <!-- Layer 1: Utility Bar -->
+        <div class="utility-bar">
+            <div class="container">
+                <div class="utility-left">
+                    <span class="utility-announcement">
+                        DAT Agent is live — multi-agent fleet across Teams, Slack & Telegram.
+                        <a href="/#dat-agent">Learn more &rarr;</a>
+                    </span>
+                </div>
+                <div class="utility-right">
+                    <a href="docs" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Docs
+                    </a>
+                    <a href="login" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Layer 2: Floating Pill Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-pill">
+                    <a href="/" class="logo">
+                        <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <ul class="nav-links">
+                        <li class="has-dropdown">
+                            <a href="/#features">Platform</a>
+                            <div class="mega-dropdown cols-3">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Trust &amp; Identity</h4>
+                                        <a href="/pages/features/trust-scoring">Trust Score System</a>
+                                        <a href="/pages/features/decentralized-identity">Decentralized Identity (DID)</a>
+                                        <a href="/pages/features/zk-identity">ZK-Identity Proofs <span class="badge">New</span></a>
+                                        <a href="/pages/features/scoped-authorization">Scoped Authorization</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Security &amp; Compliance</h4>
+                                        <a href="/pages/features/egress-dlp">Egress DLP</a>
+                                        <a href="/pages/features/anomaly-detection">ML Anomaly Detection</a>
+                                        <a href="/pages/features/audit-trail">Audit Trail</a>
+                                        <a href="/pages/features/cognitive-security">Cognitive Security <span class="badge">New</span></a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Agent Runtime</h4>
+                                        <a href="/pages/features/dynamic-scoping">Dynamic Scoping</a>
+                                        <a href="/pages/features/multi-agent-delegation">Multi-Agent Delegation <span class="badge">New</span></a>
+                                        <a href="/pages/features/proactive-monitoring">Proactive Monitoring <span class="badge">New</span></a>
+                                        <a href="/pages/features/skill-builder">Custom Skill Builder <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/#use-cases">Solutions</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Use Cases</h4>
+                                        <a href="/pages/features/personal-ai">Personal AI Assistant</a>
+                                        <a href="/pages/features/financial-agents">Financial Agents</a>
+                                        <a href="/pages/features/healthcare-ai">Healthcare AI</a>
+                                        <a href="/pages/features/enterprise-automation">Enterprise Automation</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Integrations</h4>
+                                        <a href="/pages/features/okta-integration">Okta Integration</a>
+                                        <a href="/pages/features/erc8004-bridge">ERC-8004 Bridge <span class="badge">New</span></a>
+                                        <a href="/pages/features/x402-payments">x402 Payments <span class="badge">New</span></a>
+                                        <a href="/pages/features/mcp-tool-servers">MCP Tool Servers <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/pages/docs">Developers</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Resources</h4>
+                                        <a href="/pages/docs">Documentation</a>
+                                        <a href="/pages/features/taas-api">API Reference (TaaS)</a>
+                                        <a href="/#demos">Live Demos</a>
+                                        <a href="/pages/features/sdk">SDK (JS / Python)</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Open Source</h4>
+                                        <a href="https://github.com/datopsai/dat-framework" target="_blank" rel="noopener">GitHub</a>
+                                        <a href="/pages/compare">Compare Platforms</a>
+                                        <a href="/#architecture">Architecture</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="/pages/registry">Trust Registry</a></li>
+                        <li><a href="/pages/enterprise">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="nav-actions">
+                    <a href="/pages/signup" class="btn btn-primary nav-cta">Get Started Free</a>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="compare-hero">
+        <div class="hero-bg">
+            <div class="grid-pattern"></div>
+            <div class="gradient-orb orb-1"></div>
+        </div>
+        <div class="container">
+            <div class="compare-hero-content">
+                <span class="section-label">Competitive Analysis</span>
+                <h1>How DAT Compares to <span class="gradient-text">Other Platforms</span></h1>
+                <p class="lead">
+                    While other platforms focus on connectivity and routing, DAT provides the foundational
+                    identity and trust layer that makes autonomous agent interactions safe and verifiable.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Difference Section -->
+    <section class="core-difference">
+        <div class="container">
+            <div class="difference-grid">
+                <div class="difference-visual">
+                    <div class="analogy-cards">
+                        <div class="analogy-card">
+                            <div class="analogy-icon others">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                            </div>
+                            <div class="analogy-content">
+                                <h4>Other Platforms = Telephone Network</h4>
+                                <p>They connect calls and route traffic, but don't verify who's on the other end</p>
+                            </div>
+                        </div>
+                        <div class="analogy-card">
+                            <div class="analogy-icon dat">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="14" rx="2"/>
+                                    <circle cx="9" cy="10" r="2"/>
+                                    <path d="M15 8h2"/>
+                                    <path d="M15 12h2"/>
+                                    <path d="M7 16h10"/>
+                                </svg>
+                            </div>
+                            <div class="analogy-content">
+                                <h4>DAT = Passport & Identity System</h4>
+                                <p>We verify who agents are and whether they can be trusted</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="difference-text">
+                    <span class="section-label">The Key Differentiator</span>
+                    <h2>Identity vs. Connectivity</h2>
+                    <p>
+                        Most AI agent platforms focus on <strong>how agents connect and communicate</strong> —
+                        routing traffic, managing protocols, and tracking API costs. These are essential
+                        infrastructure capabilities.
+                    </p>
+                    <p>
+                        DAT focuses on something different: <strong>who agents are and whether they can be trusted</strong>.
+                        We provide decentralized identity, verifiable credentials, and dynamic trust scoring —
+                        the foundational layer that makes agent interactions accountable.
+                    </p>
+                    <div class="highlight-box">
+                        <p>"The other platforms help your agents communicate. DAT helps you know who your agents really are."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table Section -->
+    <section class="comparison-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Feature Comparison</span>
+                <h2>What Each Platform Solves</h2>
+                <p class="section-desc">See how DAT's identity-first approach differs from connectivity-focused platforms</p>
+            </div>
+            <div class="comparison-table-wrapper">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Capability</th>
+                            <th>Agentgateway</th>
+                            <th>TrueFoundry</th>
+                            <th>Azure API Center</th>
+                            <th>LiteLLM</th>
+                            <th class="dat-col">DAT Platform</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Route agent traffic</td>
+                            <td><span class="check-icon">✓</span> Core focus</td>
+                            <td><span class="check-icon">✓</span> Core focus</td>
+                            <td><span class="check-icon">✓</span> Supported</td>
+                            <td><span class="check-icon">✓</span> Core focus</td>
+                            <td class="dat-col"><span class="x-icon">—</span> Not our focus</td>
+                        </tr>
+                        <tr>
+                            <td>Track API costs</td>
+                            <td><span class="partial-icon">◐</span> Limited</td>
+                            <td><span class="check-icon">✓</span> Supported</td>
+                            <td><span class="check-icon">✓</span> Supported</td>
+                            <td><span class="check-icon">✓</span> Core focus</td>
+                            <td class="dat-col"><span class="x-icon">—</span> Not our focus</td>
+                        </tr>
+                        <tr>
+                            <td>Decentralized identity (DIDs)</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Centralized only</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Core focus</td>
+                        </tr>
+                        <tr>
+                            <td>Dynamic trust scoring</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Core focus</td>
+                        </tr>
+                        <tr>
+                            <td>Verifiable credentials</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="partial-icon">◐</span> Metadata only</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Core focus</td>
+                        </tr>
+                        <tr>
+                            <td>Cross-platform identity</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Platform-locked</td>
+                            <td><span class="x-icon">✗</span> Azure-only</td>
+                            <td><span class="x-icon">✗</span> API keys only</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Works anywhere</td>
+                        </tr>
+                        <tr>
+                            <td>Behavioral reputation tracking</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Usage only</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Core focus</td>
+                        </tr>
+                        <tr>
+                            <td>Anti-farming &amp; trust gaming protection</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Velocity caps, maturity, diversity</td>
+                        </tr>
+                        <tr>
+                            <td>Regulatory compliance ready</td>
+                            <td><span class="partial-icon">◐</span> Security only</td>
+                            <td><span class="partial-icon">◐</span> Audit logs</td>
+                            <td><span class="partial-icon">◐</span> Azure compliance</td>
+                            <td><span class="x-icon">✗</span> Limited</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Built for AI Act</td>
+                        </tr>
+                        <tr>
+                            <td>Zero-knowledge proof verification</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Privacy-preserving proofs</td>
+                        </tr>
+                        <tr>
+                            <td>TEE attestation &amp; secure enclaves</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Hardware-backed trust</td>
+                        </tr>
+                        <tr>
+                            <td>Decentralized verification network</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Multi-node consensus</td>
+                        </tr>
+                        <tr>
+                            <td>Escrow &amp; bond management</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Stake &amp; slash mechanics</td>
+                        </tr>
+                        <tr>
+                            <td>On-chain reputation (ERC-8004)</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Ethereum bridge (live on Sepolia)</td>
+                        </tr>
+                        <tr>
+                            <td>Public trust API (TaaS)</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> API key-authenticated trust queries</td>
+                        </tr>
+                        <tr>
+                            <td>Omnichannel messaging (Telegram/Slack/Teams/WhatsApp)</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="partial-icon">◐</span> Teams only</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> All 4 with streaming &amp; HITL</td>
+                        </tr>
+                        <tr>
+                            <td>Compound skill pipelines (33+)</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Deterministic data pipelines</td>
+                        </tr>
+                        <tr>
+                            <td>Runtime skill builder (custom tools)</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> JSON DSL + WASM sandbox</td>
+                        </tr>
+                        <tr>
+                            <td>Agent marketplace &amp; negotiation</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="partial-icon">◐</span> Catalog only</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Discovery, pricing, negotiation</td>
+                        </tr>
+                        <tr>
+                            <td>DLP &amp; cognitive security</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="partial-icon">◐</span> Basic PII</td>
+                            <td><span class="partial-icon">◐</span> Azure DLP</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> PII redaction + prompt injection defense</td>
+                        </tr>
+                        <tr>
+                            <td>SIEM webhook export</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="partial-icon">◐</span> Logs only</td>
+                            <td><span class="check-icon">✓</span> Azure Sentinel</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Ed25519 signed, 7 event categories</td>
+                        </tr>
+                        <tr>
+                            <td>Multi-sig HITL approvals</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Role-based multi-sig with veto</td>
+                        </tr>
+                        <tr>
+                            <td>LLM cost budgets (Token FinOps)</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="partial-icon">◐</span> Basic tracking</td>
+                            <td><span class="partial-icon">◐</span> Azure Cost Mgmt</td>
+                            <td><span class="partial-icon">◐</span> Spend tracking</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Per-org budgets with hard limits &amp; alerts</td>
+                        </tr>
+                        <tr>
+                            <td>Compliance reports (SOC2/GDPR/EU AI Act)</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="partial-icon">◐</span> Azure compliance</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Auto-generated with PDF/CSV export</td>
+                        </tr>
+                        <tr>
+                            <td>Shadow agent detection</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Rogue MCP detection with risk scoring</td>
+                        </tr>
+                        <tr>
+                            <td>Public trust registry</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Ranked leaderboard with embeddable badges</td>
+                        </tr>
+                        <tr>
+                            <td>Proactive monitoring (autonomous sentinel)</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="partial-icon">◐</span> Health checks</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td><span class="x-icon">✗</span> Not supported</td>
+                            <td class="dat-col"><span class="check-icon">✓</span> Health, scrape, API, email with push alerts</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competitor Cards Section -->
+    <section class="competitors-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Detailed Comparison</span>
+                <h2>Platform-by-Platform Analysis</h2>
+                <p class="section-desc">Understand what each platform does well and how DAT complements them</p>
+            </div>
+            <div class="competitors-grid">
+                <!-- Agentgateway -->
+                <div class="competitor-card">
+                    <div class="competitor-header">
+                        <div class="competitor-logo">AG</div>
+                        <div>
+                            <h3>Agentgateway (Solo.io)</h3>
+                            <span>Linux Foundation Project</span>
+                        </div>
+                    </div>
+                    <p class="competitor-desc">
+                        Open-source data plane for agent connectivity using MCP and A2A protocols.
+                        Excellent for traffic routing, load balancing, and tool server security with
+                        300x better memory utilization than alternatives.
+                    </p>
+                    <div class="competitor-comparison">
+                        <div class="comp-column them">
+                            <h5>Agentgateway Focus</h5>
+                            <p>How agents communicate — protocol routing, tool sandboxing, traffic governance</p>
+                        </div>
+                        <div class="comp-column dat">
+                            <h5>DAT Focus</h5>
+                            <p>Who agents are — DIDs, trust scores, verifiable credentials, reputation</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TrueFoundry -->
+                <div class="competitor-card">
+                    <div class="competitor-header">
+                        <div class="competitor-logo">TF</div>
+                        <div>
+                            <h3>TrueFoundry</h3>
+                            <span>Enterprise AI Gateway</span>
+                        </div>
+                    </div>
+                    <p class="competitor-desc">
+                        Enterprise-grade gateway for multi-agent systems with centralized MCP server registry,
+                        PAT/VAT token authentication, and stateful protocol handling. Strong control plane
+                        for observability and access management.
+                    </p>
+                    <div class="competitor-comparison">
+                        <div class="comp-column them">
+                            <h5>TrueFoundry Focus</h5>
+                            <p>Access control — who can use which tools, token-based auth, session management</p>
+                        </div>
+                        <div class="comp-column dat">
+                            <h5>DAT Focus</h5>
+                            <p>Trust assessment — should you trust this agent based on its history and reputation?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Azure API Center -->
+                <div class="competitor-card">
+                    <div class="competitor-header">
+                        <div class="competitor-logo">Az</div>
+                        <div>
+                            <h3>Azure API Center</h3>
+                            <span>Microsoft Azure</span>
+                        </div>
+                    </div>
+                    <p class="competitor-desc">
+                        Centralized API and agent catalog with A2A registration, MCP server registry,
+                        and deep Azure/Entra integration. Enterprise compliance features and unified
+                        developer portal within the Microsoft ecosystem.
+                    </p>
+                    <div class="competitor-comparison">
+                        <div class="comp-column them">
+                            <h5>Azure Focus</h5>
+                            <p>Azure ecosystem — Entra identity, platform governance, Microsoft integration</p>
+                        </div>
+                        <div class="comp-column dat">
+                            <h5>DAT Focus</h5>
+                            <p>Platform-agnostic — DIDs work across Azure, AWS, GCP, and independent systems</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LiteLLM -->
+                <div class="competitor-card">
+                    <div class="competitor-header">
+                        <div class="competitor-logo">LL</div>
+                        <div>
+                            <h3>LiteLLM</h3>
+                            <span>LLM API Gateway</span>
+                        </div>
+                    </div>
+                    <p class="competitor-desc">
+                        Unified gateway for 100+ LLM providers with virtual keys, cost tracking,
+                        and budget management. Excellent for standardizing LLM API calls and
+                        tracking spend per project or user.
+                    </p>
+                    <div class="competitor-comparison">
+                        <div class="comp-column them">
+                            <h5>LiteLLM Focus</h5>
+                            <p>LLM abstraction — provider switching, cost tracking, virtual API keys</p>
+                        </div>
+                        <div class="comp-column dat">
+                            <h5>DAT Focus</h5>
+                            <p>Agent identity — if a key is stolen, DAT can detect impersonation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section class="architecture-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Architecture</span>
+                <h2>Where DAT Fits in the Stack</h2>
+                <p class="section-desc">DAT sits below the gateway layer, providing the identity foundation that gateways can use for trust decisions</p>
+            </div>
+            <div class="architecture-diagram">
+                <div class="arch-layer app">
+                    <h4>Application Layer</h4>
+                    <p>AI Agents, Chatbots, Autonomous Systems</p>
+                </div>
+                <div class="arch-layer gateway">
+                    <h4>Gateway Layer</h4>
+                    <p>Agentgateway • TrueFoundry • Azure API Center • LiteLLM</p>
+                </div>
+                <div class="arch-layer dat">
+                    <h4>★ Identity &amp; Trust Layer (DAT) ★</h4>
+                    <p>DIDs • Trust Scores • Verifiable Credentials • ERC-8004 Bridge • TaaS API • 11 MCP Servers • 33 Compound Skills • Marketplace • Egress DLP • Token FinOps • Telegram/Slack/Teams/WhatsApp</p>
+                </div>
+                <div class="arch-layer infra">
+                    <h4>Infrastructure Layer</h4>
+                    <p>Cloud, Networks, Storage, Compute</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Unique Features Section -->
+    <section class="unique-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">What Makes Us Different</span>
+                <h2>DAT's Unique Capabilities</h2>
+                <p class="section-desc">Features that no other platform provides</p>
+            </div>
+            <div class="unique-grid">
+                <div class="unique-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3>Decentralized Identity</h3>
+                    <p>DIDs are self-sovereign, cryptographically verifiable, and portable across any system — not controlled by any platform vendor.</p>
+                </div>
+                <div class="unique-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <h3>Verifiable Credentials</h3>
+                    <p>Agents accumulate tamper-proof credentials proving certifications, compliance status, and third-party attestations.</p>
+                </div>
+                <div class="unique-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                    </div>
+                    <h3>Dynamic Trust Scoring</h3>
+                    <p>Real-time trust with anti-farming: velocity caps, maturity gating, diversity weighting, glass floor penalties, and diminishing returns.</p>
+                </div>
+                <div class="unique-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </div>
+                    <h3>Cross-Platform Portability</h3>
+                    <p>An agent's identity and reputation follows it across different AI platforms, organizations, and cloud providers.</p>
+                </div>
+                <div class="unique-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                        </svg>
+                    </div>
+                    <h3>Regulatory Compliance</h3>
+                    <p>Built for upcoming AI regulations like the EU AI Act with audit trails, accountability tracking, and disclosure support.</p>
+                </div>
+                <div class="unique-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="7" cy="7" r="3"/>
+                            <circle cx="17" cy="7" r="3"/>
+                            <circle cx="12" cy="17" r="3"/>
+                            <line x1="9.5" y1="8.5" x2="10.5" y2="15"/>
+                            <line x1="14.5" y1="8.5" x2="13.5" y2="15"/>
+                            <line x1="10" y1="7" x2="14" y2="7"/>
+                        </svg>
+                    </div>
+                    <h3>Multi-Agent Fleet</h3>
+                    <p>Parallel delegation to specialist agents with trust attenuation. Orchestrator auto-routes tasks to Scout, Herald, and custom fleet agents.</p>
+                </div>
+                <div class="unique-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                            <path d="M8 12h0"/>
+                            <path d="M16 12h0"/>
+                        </svg>
+                    </div>
+                    <h3>Zero-Knowledge Proofs</h3>
+                    <p>Agents can prove claims about their identity or capabilities without revealing sensitive underlying data — privacy-preserving verification at scale.</p>
+                </div>
+                <div class="unique-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <line x1="8" y1="11" x2="16" y2="11"/>
+                            <line x1="8" y1="15" x2="14" y2="15"/>
+                        </svg>
+                    </div>
+                    <h3>Egress DLP &amp; Cognitive Security</h3>
+                    <p>Per-org PII redaction with 7 categories and Luhn validation, plus 5-category prompt injection defense with XML envelope isolation.</p>
+                </div>
+                <div class="unique-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="5" r="3"/>
+                            <circle cx="5" cy="19" r="3"/>
+                            <circle cx="19" cy="19" r="3"/>
+                            <line x1="12" y1="8" x2="5" y2="16"/>
+                            <line x1="12" y1="8" x2="19" y2="16"/>
+                            <line x1="5" y1="19" x2="19" y2="19"/>
+                        </svg>
+                    </div>
+                    <h3>Decentralized Verification</h3>
+                    <p>Multi-node verification network (DVN) ensures no single point of failure. Agent claims are validated through distributed consensus across independent nodes.</p>
+                </div>
+                <div class="unique-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3>Escrow &amp; Bond Management</h3>
+                    <p>Economic accountability through stake-and-slash mechanics. Agents post bonds that can be slashed for misbehavior — real financial consequences enforce trust.</p>
+                </div>
+                <div class="unique-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                            <path d="M1 10h22"/>
+                            <path d="M12 4v16"/>
+                        </svg>
+                    </div>
+                    <h3>On-Chain Reputation (ERC-8004)</h3>
+                    <p>Trust scores are bridged to Ethereum via ERC-8004 reputation registry — permanent, verifiable, on-chain reputation that any smart contract or dApp can query.</p>
+                </div>
+                <div class="unique-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0110 0v4"/>
+                        </svg>
+                    </div>
+                    <h3>Trust as a Service (TaaS)</h3>
+                    <p>Public REST API for external platforms to query trust scores with API key authentication, rate limiting, and tiered quotas — a credit bureau for AI agents.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="compare-cta">
+        <div class="container">
+            <h2>Ready to Add Trust Infrastructure to Your Agent Stack?</h2>
+            <p>When agents become the primary users of your software, you need identity, governance, and economic infrastructure — not just API keys. DAT provides the trust layer that makes the agent economy safe.</p>
+            <div class="cta-buttons">
+                <a href="/pages/signup" class="btn btn-primary btn-lg">Get Started Free</a>
+                <a href="docs" class="btn btn-outline btn-lg">Read the Docs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <p>The identity and trust infrastructure for AI agents. A DatOps product.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/datopsai/dat-framework" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://x.com/DatOpsAI" aria-label="X">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="/#features">Features</a></li>
+                        <li><a href="/#dynamic-scoping">Dynamic Scoping</a></li>
+                        <li><a href="docs">Documentation</a></li>
+                        <li><a href="compare">Compare</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Developers</h4>
+                    <ul>
+                        <li><a href="docs">Documentation</a></li>
+                        <li><a href="/#demos">Live Demos</a></li>
+                        <li><a href="https://github.com/datopsai/dat-framework">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about">About</a></li>
+                        <li><a href="blog">Blog</a></li>
+                        <li><a href="careers">Careers</a></li>
+                        <li><a href="enterprise#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DatOps, Inc. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="privacy">Privacy Policy</a>
+                    <a href="terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js?v=9"></script>
+</body>
+</html>

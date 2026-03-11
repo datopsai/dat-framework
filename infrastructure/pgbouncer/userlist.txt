@@ -1,0 +1,5 @@
+; PgBouncer auth file
+; Format: "username" "password"
+; Password is read from PGBOUNCER_AUTH_QUERY or set here
+; In production, the entrypoint script generates this from POSTGRES_PASSWORD env var
+"postgres" "POSTGRES_PASSWORD_PLACEHOLDER"

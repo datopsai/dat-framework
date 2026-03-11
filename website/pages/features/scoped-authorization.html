@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scoped Authorization | DAT Platform</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <link rel="stylesheet" href="../../css/style.css?v=24">
+    <link rel="stylesheet" href="../../css/feature-pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header: Two-layer Okta-style -->
+    <header class="site-header">
+        <!-- Layer 1: Utility Bar -->
+        <div class="utility-bar">
+            <div class="container">
+                <div class="utility-left">
+                    <span class="utility-announcement">
+                        DAT Agent is live — multi-agent fleet across Teams, Slack & Telegram.
+                        <a href="/#dat-agent">Learn more &rarr;</a>
+                    </span>
+                </div>
+                <div class="utility-right">
+                    <a href="/pages/docs" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Docs
+                    </a>
+                    <a href="/pages/login" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Layer 2: Floating Pill Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-pill">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <ul class="nav-links">
+                        <li class="has-dropdown">
+                            <a href="/#features">Platform</a>
+                            <div class="mega-dropdown cols-3">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Trust &amp; Identity</h4>
+                                        <a href="/pages/features/trust-scoring">Trust Score System</a>
+                                        <a href="/pages/features/decentralized-identity">Decentralized Identity (DID)</a>
+                                        <a href="/pages/features/zk-identity">ZK-Identity Proofs <span class="badge">New</span></a>
+                                        <a href="/pages/features/scoped-authorization">Scoped Authorization</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Security &amp; Compliance</h4>
+                                        <a href="/pages/features/egress-dlp">Egress DLP</a>
+                                        <a href="/pages/features/anomaly-detection">ML Anomaly Detection</a>
+                                        <a href="/pages/features/audit-trail">Audit Trail</a>
+                                        <a href="/pages/features/cognitive-security">Cognitive Security <span class="badge">New</span></a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Agent Runtime</h4>
+                                        <a href="/pages/features/dynamic-scoping">Dynamic Scoping</a>
+                                        <a href="/pages/features/multi-agent-delegation">Multi-Agent Delegation <span class="badge">New</span></a>
+                                        <a href="/pages/features/proactive-monitoring">Proactive Monitoring <span class="badge">New</span></a>
+                                        <a href="/pages/features/skill-builder">Custom Skill Builder <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/#use-cases">Solutions</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Use Cases</h4>
+                                        <a href="/pages/features/personal-ai">Personal AI Assistant</a>
+                                        <a href="/pages/features/financial-agents">Financial Agents</a>
+                                        <a href="/pages/features/healthcare-ai">Healthcare AI</a>
+                                        <a href="/pages/features/enterprise-automation">Enterprise Automation</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Integrations</h4>
+                                        <a href="/pages/features/okta-integration">Okta Integration</a>
+                                        <a href="/pages/features/erc8004-bridge">ERC-8004 Bridge <span class="badge">New</span></a>
+                                        <a href="/pages/features/x402-payments">x402 Payments <span class="badge">New</span></a>
+                                        <a href="/pages/features/mcp-tool-servers">MCP Tool Servers <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/pages/docs">Developers</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Resources</h4>
+                                        <a href="/pages/docs">Documentation</a>
+                                        <a href="/pages/features/taas-api">API Reference (TaaS)</a>
+                                        <a href="/#demos">Live Demos</a>
+                                        <a href="/pages/features/sdk">SDK (JS / Python)</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Open Source</h4>
+                                        <a href="https://github.com/datopsai/dat-framework" target="_blank" rel="noopener">GitHub</a>
+                                        <a href="/pages/compare">Compare Platforms</a>
+                                        <a href="/#architecture">Architecture</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="/pages/registry">Trust Registry</a></li>
+                        <li><a href="/pages/enterprise">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="nav-actions">
+                    <a href="/pages/signup" class="btn btn-primary nav-cta">Get Started Free</a>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Feature Hero -->
+    <section class="feature-hero">
+        <div class="hero-bg">
+            <div class="grid-pattern"></div>
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+        </div>
+        <div class="container">
+            <div class="feature-breadcrumb">
+                <a href="/">Home</a>
+                <span class="separator">&#9656;</span>
+                <a href="/#features">Platform</a>
+                <span class="separator">&#9656;</span>
+                <span>Scoped Authorization</span>
+            </div>
+            <div class="feature-hero-content">
+                <span class="section-label">Trust & Identity</span>
+                <h1>Fine-Grained <span class="gradient-text">Scoped Authorization</span></h1>
+                <p class="feature-subtitle">
+                    16-scope API key system with per-request authorization decisions.
+                    Every agent action verified against trust, sandbox, and policy.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: 16-Scope API Key System -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Permissions That Match Your Risk Model</h2>
+                <p>Assign exactly the capabilities each agent needs. No more, no less.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>16 Scopes. Zero Ambiguity.</h3>
+                    <p>
+                        Most agent platforms give you a binary choice: full access or no access. DAT
+                        provides 16 granular API key scopes that map directly to business capabilities.
+                        A customer-facing chatbot gets TRUST_READ and AGENTS_READ. An internal automation
+                        agent gets AGENTS_WRITE and DID_WRITE. Your security team defines the boundaries;
+                        the platform enforces them on every single request.
+                    </p>
+                    <ul>
+                        <li><strong>Agent Scopes</strong> &mdash; AGENTS_READ, AGENTS_WRITE, AGENTS_DELETE &mdash; control agent registration, updates, and removal</li>
+                        <li><strong>Identity Scopes</strong> &mdash; DID_READ, DID_WRITE &mdash; govern DID Document resolution and updates</li>
+                        <li><strong>Trust Scopes</strong> &mdash; TRUST_READ, TRUST_WRITE &mdash; control who can query and who can submit trust signals</li>
+                        <li><strong>Verification Scopes</strong> &mdash; VERIFY_READ, VERIFY_WRITE &mdash; manage credential verification operations</li>
+                        <li><strong>SHA-256 Hashed Storage</strong> &mdash; API keys are never stored in plaintext. SHA-256 hashes with Redis-cached lookups for sub-millisecond validation</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>API Key Scope Architecture
+==============================
+
+Key Creation:
+  plaintext = "dat_sk_abc123..."
+  stored    = SHA-256(plaintext)
+  scopes    = ["AGENTS_READ",
+               "TRUST_READ",
+               "DID_READ"]
+
+Per-Request Validation:
+  1. Extract key from header
+  2. SHA-256 hash
+  3. Redis lookup (cache hit <1ms)
+  4. Check scope against route
+  5. Allow or 403
+
+16 Available Scopes:
+  AGENTS_READ    AGENTS_WRITE
+  AGENTS_DELETE  DID_READ
+  DID_WRITE      TRUST_READ
+  TRUST_WRITE    VERIFY_READ
+  VERIFY_WRITE   WEBHOOKS_READ
+  WEBHOOKS_WRITE BRIDGE_READ
+  BRIDGE_WRITE   ADMIN_READ
+  ADMIN_WRITE    MONITORING_READ
+
+Example: Chatbot API Key
+  Scopes: AGENTS_READ, TRUST_READ
+  Cannot: register agents, write
+          trust signals, manage DIDs</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Per-Request Authorization Flow -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Authorization on Every Action</h2>
+                <p>Trust scores, sandbox levels, and policy engines converge on a single decision point for every tool call.</p>
+            </div>
+            <div class="feature-grid reversed">
+                <div class="feature-text">
+                    <h3>The Trust Gate: Where Policy Meets Reality</h3>
+                    <p>
+                        When an agent tries to execute a tool &mdash; send an email, scrape a webpage, delegate
+                        to another agent &mdash; the request passes through DAT's Trust Gate. This is not a
+                        static ACL check. The gate re-fetches the agent's live trust score on every iteration,
+                        maps it to a sandbox level, evaluates tool risk ratings, and optionally routes to
+                        human-in-the-loop approval. If trust drops mid-task, capabilities shrink immediately.
+                    </p>
+                    <ul>
+                        <li><strong>Live Trust Re-Fetch</strong> &mdash; Every tool call re-checks the current trust score. No stale permissions</li>
+                        <li><strong>Sandbox Level Mapping</strong> &mdash; STRICT (0-30): filesystem only. ADAPTIVE (30-70): +shell, web. OPEN (70-100): all tools including email and browser</li>
+                        <li><strong>Tool Risk Rating</strong> &mdash; Each tool has a risk level (low, medium, high) and minimum sandbox level. High-risk tools require OPEN trust and HITL approval</li>
+                        <li><strong>Fail-Closed for Network Tools</strong> &mdash; If the authorization service is unavailable, network tools are denied. No silent access escalation</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>Per-Request Authorization Flow
+==============================
+
+Agent wants to: send_email(to, body)
+
+Step 1: Fetch live trust score
+  GET /reputation/{agentDid}
+  -> trustScore: 72.5
+
+Step 2: Map to sandbox level
+  0-30   -> STRICT   (3 tools)
+  30-70  -> ADAPTIVE  (15 tools)
+  70-100 -> OPEN      (40 tools)
+  -> OPEN
+
+Step 3: Check tool risk
+  send_email:
+    risk: "high"
+    minSandbox: OPEN
+    requiresApproval: true
+  -> Allowed (OPEN >= OPEN)
+
+Step 4: HITL approval required
+  -> Send approval to Teams/Slack
+  -> Wait for human response
+  -> "Approved by security role"
+
+Step 5: Execute tool
+  -> Email sent via SMTP
+
+Step 6: Report signal
+  -> action_success
+  -> Trust: 72.5 -> 72.8
+
+If trust drops to 65 mid-task:
+  -> Sandbox: ADAPTIVE
+  -> send_email: DENIED (need OPEN)
+  -> Agent loses email capability</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Multi-Sig Threshold Approvals -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Multi-Signature Approvals</h2>
+                <p>High-stakes agent actions require sign-off from the right people, not just any person.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-text">
+                    <h3>Role-Based Approval Policies That Scale</h3>
+                    <p>
+                        A single "approve" button is not enough for enterprise-grade agent governance.
+                        DAT's multi-sig threshold approval system lets you define how many approvals
+                        each tool needs and which organizational roles must be represented. An email
+                        send might need one approval from any role. A skill builder deployment might
+                        need two approvals, one from security and one from engineering. Veto power means
+                        any single rejection blocks the action.
+                    </p>
+                    <ul>
+                        <li><strong>Approval Roles</strong> &mdash; Manager, security, compliance, engineering, plus custom roles. Separate from team roles (viewer/member/admin)</li>
+                        <li><strong>Per-Tool Policies</strong> &mdash; 10 high-risk tools across 5 MCP servers have individual approval policies. Configurable thresholds and required roles</li>
+                        <li><strong>Veto Resolution</strong> &mdash; Any rejection immediately blocks the action, regardless of approval count. One "no" overrides ten "yes" votes</li>
+                        <li><strong>Omnichannel Delivery</strong> &mdash; Approval requests surface in Teams (Adaptive Cards), Slack (Block Kit), Telegram (inline keyboards), and the web dashboard simultaneously</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <pre><code>Multi-Sig Approval Policy
+==============================
+
+Tool: build_skill
+  requiredApprovals: 2
+  requiredRoles: ["security",
+                  "engineering"]
+
+Approval Flow:
+  1. Agent requests build_skill
+  2. Trust Gate creates approval
+  3. Notifications sent to:
+     - Teams  (Adaptive Card)
+     - Slack  (Block Kit)
+     - Telegram (Inline keyboard)
+     - Dashboard (Approvals page)
+
+  4. Vote 1: security -> Approve
+     Progress: [*][_] (1/2)
+
+  5. Vote 2: engineering -> Approve
+     Progress: [*][*] (2/2)
+
+  6. Resolution: APPROVED
+     Both count AND roles satisfied
+
+Veto Example:
+  Vote 1: security -> Approve
+  Vote 2: compliance -> Reject
+  -> REJECTED (any rejection = veto)
+
+Admin Override:
+  Service-to-service callers
+  (Telegram/Slack/Teams bots)
+  -> single vote resolves all</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="feature-section">
+        <div class="container">
+            <div class="feature-metrics">
+                <div class="metric-card">
+                    <div class="metric-value">16</div>
+                    <div class="metric-label">API Scopes</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">Per-Req</div>
+                    <div class="metric-label">Authorization</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">SHA-256</div>
+                    <div class="metric-label">Key Storage</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">Multi-Sig</div>
+                    <div class="metric-label">HITL Approvals</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Features -->
+    <section class="related-features">
+        <div class="container">
+            <h2>Related Features</h2>
+            <div class="related-grid">
+                <a href="/pages/features/trust-scoring" class="related-card">
+                    <span class="card-label">Trust & Identity</span>
+                    <h3>Trust Score System</h3>
+                    <p>The 5-pillar behavioral trust score that drives authorization decisions. Higher trust unlocks more capabilities in real time.</p>
+                </a>
+                <a href="/pages/features/dynamic-scoping" class="related-card">
+                    <span class="card-label">Agent Runtime</span>
+                    <h3>Dynamic Scoping</h3>
+                    <p>Trust scores map to sandbox levels that expand and contract available tools. The runtime enforcement of scoped authorization.</p>
+                </a>
+                <a href="/pages/features/zk-identity" class="related-card">
+                    <span class="card-label">Trust & Identity</span>
+                    <h3>ZK-Identity Proofs</h3>
+                    <p>Agents present zero-knowledge proofs instead of raw credentials to prove they meet authorization requirements.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="feature-cta">
+        <div class="container">
+            <h2>Authorization Your Security Team Will Love</h2>
+            <p>Deploy agents with granular permissions that adapt to behavior. Start with a free account and define your first scoped API key.</p>
+            <div class="cta-actions">
+                <a href="/pages/signup" class="btn btn-primary btn-lg">Get Started Free</a>
+                <a href="/pages/docs" class="btn btn-outline btn-lg">Read the Docs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <img src="../../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <p>The identity and trust infrastructure for AI agents. A DatOps product.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/datopsai/dat-framework" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://x.com/DatOpsAI" aria-label="X">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="/#features">Features</a></li>
+                        <li><a href="/#use-cases">Use Cases</a></li>
+                        <li><a href="/pages/docs">Documentation</a></li>
+                        <li><a href="/pages/pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Developers</h4>
+                    <ul>
+                        <li><a href="/pages/docs#api-agents">API Reference</a></li>
+                        <li><a href="/pages/docs#sdk-javascript">SDK</a></li>
+                        <li><a href="/#demos">Live Demos</a></li>
+                        <li><a href="https://github.com/datopsai/dat-framework" target="_blank" rel="noopener">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/pages/about">About</a></li>
+                        <li><a href="/pages/blog">Blog</a></li>
+                        <li><a href="/pages/careers">Careers</a></li>
+                        <li><a href="/pages/enterprise#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DatOps, Inc. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="/pages/privacy">Privacy Policy</a>
+                    <a href="/pages/terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=9"></script>
+</body>
+</html>

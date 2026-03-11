@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head><title>DAT Logo Test — Animated Weaving Nodes</title>
+<style>
+body { margin: 0; font-family: sans-serif; display: flex; gap: 30px; padding: 30px; flex-wrap: wrap; background: #1a1a2e; }
+.box { padding: 30px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 200px; }
+.dark { background: #0a0a1a; color: #e2e8f0; }
+.light { background: #f8fafc; color: #1e293b; }
+.dash { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #e2e8f0; }
+h3 { margin: 0; font-size: 13px; opacity: 0.6; }
+.row { display: flex; align-items: center; gap: 8px; }
+.row span { font-size: 18px; font-weight: 700; }
+.label { font-size: 11px; opacity: 0.4; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <div class="box dark">
+    <h3>Dark — 200px</h3>
+    <img src="/images/dat-logo-white.svg" width="200" height="200">
+    <div class="label">14s weave cycle, 3 nodes</div>
+  </div>
+  <div class="box light">
+    <h3>Light — 200px</h3>
+    <img src="/images/dat-logo.svg" width="200" height="200">
+    <div class="label">14s weave cycle, 3 nodes</div>
+  </div>
+  <div class="box dark">
+    <h3>Dark — Navbar (36px)</h3>
+    <div class="row">
+      <img src="/images/dat-logo-white.svg" width="36" height="36">
+      <span style="color:#e2e8f0">DAT Framework</span>
+    </div>
+  </div>
+  <div class="box light">
+    <h3>Light — Navbar (36px)</h3>
+    <div class="row">
+      <img src="/images/dat-logo.svg" width="36" height="36">
+      <span style="color:#1e293b">DAT Framework</span>
+    </div>
+  </div>
+  <div class="box dash">
+    <h3>Dashboard sidebar (32px)</h3>
+    <div class="row">
+      <img src="/images/dat-logo-white.svg" width="32" height="32">
+      <span>DAT Framework</span>
+    </div>
+  </div>
+  <div class="box dark">
+    <h3>Dark — 64px</h3>
+    <img src="/images/dat-logo-white.svg" width="64" height="64">
+  </div>
+  <div class="box light">
+    <h3>Light — 64px</h3>
+    <img src="/images/dat-logo.svg" width="64" height="64">
+  </div>
+  <div class="box dark">
+    <h3>Favicon size (16px)</h3>
+    <img src="/images/dat-logo-white.svg" width="16" height="16">
+    <div class="label">Animation visible in browser tab</div>
+  </div>
+  <div class="box dark" style="min-width: 400px;">
+    <h3>Dark — 300px (animation detail)</h3>
+    <img src="/images/dat-logo-white.svg" width="300" height="300">
+    <div class="label">3 glowing nodes weave through outer octagonal + inner hexagonal rings via bridges</div>
+  </div>
+</body>
+</html>

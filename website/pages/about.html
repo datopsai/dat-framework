@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DatOps builds the enterprise security perimeter for autonomous AI agents. Learn about our mission, team, and the DAT Framework.">
+    <meta property="og:title" content="About DatOps — Enterprise AI Agent Security">
+    <meta property="og:description" content="DatOps builds the enterprise security perimeter for autonomous AI agents. Learn about our mission and the DAT Framework.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.datops.ai/pages/about">
+    <meta property="og:image" content="https://www.datops.ai/images/og-card.png?v=2">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About DatOps — Enterprise AI Agent Security">
+    <meta name="twitter:image" content="https://www.datops.ai/images/og-card.png?v=2">
+    <title>About DatOps — Enterprise AI Agent Security | DAT Framework</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=1">
+    <link rel="icon" type="image/svg+xml" href="/images/dat-logo-white.svg">
+    <link rel="stylesheet" href="../css/style.css?v=24">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header: Two-layer Okta-style -->
+    <header class="site-header">
+        <!-- Layer 1: Utility Bar -->
+        <div class="utility-bar">
+            <div class="container">
+                <div class="utility-left">
+                    <span class="utility-announcement">
+                        DAT Agent is live — multi-agent fleet across Teams, Slack & Telegram.
+                        <a href="/#dat-agent">Learn more &rarr;</a>
+                    </span>
+                </div>
+                <div class="utility-right">
+                    <a href="docs" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Docs
+                    </a>
+                    <a href="login" class="utility-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Layer 2: Floating Pill Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-pill">
+                    <a href="/" class="logo">
+                        <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <ul class="nav-links">
+                        <li class="has-dropdown">
+                            <a href="/#features">Platform</a>
+                            <div class="mega-dropdown cols-3">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Trust &amp; Identity</h4>
+                                        <a href="/pages/features/trust-scoring">Trust Score System</a>
+                                        <a href="/pages/features/decentralized-identity">Decentralized Identity (DID)</a>
+                                        <a href="/pages/features/zk-identity">ZK-Identity Proofs <span class="badge">New</span></a>
+                                        <a href="/pages/features/scoped-authorization">Scoped Authorization</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Security &amp; Compliance</h4>
+                                        <a href="/pages/features/egress-dlp">Egress DLP</a>
+                                        <a href="/pages/features/anomaly-detection">ML Anomaly Detection</a>
+                                        <a href="/pages/features/audit-trail">Audit Trail</a>
+                                        <a href="/pages/features/cognitive-security">Cognitive Security <span class="badge">New</span></a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Agent Runtime</h4>
+                                        <a href="/pages/features/dynamic-scoping">Dynamic Scoping</a>
+                                        <a href="/pages/features/multi-agent-delegation">Multi-Agent Delegation <span class="badge">New</span></a>
+                                        <a href="/pages/features/proactive-monitoring">Proactive Monitoring <span class="badge">New</span></a>
+                                        <a href="/pages/features/skill-builder">Custom Skill Builder <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/#use-cases">Solutions</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Use Cases</h4>
+                                        <a href="/pages/features/personal-ai">Personal AI Assistant</a>
+                                        <a href="/pages/features/financial-agents">Financial Agents</a>
+                                        <a href="/pages/features/healthcare-ai">Healthcare AI</a>
+                                        <a href="/pages/features/enterprise-automation">Enterprise Automation</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Integrations</h4>
+                                        <a href="/pages/features/okta-integration">Okta Integration</a>
+                                        <a href="/pages/features/erc8004-bridge">ERC-8004 Bridge <span class="badge">New</span></a>
+                                        <a href="/pages/features/x402-payments">x402 Payments <span class="badge">New</span></a>
+                                        <a href="/pages/features/mcp-tool-servers">MCP Tool Servers <span class="badge">New</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="has-dropdown">
+                            <a href="/pages/docs">Developers</a>
+                            <div class="mega-dropdown cols-2">
+                                <div class="mega-dropdown-columns">
+                                    <div class="mega-dropdown-column">
+                                        <h4>Resources</h4>
+                                        <a href="/pages/docs">Documentation</a>
+                                        <a href="/pages/features/taas-api">API Reference (TaaS)</a>
+                                        <a href="/#demos">Live Demos</a>
+                                        <a href="/pages/features/sdk">SDK (JS / Python)</a>
+                                    </div>
+                                    <div class="mega-dropdown-column">
+                                        <h4>Open Source</h4>
+                                        <a href="https://github.com/datopsai/dat-framework" target="_blank" rel="noopener">GitHub</a>
+                                        <a href="/pages/compare">Compare Platforms</a>
+                                        <a href="/#architecture">Architecture</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="/pages/registry">Trust Registry</a></li>
+                        <li><a href="/pages/enterprise">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div class="nav-actions">
+                    <a href="/pages/signup" class="btn btn-primary nav-cta">Get Started Free</a>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="about-hero">
+        <div class="hero-bg">
+            <div class="grid-pattern"></div>
+            <div class="gradient-orb orb-1"></div>
+        </div>
+        <div class="container">
+            <div class="about-hero-content">
+                <span class="section-label">About DAT</span>
+                <h1>Building Trust for the <span class="gradient-text">Agent Economy</span></h1>
+                <p class="about-lead">
+                    We're creating the foundational infrastructure that enables AI agents to operate
+                    safely, transparently, and accountably in the real world.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+        <div class="container">
+            <div class="mission-grid">
+                <div class="mission-content">
+                    <h2>Our Mission</h2>
+                    <p>
+                        As AI agents become more capable and autonomous, we face a fundamental challenge:
+                        How do we establish trust between humans, organizations, and AI systems?
+                    </p>
+                    <p>
+                        DAT (Decentralized Agent Trust) provides the answer. We're building an open-source identity
+                        and trust infrastructure that gives every AI agent a verifiable identity, tracks
+                        their reputation based on actual behavior, and enables fine-grained authorization
+                        controls.
+                    </p>
+                    <p>
+                        Today, DAT powers a live platform with 19 microservices, 11 MCP tool servers,
+                        20 compound skills, multi-agent delegation, an agent marketplace, and omnichannel
+                        messaging across Telegram, Slack, and Teams — all governed by trust-gated autonomy.
+                    </p>
+                </div>
+                <div class="mission-values">
+                    <div class="value-card">
+                        <div class="value-icon">🔓</div>
+                        <h3>Open Source</h3>
+                        <p>Trust infrastructure should be transparent and auditable. That's why DAT is 100% open source.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🌐</div>
+                        <h3>Decentralized</h3>
+                        <p>No single entity should control agent identity. We use DIDs for self-sovereign agent identities.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🔒</div>
+                        <h3>Privacy-First</h3>
+                        <p>Agents and their operators maintain control over their data with selective disclosure.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">⚖️</div>
+                        <h3>Standards-Based</h3>
+                        <p>Built on W3C DIDs, ERC-8004, MCP, A2A, and emerging agent protocols. Integrates with Telegram, Slack, and Teams.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Now Section -->
+    <section class="why-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Why Now</span>
+                <h2>The Agent Moment is Here</h2>
+                <p>AI agents are rapidly moving from research to production deployment.</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>2024: The Agent Explosion</h3>
+                        <p>Major AI labs release agent frameworks. Autonomous coding assistants, research agents, and trading bots proliferate.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>2025: Agent-to-Agent Communication</h3>
+                        <p>Protocols like MCP and A2A enable agents to work together. But how do agents verify each other's identity and trustworthiness?</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker active"></div>
+                    <div class="timeline-content">
+                        <h3>2026: The Agent Economy Arrives</h3>
+                        <p>DAT deploys 19 microservices, 11 MCP tool servers, multi-agent delegation, an agent marketplace with negotiation, and omnichannel messaging across Telegram, Slack, and Teams. Trust-gated autonomy becomes real.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="tech-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Technology</span>
+                <h2>Built on Solid Foundations</h2>
+                <p>Leveraging proven technologies and emerging standards.</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h3>Cryptographic Identity</h3>
+                    <p>Ed25519 signatures provide fast, secure, and quantum-resistant cryptographic operations for agent authentication.</p>
+                </div>
+                <div class="tech-card">
+                    <h3>W3C DIDs</h3>
+                    <p>Built on the W3C DID Core standard. The did:dat method provides cryptographically verifiable, self-sovereign identity for AI agents.</p>
+                </div>
+                <div class="tech-card">
+                    <h3>Real-time Scoring</h3>
+                    <p>Trust scores update instantly based on agent behavior, with time-decayed signals and category weighting.</p>
+                </div>
+                <div class="tech-card">
+                    <h3>ML Anomaly Detection</h3>
+                    <p>Ensemble learning (Isolation Forest + Autoencoder + LSTM) identifies suspicious patterns in real-time.</p>
+                </div>
+                <div class="tech-card">
+                    <h3>Signed Audit Records</h3>
+                    <p>Ed25519 signed trust signals and task steps with SIEM webhook export to Splunk, Sentinel, Elastic, and Datadog.</p>
+                </div>
+                <div class="tech-card">
+                    <h3>Omnichannel Messaging</h3>
+                    <p>Telegram, Slack, and Microsoft Teams with live step streaming, inline HITL approvals, and voice-to-agent via Whisper.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enterprise Trust Section -->
+    <section class="opensource-section">
+        <div class="container">
+            <div class="opensource-content">
+                <h2>Enterprise-Grade Trust Infrastructure</h2>
+                <p>
+                    We believe trust infrastructure for AI must be secure, auditable, and built to enterprise standards.
+                    DAT is designed with defense-in-depth security, cryptographic verification, and full compliance
+                    readiness — giving organizations the confidence to deploy autonomous AI agents at scale.
+                </p>
+                <div class="github-stats">
+                    <a href="https://datops.ai/pages/pricing" class="btn btn-outline btn-lg">
+                        <svg class="btn-icon-left" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        Explore Plans
+                    </a>
+                </div>
+                <div class="contrib-info">
+                    <p>Ready to get started? <a href="https://datops.ai/pages/docs">Read our documentation</a> or <a href="mailto:support@datops.ai">contact our team</a> for a personalized demo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Join the Movement</h2>
+                <p>Help us build the trust infrastructure for the autonomous agent economy.</p>
+                <div class="cta-actions">
+                    <a href="docs" class="btn btn-primary btn-lg">Get Started</a>
+                    <a href="docs" class="btn btn-outline btn-lg">View Docs</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <img src="../images/dat-logo-white.svg" alt="DAT Framework" class="logo-shield">
+                        <span class="logo-text">DAT Framework</span>
+                    </a>
+                    <p>The identity and trust infrastructure for AI agents. A DatOps product.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/datopsai/dat-framework" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://x.com/DatOpsAI" aria-label="X">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="/#features">Features</a></li>
+                        <li><a href="/#use-cases">Use Cases</a></li>
+                        <li><a href="docs">Documentation</a></li>
+                        <li><a href="pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Developers</h4>
+                    <ul>
+                        <li><a href="docs#api-agents">API Reference</a></li>
+                        <li><a href="docs#sdk-javascript">SDK</a></li>
+                        <li><a href="/#demos">Live Demos</a></li>
+                        <li><a href="https://github.com/datopsai/dat-framework" target="_blank" rel="noopener">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about">About</a></li>
+                        <li><a href="blog">Blog</a></li>
+                        <li><a href="careers">Careers</a></li>
+                        <li><a href="enterprise#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DatOps, Inc. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="privacy">Privacy Policy</a>
+                    <a href="terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js?v=9"></script>
+
+    <style>
+        /* About Page Specific Styles */
+        .about-hero {
+            position: relative;
+            padding: calc(80px + var(--space-4xl)) 0 var(--space-4xl);
+            text-align: center;
+        }
+
+        .about-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-lead {
+            font-size: 1.375rem;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        .mission-section {
+            padding: var(--space-4xl) 0;
+            background: var(--color-bg-secondary);
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-4xl);
+            align-items: start;
+        }
+
+        .mission-content h2 {
+            margin-bottom: var(--space-lg);
+        }
+
+        .mission-content p {
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-lg);
+            line-height: 1.7;
+        }
+
+        .mission-values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-lg);
+        }
+
+        .value-card {
+            padding: var(--space-lg);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+        }
+
+        .value-icon {
+            font-size: 2rem;
+            margin-bottom: var(--space-md);
+        }
+
+        .value-card h3 {
+            margin-bottom: var(--space-sm);
+        }
+
+        .value-card p {
+            color: var(--color-text-secondary);
+            font-size: 0.9375rem;
+        }
+
+        .why-section {
+            padding: var(--space-4xl) 0;
+        }
+
+        .timeline {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--color-border);
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: var(--space-xl);
+            margin-bottom: var(--space-2xl);
+            position: relative;
+        }
+
+        .timeline-marker {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--color-surface);
+            border: 2px solid var(--color-border);
+            flex-shrink: 0;
+            z-index: 1;
+        }
+
+        .timeline-marker.active {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        .timeline-content h3 {
+            margin-bottom: var(--space-sm);
+        }
+
+        .timeline-content p {
+            color: var(--color-text-secondary);
+        }
+
+        .tech-section {
+            padding: var(--space-4xl) 0;
+            background: var(--color-bg-secondary);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-lg);
+        }
+
+        .tech-card {
+            padding: var(--space-xl);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+        }
+
+        .tech-card h3 {
+            margin-bottom: var(--space-sm);
+        }
+
+        .tech-card p {
+            color: var(--color-text-secondary);
+            font-size: 0.9375rem;
+        }
+
+        .opensource-section {
+            padding: var(--space-4xl) 0;
+            text-align: center;
+        }
+
+        .opensource-content {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .opensource-content h2 {
+            margin-bottom: var(--space-lg);
+        }
+
+        .opensource-content > p {
+            color: var(--color-text-secondary);
+            font-size: 1.125rem;
+            margin-bottom: var(--space-2xl);
+        }
+
+        .github-stats {
+            margin-bottom: var(--space-xl);
+        }
+
+        .contrib-info p {
+            color: var(--color-text-tertiary);
+        }
+
+        .contrib-info a {
+            color: var(--color-primary-light);
+        }
+
+        @media (max-width: 1024px) {
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .mission-values {
+                grid-template-columns: 1fr;
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>
